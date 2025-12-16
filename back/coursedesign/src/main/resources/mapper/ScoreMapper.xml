@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.ScoreMapper">
+    <!-- 添加成绩 -->
+    <insert id="addScore" useGeneratedKeys="true" keyProperty="id" parameterType="com.course.c202301020241.model.Score">
+        INSERT INTO score(user_id, exam_arrangement_id, score, status, create_time, update_time)
+        VALUES(#{userId}, #{examArrangementId}, #{score}, #{status}, NOW(), NOW())
+    </insert>
+
+    <!-- 根据ID删除成绩 -->
+    <delete id="deleteScoreById" parameterType="integer">
+        DELETE FROM score WHERE id=#{id}
+    </delete>
+
+    <!-- 更新成绩 -->
+    <update id="updateScore" parameterType="com.course.c202301020241.model.Score">
+        UPDATE score 
+        <set>
+            <if test="userId != null">user_id=#{userId},</if>
+            <if test="examArrangementId != null">exam_arrangement_id=#{examArrangementId},</if>
+            <if test="score != null">score=#{score},</if>
+            <if test="status != null">status=#{status},</if>
+            update_time=NOW()
+        </set>
+        WHERE id=#{id}
+    </update>
+
+    <!-- 根据ID查询成绩 -->
+    <select id="findScoreById" parameterType="integer" resultMap="scoreMap">
+        SELECT 
+            s.id,
+            s.user_id,
+            s.exam_arrangement_id,
+            s.score,
+            s.status,
+            s.create_time,
+            s.update_time
+        FROM score s
+        WHERE s.id = #{id}
+    </select>
+
+    <!-- 查询所有成绩 -->
+    <select id="findAllScores" resultMap="scoreMap">
+        SELECT 
+            s.id,
+            s.user_id,
+            s.exam_arrangement_id,
+            s.score,
+            s.status,
+            s.create_time,
+            s.update_time
+        FROM score s
+        ORDER BY s.create_time DESC
+    </select>
+
+    <!-- 查询所有用户及其成绩信息 -->
+    <select id="findAllUserWithGrade" resultMap="userWithGradeMap">
+        SELECT 
+            u.id,
+            u.username,
+            u.password,
+            u.email,
+            u.phone,
+            u.role,
+            u.status,
+            u.create_time,
+            u.update_time,
+            ui.id AS uiid,
+            ui.user_id,
+            ui.real_name,
+            ui.gender,
+            ui.avatar,
+            s.id AS sid,
+            s.user_id AS s_user_id,
+            s.exam_arrangement_id,
+            s.score AS s_score,
+            s.status AS s_status,
+            s.create_time AS s_create_time,
+            s.update_time AS s_update_time,
+            ea.id AS ea_id,
+            ea.name AS ea_name,
+            ea.paper_id,
+            ea.status AS ea_status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time AS ea_create_time,
+            ea.update_time AS ea_update_time
+        FROM user u
+        LEFT JOIN user_info ui ON ui.user_id = u.id
+        LEFT JOIN score s ON u.id = s.user_id
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        ORDER BY u.create_time DESC, s.create_time DESC
+    </select>
+
+    <!-- 分页查询所有用户及其成绩信息 -->
+    <select id="findUserWithGradeByPage" parameterType="map" resultMap="userWithGradeMap">
+        SELECT 
+            u.id,
+            u.username,
+            u.password,
+            u.email,
+            u.phone,
+            u.role,
+            u.status,
+            u.create_time,
+            u.update_time,
+            ui.id AS uiid,
+            ui.user_id,
+            ui.real_name,
+            ui.gender,
+            ui.avatar,
+            s.id AS sid,
+            s.user_id AS s_user_id,
+            s.exam_arrangement_id,
+            s.score AS s_score,
+            s.status AS s_status,
+            s.create_time AS s_create_time,
+            s.update_time AS s_update_time,
+            ea.id AS ea_id,
+            ea.name AS ea_name,
+            ea.paper_id,
+            ea.status AS ea_status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time AS ea_create_time,
+            ea.update_time AS ea_update_time
+        FROM user u
+        LEFT JOIN user_info ui ON ui.user_id = u.id
+        LEFT JOIN score s ON u.id = s.user_id
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        ORDER BY u.create_time DESC, s.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <!-- 统计用户及其成绩信息总数 -->
+    <select id="countUserWithGrade" parameterType="map" resultType="int">
+        SELECT COUNT(DISTINCT u.id)
+        FROM user u
+        LEFT JOIN user_info ui ON ui.user_id = u.id
+        LEFT JOIN score s ON u.id = s.user_id
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        <where>
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="examName != null and examName != ''">
+                AND ea.name LIKE CONCAT('%', #{examName}, '%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 根据用户ID查询成绩 -->
+    <select id="findScoresByUserId" parameterType="integer" resultMap="scoreWithUserAndExamArrangementMap">
+        SELECT 
+            s.id,
+            s.user_id,
+            s.exam_arrangement_id,
+            s.score,
+            s.status,
+            s.create_time,
+            s.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            ui.id AS uiid,
+            ui.user_id AS ui_user_id,
+            ui.real_name,
+            ui.gender,
+            ui.avatar,
+            ea.id AS ea_id,
+            ea.name AS ea_name,
+            ea.paper_id,
+            ea.status AS ea_status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time AS ea_create_time,
+            ea.update_time AS ea_update_time
+        FROM score s
+        LEFT JOIN user u ON s.user_id = u.id
+        LEFT JOIN user_info ui ON u.id = ui.user_id
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        WHERE s.user_id = #{userId}
+        ORDER BY s.create_time DESC
+    </select>
+    
+    <!-- 查询指定用户的所有成绩信息 -->
+    <select id="findUserScoresByUserId" parameterType="integer" resultMap="userWithScores">
+        SELECT u.id AS user_id,
+               u.username,
+               u.email,
+               u.phone,
+               ui.id AS uiid,
+               ui.user_id AS userid,
+               ui.real_name AS realname,
+               ui.gender,
+               ui.avatar,
+               s.id AS sid,
+               s.user_id AS student_id,
+               s.score,
+               s.status AS score_status,
+               s.create_time AS score_create_time,
+               s.update_time AS score_update_time,
+               ea.id AS ea_id,
+               ea.name AS exam_name,
+               ea.paper_id,
+               ea.status AS exam_status,
+               ea.exam_place,
+               ea.start_time,
+               ea.end_time,
+               ea.total_time,
+               ea.creator_id,
+               ea.create_time AS exam_create_time,
+               ea.update_time AS exam_update_time
+        FROM user u
+        LEFT JOIN user_info ui ON u.id = ui.user_id
+        LEFT JOIN score s ON u.id = s.user_id
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        WHERE u.id = #{userId}
+        ORDER BY s.create_time DESC
+    </select>
+
+    <!-- 根据考试安排ID查询成绩 -->
+    <select id="findScoresByExamArrangementId" parameterType="integer" resultMap="scoreWithUserMap">
+        SELECT 
+            s.id,
+            s.user_id,
+            s.exam_arrangement_id,
+            s.score,
+            s.status,
+            s.create_time,
+            s.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            ui.id AS uiid,
+            ui.user_id AS ui_user_id,
+            ui.real_name,
+            ui.gender,
+            ui.avatar
+        FROM score s
+        LEFT JOIN user u ON s.user_id = u.id
+        LEFT JOIN user_info ui ON u.id = ui.user_id
+        WHERE s.exam_arrangement_id = #{examArrangementId}
+        ORDER BY s.score DESC
+    </select>
+
+    <!-- 根据用户ID和考试安排ID查询成绩 -->
+    <select id="findScoreByUserIdAndExamArrangementId" resultMap="scoreMap">
+        SELECT 
+            s.id,
+            s.user_id,
+            s.exam_arrangement_id,
+            s.score,
+            s.status,
+            s.create_time,
+            s.update_time
+        FROM score s
+        WHERE s.user_id = #{userId} AND s.exam_arrangement_id = #{examArrangementId}
+    </select>
+
+    <!-- 成绩基础映射 -->
+    <resultMap id="scoreMap" type="com.course.c202301020241.model.Score">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="examArrangementId" column="exam_arrangement_id"/>
+        <result property="score" column="score"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <!-- 用户带成绩映射 -->
+    <resultMap id="userWithGradeMap" type="com.course.c202301020241.model.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="phone" column="phone"/>
+        <result property="role" column="role"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+            <id property="id" column="uiid"/>
+            <result property="userId" column="user_id"/>
+            <result property="realName" column="real_name"/>
+            <result property="gender" column="gender"/>
+            <result property="avatar" column="avatar"/>
+        </association>
+        <collection property="scoreList" ofType="com.course.c202301020241.model.Score">
+            <id property="id" column="sid"/>
+            <result property="userId" column="s_user_id"/>
+            <result property="examArrangementId" column="exam_arrangement_id"/>
+            <result property="score" column="s_score"/>
+            <result property="status" column="s_status"/>
+            <result property="createTime" column="s_create_time"/>
+            <result property="updateTime" column="s_update_time"/>
+            <association property="examArrangement" javaType="com.course.c202301020241.model.ExamArrangement">
+                <id property="id" column="ea_id"/>
+                <result property="name" column="ea_name"/>
+                <result property="paperId" column="paper_id"/>
+                <result property="status" column="ea_status"/>
+                <result property="examPlace" column="exam_place"/>
+                <result property="startTime" column="start_time"/>
+                <result property="endTime" column="end_time"/>
+                <result property="totalTime" column="total_time"/>
+                <result property="creatorId" column="creator_id"/>
+                <result property="createTime" column="ea_create_time"/>
+                <result property="updateTime" column="ea_update_time"/>
+            </association>
+        </collection>
+    </resultMap>
+
+    <!-- 成绩带考试安排映射 -->
+    <resultMap id="scoreWithExamArrangementMap" type="com.course.c202301020241.model.Score">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="examArrangementId" column="exam_arrangement_id"/>
+        <result property="score" column="score"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="examArrangement" javaType="com.course.c202301020241.model.ExamArrangement">
+            <id property="id" column="ea_id"/>
+            <result property="name" column="ea_name"/>
+            <result property="paperId" column="paper_id"/>
+            <result property="status" column="ea_status"/>
+            <result property="examPlace" column="exam_place"/>
+            <result property="startTime" column="start_time"/>
+            <result property="endTime" column="end_time"/>
+            <result property="totalTime" column="total_time"/>
+            <result property="creatorId" column="creator_id"/>
+            <result property="createTime" column="ea_create_time"/>
+            <result property="updateTime" column="ea_update_time"/>
+        </association>
+    </resultMap>
+
+    <!-- 成绩带用户映射 -->
+    <resultMap id="scoreWithUserMap" type="com.course.c202301020241.model.Score">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="examArrangementId" column="exam_arrangement_id"/>
+        <result property="score" column="score"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="user" javaType="com.course.c202301020241.model.User">
+            <id property="id" column="u_id"/>
+            <result property="username" column="username"/>
+            <result property="email" column="email"/>
+            <result property="phone" column="phone"/>
+            <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+                <id property="id" column="uiid"/>
+                <result property="userId" column="ui_user_id"/>
+                <result property="realName" column="real_name"/>
+                <result property="gender" column="gender"/>
+                <result property="avatar" column="avatar"/>
+            </association>
+        </association>
+    </resultMap>
+    
+    <!-- 成绩带用户和考试安排映射 -->
+    <resultMap id="scoreWithUserAndExamArrangementMap" type="com.course.c202301020241.model.Score">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="examArrangementId" column="exam_arrangement_id"/>
+        <result property="score" column="score"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="user" javaType="com.course.c202301020241.model.User">
+            <id property="id" column="u_id"/>
+            <result property="username" column="username"/>
+            <result property="email" column="email"/>
+            <result property="phone" column="phone"/>
+            <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+                <id property="id" column="uiid"/>
+                <result property="userId" column="ui_user_id"/>
+                <result property="realName" column="real_name"/>
+                <result property="gender" column="gender"/>
+                <result property="avatar" column="avatar"/>
+            </association>
+        </association>
+        <association property="examArrangement" javaType="com.course.c202301020241.model.ExamArrangement">
+            <id property="id" column="ea_id"/>
+            <result property="name" column="ea_name"/>
+            <result property="paperId" column="paper_id"/>
+            <result property="status" column="ea_status"/>
+            <result property="examPlace" column="exam_place"/>
+            <result property="startTime" column="start_time"/>
+            <result property="endTime" column="end_time"/>
+            <result property="totalTime" column="total_time"/>
+            <result property="creatorId" column="creator_id"/>
+            <result property="createTime" column="ea_create_time"/>
+            <result property="updateTime" column="ea_update_time"/>
+        </association>
+    </resultMap>
+    
+    <!-- 用户带成绩映射 -->
+    <resultMap id="userWithScores" type="com.course.c202301020241.model.User">
+        <id property="id" column="user_id" />
+        <result property="username" column="username" />
+        <result property="email" column="email" />
+        <result property="phone" column="phone" />
+        <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+            <id property="id" column="uiid" />
+            <result property="userId" column="userid" />
+            <result property="realName" column="realname" />
+            <result property="gender" column="gender" />
+            <result property="avatar" column="avatar" />
+        </association>
+        <collection property="scoreList" ofType="com.course.c202301020241.model.Score">
+            <id property="id" column="sid" />
+            <result property="userId" column="student_id" />
+            <result property="score" column="score" />
+            <result property="status" column="score_status" />
+            <result property="createTime" column="score_create_time" />
+            <result property="updateTime" column="score_update_time" />
+            <association property="examArrangement" javaType="com.course.c202301020241.model.ExamArrangement">
+                <id property="id" column="ea_id" />
+                <result property="name" column="exam_name" />
+                <result property="paperId" column="paper_id" />
+                <result property="status" column="exam_status" />
+                <result property="examPlace" column="exam_place" />
+                <result property="startTime" column="start_time" />
+                <result property="endTime" column="end_time" />
+                <result property="totalTime" column="total_time" />
+                <result property="creatorId" column="creator_id" />
+                <result property="createTime" column="exam_create_time" />
+                <result property="updateTime" column="exam_update_time" />
+            </association>
+        </collection>
+    </resultMap>
+</mapper>

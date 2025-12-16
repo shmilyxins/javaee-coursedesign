@@ -1,0 +1,143 @@
+package com.course.c202301020241.controller;
+
+import com.course.c202301020241.model.Question;
+import com.course.c202301020241.model.QuestionInfo;
+import com.course.c202301020241.service.QuestionService;
+import com.course.c202301020241.utils.Result;
+import com.github.pagehelper.PageInfo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@CrossOrigin
+@Controller
+@RestController
+public class QuestionController {
+    
+    @Autowired
+    private QuestionService questionService;
+    
+    @RequestMapping("/allQuestionsList")
+    public Result allQuestionsList() {
+        List<Question> questions = questionService.findAllQuestions();
+        return Result.ok().put("data", questions);
+    }
+    
+    @RequestMapping("/questionListByPage")
+    public Result questionListByPage(int pageNum, int pageSize) {
+        PageInfo<Question> questionList = questionService.getAllQuestionByPage(pageNum, pageSize);
+        return Result.ok().put("data", questionList);
+    }
+    
+    @RequestMapping("/findQuestionById")
+    public Result findQuestionById(int id) {
+        Question question = questionService.findQuestionById(id);
+        return Result.ok().put("data", question);
+    }
+    
+    @RequestMapping("/findQuestionsByIds")
+    public Result findQuestionsByIds(String ids) {
+        // 解析ID列表
+        String[] idArray = ids.split(",");
+        List<Integer> idList = new ArrayList<>();
+        for (String idStr : idArray) {
+            idList.add(Integer.parseInt(idStr.trim()));
+        }
+        
+        // 批量获取题目
+        List<Question> questions = questionService.findQuestionsByIds(idList);
+        return Result.ok().put("questions", questions);
+    }
+    
+    @RequestMapping("/deleteQuestionById")
+    public Result deleteQuestionById(int id) {
+        int result = questionService.deleteQuestionById(id);
+        if (result > 0) {
+            return Result.ok("删除成功");
+        }
+        return Result.error("删除失败");
+    }
+
+    @RequestMapping("/addQuestion")
+    public Result addQuestion(String content, Integer type, String subject, Integer difficulty,
+                              String description, String optionA, String optionB, String optionC, String optionD,
+                              String optionE, String optionF, String answer, String analysis , Integer creatorId) {
+        Question question = new Question();
+        question.setContent(content);
+        question.setType(type);
+        question.setSubject(subject);
+        question.setDifficulty(difficulty);
+        question.setDescription(description);
+        question.setCreatorId(creatorId);
+        question.setStatus(1);
+
+        QuestionInfo questionInfo = new QuestionInfo();
+        questionInfo.setOptionA(optionA);        
+        questionInfo.setOptionB(optionB);
+        questionInfo.setOptionC(optionC);
+        questionInfo.setOptionD(optionD);
+        questionInfo.setOptionE(optionE);
+        questionInfo.setOptionF(optionF);
+        questionInfo.setAnswer(answer);
+        questionInfo.setAnalysis(analysis);
+
+        question.setQuestionInfo(questionInfo);
+
+        int result = questionService.addQuestion(question);
+        if (result > 0) {
+            return Result.ok("添加成功");
+        }
+        return Result.error("添加失败");
+    }
+
+    @RequestMapping("/updateQuestion")
+    public Result updateQuestion(Integer id, String content, Integer type, String subject, Integer difficulty,
+                                 String description, Integer status,
+                                 String optionA, String optionB, String optionC, String optionD,
+                                 String optionE, String optionF, String answer, String analysis) {
+        Question question = questionService.findQuestionById(id);
+        if (question == null) {
+            return Result.error("题目不存在");
+        }
+
+        question.setContent(content);
+        question.setType(type);
+        question.setSubject(subject);
+        question.setDifficulty(difficulty);
+        question.setDescription(description);
+        question.setStatus(status);
+
+        QuestionInfo questionInfo = question.getQuestionInfo();
+        if (questionInfo == null) {
+            questionInfo = new QuestionInfo();
+            questionInfo.setQuestionId(id);
+        }
+        questionInfo.setOptionA(optionA);
+        questionInfo.setOptionB(optionB);
+        questionInfo.setOptionC(optionC);
+        questionInfo.setOptionD(optionD);
+        questionInfo.setOptionE(optionE);
+        questionInfo.setOptionF(optionF);
+        questionInfo.setAnswer(answer);
+        questionInfo.setAnalysis(analysis);
+
+        question.setQuestionInfo(questionInfo);
+
+        int result = questionService.updateQuestion(question);
+        if (result > 0) {
+            return Result.ok("修改成功");
+        }
+        return Result.error("修改失败");
+    }
+    
+    @RequestMapping("/searchQuestion")
+    public Result searchQuestion(String keyword) {
+        List<Question> questionList = questionService.findQuestionsBySubject(keyword);
+        return Result.ok().put("data", questionList);
+    }
+}

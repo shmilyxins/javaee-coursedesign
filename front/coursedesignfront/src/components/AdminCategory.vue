@@ -1,0 +1,1053 @@
+<template>
+  <div class="user-management-container">
+    <h1 class="page-title">分类管理</h1>
+    <el-card class="main-card">
+      <div class="search-bar">
+        <el-input 
+          v-model="searchKeyword" 
+          placeholder="请输入分类名称"
+          style="width: 300px;" 
+          @keyup.enter="searchCategory"
+          clearable
+        >
+          <template #prefix>
+            <el-icon class="search-icon"><Search /></el-icon>
+          </template>
+        </el-input>
+        <el-button type="success" @click="searchCategory" class="search-btn">
+          <el-icon><Search /></el-icon> 搜索
+        </el-button>
+        <el-button @click="resetSearch" class="reset-btn">重置</el-button>
+        <el-button type="primary" @click="showAddDialog" class="add-btn">
+          <el-icon><Plus /></el-icon> 新增分类
+        </el-button>
+      </div>
+      
+      <!-- 分类表格 -->
+      <el-table 
+        :data="categoryList" 
+        border 
+        :cell-style="{ padding: '12px' }"
+        style="width: 100%"
+        :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
+        empty-text="暂无数据"
+        v-loading="loading"
+      >
+        <el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
+        <el-table-column prop="name" label="分类名称" width="150" align="center" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="description" label="分类描述" width="200" align="center" show-overflow-tooltip></el-table-column>
+        <el-table-column prop="creatorId" label="创建者ID" width="100" align="center"></el-table-column>
+        <el-table-column label="状态" width="100" align="center">
+          <template #default="scope">
+            <el-tag :type="scope.row.status === 1 ? 'success' : 'danger'">
+              {{ scope.row.status === 1 ? '启用' : '禁用' }}
+            </el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column label="创建时间" width="180" align="center">
+          <template #default="scope">
+            {{ new Date(scope.row.createTime).toLocaleString('zh-CN') }}
+          </template>
+        </el-table-column>
+        <el-table-column label="更新时间" width="180" align="center">
+          <template #default="scope">
+            {{ new Date(scope.row.updateTime).toLocaleString('zh-CN') }}
+          </template>
+        </el-table-column>
+        <!-- 新增题目管理列 -->
+        <el-table-column label="题目管理" align="center" width="120">
+          <template #default="scope">
+            <el-button 
+              size="small" 
+              type="primary" 
+              @click="manageQuestions(scope.row)"
+              class="question-manage-btn"
+            >
+              管理题目
+            </el-button>
+          </template>
+        </el-table-column>
+        <el-table-column label="操作" align="center" width="180">
+          <template #default="scope">
+            <div class="operation-btn-group">
+              <el-button 
+                size="small" 
+                @click="showEditDialog(scope.row)"
+                class="edit-btn"
+              >
+                <el-icon><Edit /></el-icon> 编辑
+              </el-button>
+              <el-button 
+                size="small" 
+                type="danger" 
+                @click="deleteCategory(scope.row.id)"
+                class="delete-btn"
+              >
+                <el-icon><Delete /></el-icon> 删除
+              </el-button>
+            </div>
+          </template>
+        </el-table-column>
+      </el-table>
+      
+      <!-- 分页 -->
+      <el-pagination
+        background
+        layout="prev, pager, next, sizes, total"
+        :total="total"
+        :page-size="pageSize"
+        :current-page="currentPage"
+        @size-change="handleSizeChange"
+        @current-change="handleCurrentChange"
+        class="pagination"
+      />
+    </el-card>
+    
+    <!-- 添加/编辑分类对话框 -->
+    <el-dialog 
+      :title="dialogTitle" 
+      v-model="dialogVisible" 
+      width="500px"
+      :before-close="handleClose"
+      :destroy-on-close="true"
+    >
+      <el-form 
+        :model="form" 
+        :rules="categoryRules" 
+        ref="categoryFormRef" 
+        label-width="100px"
+        style="max-width: 600px"
+        class="user-form"
+      >
+        <el-form-item label="ID" v-if="!isAdd">
+          <el-input v-model="form.id" readonly />
+        </el-form-item>
+        <el-form-item label="分类名称" prop="name">
+          <el-input v-model="form.name" placeholder="请输入分类名称"></el-input>
+        </el-form-item>
+        <el-form-item label="分类描述" prop="description">
+          <el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入分类描述"></el-input>
+        </el-form-item>
+        <el-form-item label="状态" prop="status">
+          <el-radio-group v-model="form.status" class="gender-group">
+            <el-radio :label="1">启用</el-radio>
+            <el-radio :label="0">禁用</el-radio>
+          </el-radio-group>
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="dialogVisible = false">取消</el-button>
+          <el-button type="primary" @click="saveCategory">确认</el-button>
+        </div>
+      </template>
+    </el-dialog>
+    
+    <!-- 题目管理对话框 -->
+    <el-dialog 
+      title="题目管理" 
+      v-model="questionDialogVisible" 
+      width="80%"
+      :before-close="handleQuestionDialogClose"
+      :destroy-on-close="true"
+    >
+      <div class="question-management-section">
+        <div class="question-header">
+          <h3>分类 "{{ currentCategory.name }}" 下的题目</h3>
+          <el-button type="primary" @click="addQuestionToCategory" class="add-question-btn">
+            <el-icon><Plus /></el-icon> 添加题目
+          </el-button>
+        </div>
+        
+        <!-- 题目搜索 -->
+        <div class="question-search-bar">
+          <el-input 
+            v-model="questionSearchKeyword" 
+            placeholder="请输入题目内容关键词"
+            style="width: 300px;" 
+            @keyup.enter="searchQuestionsInCategory"
+            clearable
+          >
+            <template #prefix>
+              <el-icon class="search-icon"><Search /></el-icon>
+            </template>
+          </el-input>
+          <el-button type="success" @click="searchQuestionsInCategory" class="search-btn">
+            <el-icon><Search /></el-icon> 搜索
+          </el-button>
+          <el-button @click="resetQuestionSearch" class="reset-btn">重置</el-button>
+        </div>
+        
+        <!-- 题目表格 -->
+        <el-table 
+          :data="questionList" 
+          border 
+          :cell-style="{ padding: '12px' }" 
+          style="width: 100%"
+          :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
+          empty-text="暂无题目数据"
+          v-loading="questionLoading"
+          height="400"
+        >
+          <el-table-column label="ID" prop="id" align="center" width="80" />
+          <el-table-column label="题目内容" prop="content" align="center" show-overflow-tooltip width="200" />
+          <el-table-column label="答案" prop="questionInfo.answer" align="center" width="80" show-overflow-tooltip />
+          <el-table-column label="解析" prop="questionInfo.analysis" align="center" show-overflow-tooltip width="180" />
+          <el-table-column label="创建人ID" prop="creatorId" align="center" width="80" />
+          <el-table-column label="更新时间" align="center" width="180">
+            <template #default="scope">
+              {{new Date(scope.row.updateTime).toLocaleString('zh-CN')}}
+            </template>
+          </el-table-column>
+          <el-table-column label="类型" align="center" width="120">
+            <template #default="scope">
+              <span v-if="scope.row.type === 1" class="type-tag single-choice">单选题</span>
+              <span v-else-if="scope.row.type === 2" class="type-tag multiple-choice">多选题</span>
+              <span v-else-if="scope.row.type === 3" class="type-tag judge-choice">判断题</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="学科" prop="subject" align="center" width="100" />
+          <el-table-column label="难度" align="center" width="150">
+            <template #default="scope">
+              <el-rate v-model="scope.row.difficulty" disabled :max="5" />
+            </template>
+          </el-table-column>
+          <el-table-column label="操作" align="center" width="180">
+            <template #default="scope">
+              <div class="operation-btn-group">
+                <el-button 
+                  size="small" 
+                  @click="editQuestion(scope.row)"
+                  class="edit-btn"
+                >
+                  <el-icon><Edit /></el-icon> 编辑
+                </el-button>
+                <el-button 
+                  size="small" 
+                  type="danger" 
+                  @click="deleteQuestionFromCategory(scope.row.id)"
+                  class="delete-btn"
+                >
+                  <el-icon><Delete /></el-icon> 删除
+                </el-button>
+              </div>
+            </template>
+          </el-table-column>
+        </el-table>
+        
+        <!-- 题目分页 -->
+        <el-pagination
+          background
+          layout="prev, pager, next, sizes, total"
+          :total="questionTotal"
+          :page-size="questionPageSize"
+          :current-page="questionCurrentPage"
+          @size-change="handleQuestionSizeChange"
+          @current-change="handleQuestionCurrentChange"
+          class="pagination"
+        />
+      </div>
+    </el-dialog>
+    
+    <!-- 添加/编辑题目对话框 -->
+    <el-dialog 
+      :title="questionDialogTitle" 
+      v-model="questionDialogFormVisible" 
+      width="600px"
+      :before-close="handleQuestionFormClose"
+      :destroy-on-close="true"
+    >
+      <el-form 
+        :model="questionForm" 
+        label-width="100px" 
+        style="max-width: 600px" 
+        class="question-form"
+        :rules="questionRules"
+        ref="questionFormRef"
+      >
+        <el-form-item label="ID" v-if="!isAddQuestion">
+          <el-input v-model="questionForm.id" readonly />
+        </el-form-item>
+        <el-form-item label="题目内容" prop="content">
+          <el-input v-model="questionForm.content" type="textarea" :rows="3" />
+        </el-form-item>
+        <el-form-item label="题目描述">
+          <el-input v-model="questionForm.description" type="textarea" :rows="2" />
+        </el-form-item>
+        <el-form-item label="题目类型" prop="type">
+          <el-select v-model="questionForm.type" placeholder="请选择题目类型">
+            <el-option label="单选题" :value="1"></el-option>
+            <el-option label="多选题" :value="2"></el-option>
+            <el-option label="判断题" :value="3"></el-option>
+          </el-select>
+        </el-form-item>
+        <el-form-item label="学科" prop="subject">
+          <el-input v-model="questionForm.subject" :readonly="!isAddQuestion" />
+        </el-form-item>
+        <el-form-item label="难度">
+          <el-rate v-model="questionForm.difficulty" :max="5" />
+        </el-form-item>
+        
+        <!-- 选项区域，根据题目类型动态调整显示 -->
+        <template v-if="questionForm.type === 1 || questionForm.type === 2">
+          <el-form-item label="选项A">
+            <el-input v-model="questionForm.optionA" />
+          </el-form-item>
+          <el-form-item label="选项B">
+            <el-input v-model="questionForm.optionB" />
+          </el-form-item>
+          <el-form-item label="选项C">
+            <el-input v-model="questionForm.optionC" />
+          </el-form-item>
+          <el-form-item label="选项D">
+            <el-input v-model="questionForm.optionD" />
+          </el-form-item>
+          <el-form-item label="选项E" v-if="questionForm.type === 2">
+            <el-input v-model="questionForm.optionE" />
+          </el-form-item>
+          <el-form-item label="选项F" v-if="questionForm.type === 2">
+            <el-input v-model="questionForm.optionF" />
+          </el-form-item>
+        </template>
+        
+        <el-form-item label="正确答案" prop="answer">
+          <el-input 
+            v-model="questionForm.answer" 
+            placeholder="单选题填A/B/C/D，多选题填A,B,C（逗号分隔），判断题填对/错"
+          />
+        </el-form-item>
+        <el-form-item label="答案解析">
+          <el-input v-model="questionForm.analysis" type="textarea" :rows="2" />
+        </el-form-item>
+      </el-form>
+      
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="questionDialogFormVisible = false">取消</el-button>
+          <el-button type="primary" @click="saveQuestion">确认</el-button>
+        </div>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup>
+import { ref, onMounted, reactive } from 'vue'
+import axios from 'axios'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
+
+// 数据相关
+const categoryList = ref([])
+const loading = ref(false)
+const total = ref(0)
+const pageSize = ref(5)
+const currentPage = ref(1)
+
+// 搜索相关
+const searchKeyword = ref('')
+
+// 对话框相关
+const dialogVisible = ref(false)
+const dialogTitle = ref('')
+const isAdd = ref(false)
+
+// 分类表单
+const form = reactive({
+  id: '',
+  name: '',
+  description: '',
+  status: 1
+})
+
+// 表单验证规则
+const categoryRules = {
+  name: [
+    { required: true, message: '请输入分类名称', trigger: 'blur' },
+    { min: 1, max: 50, message: '长度在 1 到 50 个字符', trigger: 'blur' }
+  ],
+  description: [
+    { required: false, message: '请输入分类描述', trigger: 'blur' }
+  ],
+  status: [
+    { required: true, message: '请选择状态', trigger: 'blur' }
+  ]
+}
+
+// 表单引用
+const categoryFormRef = ref()
+
+// 获取分类列表数据（与题库管理方式一致）
+function getData() {
+  loading.value = true
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/category/categoryListByPage',
+    params: {
+      pageSize: pageSize.value,
+      pageNum: currentPage.value
+    }
+  }).then(res => {
+    console.log('获取分类列表响应:', res)
+    if (res.data && res.data.code === 0) {
+      // 检查返回的数据结构
+      if (res.data.data && res.data.data.list) {
+        categoryList.value = res.data.data.list
+        total.value = res.data.data.total || 0
+      } else if (Array.isArray(res.data.data)) {
+        // 如果直接返回数组
+        categoryList.value = res.data.data
+        total.value = res.data.data.length
+      } else {
+        // 如果返回的是单个对象或其他结构
+        categoryList.value = []
+        total.value = 0
+        console.warn('返回的数据结构不符合预期:', res.data.data)
+      }
+    } else {
+      ElMessage.error(res.data?.msg || '获取分类列表失败')
+      console.error("获取分类列表失败:", res.data)
+    }
+  }).catch(err => {
+    ElMessage.error('获取分类列表失败: ' + err.message)
+    console.error("获取分类列表失败:", err)
+  }).finally(() => {
+    loading.value = false
+  })
+}
+
+// 获取分类及其题目信息
+function getCategoriesWithQuestions() {
+  loading.value = true
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/category/getAllCategoriesWithQuestions'
+  }).then(res => {
+    // 这里可以处理返回的数据，如果需要在前端显示分类和题目的关联信息
+    console.log('分类及其题目信息:', res.data.data)
+  }).catch(err => {
+    ElMessage.error('获取分类及题目列表失败')
+    console.error("获取分类及题目列表失败:", err)
+  }).finally(() => {
+    loading.value = false
+  })
+}
+
+// 搜索分类
+function searchCategory() {
+  if (!searchKeyword.value.trim()) {
+    getData()
+    return
+  }
+  
+  loading.value = true
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/category/searchCategory',
+    params: { keyword: searchKeyword.value }
+  }).then(res => {
+    if (res.data && res.data.code === 0) {
+      categoryList.value = res.data.data || []
+      total.value = categoryList.value.length
+    } else {
+      ElMessage.error(res.data?.msg || '搜索分类失败')
+      console.error("搜索分类失败:", res.data)
+    }
+  }).catch(err => {
+    ElMessage.error('搜索分类失败: ' + err.message)
+    console.error("搜索分类失败:", err)
+  }).finally(() => {
+    loading.value = false
+  })
+}
+
+// 重置搜索
+function resetSearch() {
+  searchKeyword.value = ''
+  getData()
+}
+
+// 分页相关方法
+function handleCurrentChange(page) {
+  currentPage.value = page
+  getData()
+}
+
+function handleSizeChange(size) {
+  pageSize.value = size
+  currentPage.value = 1
+  getData()
+}
+
+// 显示添加对话框
+function showAddDialog() {
+  isAdd.value = true
+  dialogTitle.value = '新增分类'
+  dialogVisible.value = true
+  resetForm()
+}
+
+// 显示编辑对话框
+function showEditDialog(row) {
+  isAdd.value = false
+  dialogTitle.value = '编辑分类'
+  dialogVisible.value = true
+  
+  // 赋值
+  form.id = row.id
+  form.name = row.name
+  form.description = row.description
+  form.status = row.status
+}
+
+// 关闭对话框
+function handleClose() {
+  dialogVisible.value = false
+}
+
+// 重置表单
+function resetForm() {
+  form.id = ''
+  form.name = ''
+  form.description = ''
+  form.status = 1
+}
+
+// 保存分类
+function saveCategory() {
+  if (!categoryFormRef.value) return
+  
+  categoryFormRef.value.validate((valid) => {
+    if (valid) {
+      const url = isAdd.value ? 'addCategory' : 'updateCategory'
+      
+      // 获取当前登录用户的ID
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const currentUserId = currentUser.id || 1; // 默认为管理员ID
+      
+      const params = {
+        id: form.id,
+        name: form.name,
+        description: form.description,
+        creatorId: isAdd.value ? currentUserId : undefined, // 只在添加时设置创建者ID
+        status: form.status
+      }
+      
+      axios({
+        method: 'get',
+        url: `http://127.0.0.1:8080/category/${url}`,
+        params: params
+      }).then(res => {
+        ElMessage.success(isAdd.value ? '添加分类成功' : '更新分类成功')
+        dialogVisible.value = false
+        getData() // 刷新列表
+      }).catch(err => {
+        ElMessage.error(isAdd.value ? '添加分类失败' : '更新分类失败')
+        console.error(err)
+      })
+    }
+  })
+}
+
+// 删除分类
+function deleteCategory(id) {
+  ElMessageBox.confirm('确定要删除这个分类吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    axios({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/category/deleteCategory',
+      params: { id }
+    }).then(res => {
+      ElMessage.success('删除成功')
+      getData() // 刷新列表
+    }).catch(err => {
+      ElMessage.error('删除失败')
+      console.error(err)
+    })
+  }).catch(() => {
+    // 用户取消删除
+  })
+}
+
+// 组件挂载时获取数据
+onMounted(() => {
+  getData()
+})
+
+// 题目管理相关
+const questionDialogVisible = ref(false)
+const currentCategory = ref({})
+const questionList = ref([])
+const questionLoading = ref(false)
+const questionTotal = ref(0)
+const questionPageSize = ref(5)
+const questionCurrentPage = ref(1)
+const questionSearchKeyword = ref('')
+
+// 题目表单相关
+const questionDialogFormVisible = ref(false)
+const questionDialogTitle = ref('')
+const isAddQuestion = ref(false)
+const questionFormRef = ref()
+
+// 题目表单
+const questionForm = reactive({
+  id: '',
+  content: '',
+  description: '',
+  type: 1,
+  subject: '',
+  difficulty: 1,
+  optionA: '',
+  optionB: '',
+  optionC: '',
+  optionD: '',
+  optionE: '',
+  optionF: '',
+  answer: '',
+  analysis: ''
+})
+
+// 题目表单验证规则
+const questionRules = {
+  content: [
+    { required: true, message: '请输入题目内容', trigger: 'blur' }
+  ],
+  type: [
+    { required: true, message: '请选择题目类型', trigger: 'change' }
+  ],
+  subject: [
+    { required: true, message: '请输入学科名称', trigger: 'blur' }
+  ],
+  answer: [
+    { required: true, message: '请输入正确答案', trigger: 'blur' }
+  ]
+}
+
+// 管理题目
+function manageQuestions(row) {
+  currentCategory.value = row
+  questionDialogVisible.value = true
+  getQuestionsByCategory(row.name)
+}
+
+// 获取分类下的题目
+function getQuestionsByCategory(subject) {
+  questionLoading.value = true
+  // 获取所有题目，不分页，确保能获取到最新添加的题目
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/questionListByPage',
+    params: {
+      pageSize: 1000, // 获取所有题目
+      pageNum: 1
+    }
+  }).then(res => {
+    // 过滤出属于当前分类的题目
+    const allQuestions = res.data.data.list || []
+    questionList.value = allQuestions.filter(q => q.subject === subject)
+    questionTotal.value = questionList.value.length
+    // 重置分页参数
+    questionCurrentPage.value = 1
+  }).catch(err => {
+    ElMessage.error('获取题目列表失败')
+    console.error("获取题目列表失败:", err)
+  }).finally(() => {
+    questionLoading.value = false
+  })
+}
+
+// 搜索分类下的题目
+function searchQuestionsInCategory() {
+  if (!questionSearchKeyword.value.trim()) {
+    getQuestionsByCategory(currentCategory.value.name)
+    return
+  }
+  
+  questionLoading.value = true
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/searchQuestion',
+    params: { keyword: questionSearchKeyword.value }
+  }).then(res => {
+    // 过滤出属于当前分类的题目
+    const allQuestions = res.data.data || []
+    questionList.value = allQuestions.filter(q => q.subject === currentCategory.value.name)
+    questionTotal.value = questionList.value.length
+  }).catch(err => {
+    ElMessage.error('搜索题目失败')
+    console.error("搜索题目失败:", err)
+  }).finally(() => {
+    questionLoading.value = false
+  })
+}
+
+// 重置题目搜索
+function resetQuestionSearch() {
+  questionSearchKeyword.value = ''
+  getQuestionsByCategory(currentCategory.value.name)
+}
+
+// 题目分页相关方法
+function handleQuestionCurrentChange(page) {
+  questionCurrentPage.value = page
+  getQuestionsByCategory(currentCategory.value.name)
+}
+
+function handleQuestionSizeChange(size) {
+  questionPageSize.value = size
+  questionCurrentPage.value = 1
+  getQuestionsByCategory(currentCategory.value.name)
+}
+
+// 关闭题目对话框
+function handleQuestionDialogClose() {
+  questionDialogVisible.value = false
+  currentCategory.value = {}
+  questionList.value = []
+}
+
+// 添加题目到分类
+function addQuestionToCategory() {
+  isAddQuestion.value = true
+  questionDialogTitle.value = '添加题目'
+  questionDialogFormVisible.value = true
+  resetQuestionForm()
+  
+  // 设置默认学科为当前分类名称
+  questionForm.subject = currentCategory.value.name
+}
+
+// 编辑题目
+function editQuestion(row) {
+  isAddQuestion.value = false
+  questionDialogTitle.value = '编辑题目'
+  questionDialogFormVisible.value = true
+  
+  // 赋值基础信息
+  questionForm.id = row.id
+  questionForm.content = row.content
+  questionForm.description = row.description
+  questionForm.type = row.type
+  questionForm.subject = row.subject
+  questionForm.difficulty = row.difficulty
+  
+  // 提取questionInfo中的数据
+  const questionInfo = row.questionInfo || {}
+  questionForm.optionA = questionInfo.optionA || ''
+  questionForm.optionB = questionInfo.optionB || ''
+  questionForm.optionC = questionInfo.optionC || ''
+  questionForm.optionD = questionInfo.optionD || ''
+  questionForm.optionE = questionInfo.optionE || ''
+  questionForm.optionF = questionInfo.optionF || ''
+  questionForm.answer = questionInfo.answer || ''
+  questionForm.analysis = questionInfo.analysis || ''
+}
+
+// 重置题目表单
+function resetQuestionForm() {
+  questionForm.id = ''
+  questionForm.content = ''
+  questionForm.description = ''
+  questionForm.type = 1
+  questionForm.subject = currentCategory.value.name
+  questionForm.difficulty = 1
+  questionForm.optionA = ''
+  questionForm.optionB = ''
+  questionForm.optionC = ''
+  questionForm.optionD = ''
+  questionForm.optionE = ''
+  questionForm.optionF = ''
+  questionForm.answer = ''
+  questionForm.analysis = ''
+}
+
+// 关闭题目表单对话框
+function handleQuestionFormClose() {
+  questionDialogFormVisible.value = false
+}
+
+// 保存题目
+function saveQuestion() {
+  if (!questionFormRef.value) return
+  
+  questionFormRef.value.validate((valid) => {
+    if (valid) {
+      const url = isAddQuestion.value ? 'addQuestion' : 'updateQuestion'
+      
+      // 获取当前登录用户的ID
+      const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+      const currentUserId = currentUser.id || 1; // 默认为管理员ID
+      
+      const params = {
+        // 基础参数
+        id: questionForm.id, // 修改时需要传递id
+        content: questionForm.content,
+        type: questionForm.type,
+        subject: questionForm.subject,
+        difficulty: questionForm.difficulty,
+        description: questionForm.description,
+        status: 1, // 默认启用
+        // 平级选项和答案（与后端接口参数名完全一致）
+        optionA: questionForm.optionA,
+        optionB: questionForm.optionB,
+        optionC: questionForm.optionC,
+        optionD: questionForm.optionD,
+        optionE: questionForm.optionE,
+        optionF: questionForm.optionF,
+        answer: questionForm.answer,
+        analysis: questionForm.analysis,
+        creatorId: currentUserId
+      }
+      
+      axios({
+        method: 'get',
+        url: `http://127.0.0.1:8080/${url}`,
+        params: params
+      }).then(res => {
+        ElMessage.success(isAddQuestion.value ? '添加题目成功' : '更新题目成功')
+        questionDialogFormVisible.value = false
+        // 重置分页参数并刷新题目列表
+        questionCurrentPage.value = 1
+        getQuestionsByCategory(currentCategory.value.name) // 刷新题目列表
+      }).catch(err => {
+        ElMessage.error(isAddQuestion.value ? '添加题目失败' : '更新题目失败')
+        console.error(`${isAddQuestion.value ? '添加' : '更新'}题目失败:`, err)
+      })
+    }
+  })
+}
+
+// 从分类中删除题目
+function deleteQuestionFromCategory(id) {
+  ElMessageBox.confirm('确定要删除这个题目吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(() => {
+    axios({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/deleteQuestionById',
+      params: { id }
+    }).then(res => {
+      ElMessage.success('删除成功')
+      // 重置分页参数并刷新题目列表
+      questionCurrentPage.value = 1
+      getQuestionsByCategory(currentCategory.value.name) // 刷新题目列表
+    }).catch(err => {
+      ElMessage.error('删除失败')
+      console.error(err)
+    })
+  }).catch(() => {
+    // 用户取消删除
+  })
+}
+</script>
+
+<style scoped>
+.user-management-container {
+  padding: 20px;
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+.page-title {
+  color: #333;
+  margin: 0 0 20px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.main-card {
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.search-icon {
+  color: #909399;
+}
+
+.search-btn, .reset-btn, .add-btn {
+  padding: 8px 16px;
+}
+
+.add-btn {
+  margin-left: auto;
+}
+
+.pagination {
+  margin-top: 20px;
+  text-align: center;
+  padding: 10px 0;
+}
+
+.user-form {
+  margin-top: 15px;
+}
+
+.gender-group {
+  display: flex;
+  gap: 20px;
+  margin-top: 5px;
+}
+
+/* 优化后的操作栏样式 */
+.operation-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px; /* 按钮间距，视觉舒适 */
+}
+
+.edit-btn, .delete-btn, .question-manage-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  height: 32px;
+  min-width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px; /* 图标与文字间距 */
+}
+
+.edit-btn {
+  color: #409eff;
+  background-color: #ecf5ff;
+  border-color: #d9ecff;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: #409eff;
+  color: #fff;
+  border-color: #409eff;
+}
+
+.delete-btn {
+  background-color: #fe8b82;
+  border-color: #fecaca;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #ef4444;
+  border-color: #ef4444;
+}
+
+.question-manage-btn {
+  background-color: #67c23a;
+  border-color: #b3e19d;
+  color: #fff;
+  transition: all 0.2s ease;
+}
+
+.question-manage-btn:hover {
+  background-color: #529b2e;
+  border-color: #67c23a;
+}
+
+/* 题目管理对话框样式 */
+.question-management-section {
+  padding: 20px;
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.question-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.add-question-btn {
+  padding: 8px 16px;
+}
+
+.question-search-bar {
+  display: flex;
+  align-items: center;
+  padding: 15px 0;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* 题目类型标签样式 */
+.type-tag {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.single-choice {
+  background-color: #409eff;
+}
+
+.multiple-choice {
+  background-color: #67c23a;
+}
+
+.judge-choice {
+  background-color: #f9a825;
+}
+
+/* 对话框表单样式 */
+.question-form {
+  margin-top: 15px;
+}
+
+.el-form-item {
+  margin-bottom: 16px;
+}
+
+.el-textarea {
+  resize: vertical;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .add-btn {
+    margin-left: 0;
+    width: 100%;
+  }
+  
+  .el-input {
+    width: 100% !important;
+  }
+  
+  .question-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .question-search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</style>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.PaperQuestionMapper">
+    <insert id="addPaperQuestion" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.PaperQuestion">
+        INSERT INTO paper_question(paper_id, question_id, score, sort)
+        VALUES(#{paperId}, #{questionId}, #{score}, #{sort})
+    </insert>
+    
+    <update id="updatePaperQuestion" parameterType="com.course.c202301020241.model.PaperQuestion">
+        UPDATE paper_question 
+        SET paper_id=#{paperId}, question_id=#{questionId}, score=#{score}, sort=#{sort}
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deletePaperQuestionById" parameterType="integer">
+        DELETE FROM paper_question WHERE id=#{id}
+    </delete>
+    
+    <delete id="deletePaperQuestionByPaperId" parameterType="integer">
+        DELETE FROM paper_question WHERE paper_id=#{paperId}
+    </delete>
+    
+    <delete id="deletePaperQuestionByPaperIdAndQuestionId" parameterType="map">
+        DELETE FROM paper_question WHERE paper_id=#{paperId} AND question_id=#{questionId}
+    </delete>
+    
+    <select id="findPaperQuestionById" parameterType="integer" resultMap="paperQuestionMap">
+        SELECT 
+            id,
+            paper_id,
+            question_id,
+            score,
+            sort
+        FROM paper_question
+        WHERE id = #{id}
+    </select>
+    
+    <select id="findPaperQuestionsByPaperId" parameterType="integer" resultMap="paperQuestionMap">
+        SELECT 
+            id,
+            paper_id,
+            question_id,
+            score,
+            sort
+        FROM paper_question
+        WHERE paper_id = #{paperId}
+        ORDER BY sort ASC
+    </select>
+    
+    <select id="findPaperQuestionsByQuestionId" parameterType="integer" resultMap="paperQuestionMap">
+        SELECT 
+            id,
+            paper_id,
+            question_id,
+            score,
+            sort
+        FROM paper_question
+        WHERE question_id = #{questionId}
+    </select>
+    
+    <select id="findPaperQuestionsByPaperIdAndQuestionId" parameterType="map" resultMap="paperQuestionMap">
+        SELECT 
+            id,
+            paper_id,
+            question_id,
+            score,
+            sort
+        FROM paper_question
+        WHERE paper_id = #{paperId} AND question_id = #{questionId}
+    </select>
+    
+    <resultMap id="paperQuestionMap" type="PaperQuestion">
+        <id property="id" column="id"/>
+        <result property="paperId" column="paper_id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="score" column="score"/>
+        <result property="sort" column="sort"/>
+    </resultMap>
+</mapper>

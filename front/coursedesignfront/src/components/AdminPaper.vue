@@ -1,0 +1,1027 @@
+<template>
+	<div class="paper-management-container">
+		<h1 class="page-title">试卷管理</h1>
+		<el-card class="main-card">
+			<div class="search-bar">
+				<el-input v-model="searchKeyword" placeholder="请输入试卷名称" style="width: 300px;" @keyup.enter="searchPaper"
+					clearable>
+					<template #prefix>
+						<el-icon class="search-icon">
+							<Search />
+						</el-icon>
+					</template>
+				</el-input>
+				<el-button type="success" @click="searchPaper" class="search-btn">
+					<el-icon>
+						<Search />
+					</el-icon> 搜索
+				</el-button>
+				<el-button @click="resetSearch" class="reset-btn">重置</el-button>
+				<el-button type="primary" @click="showAddDialog" class="add-btn">
+					<el-icon>
+						<Plus />
+					</el-icon> 新增试卷
+				</el-button>
+			</div>
+
+			<!-- 试卷表格 -->
+			<el-table :data="paperList" border :cell-style="{ padding: '12px' }" style="width: 100%"
+				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }" empty-text="暂无数据"
+				v-loading="loading">
+				<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
+				<el-table-column prop="name" label="试卷名称" width="150" align="center"
+					show-overflow-tooltip></el-table-column>
+				<el-table-column prop="description" label="试卷描述" width="200" align="center"
+					show-overflow-tooltip></el-table-column>
+				<el-table-column label="组卷类型" width="120" align="center">
+					<template #default="scope">
+						<el-tag :type="scope.row.type === 1 ? 'primary' : 'success'">
+							{{ scope.row.type === 1 ? '自动组卷' : '手动组卷' }}
+						</el-tag>
+					</template>
+				</el-table-column>
+				<el-table-column prop="totalTime" label="考试时长(分钟)" width="120" align="center"></el-table-column>
+				<el-table-column prop="totalScore" label="总分" width="80" align="center"></el-table-column>
+				<el-table-column label="状态" width="100" align="center">
+					<template #default="scope">
+						<el-tag :type="scope.row.status === 1 ? 'success' : 'danger'">
+							{{ scope.row.status === 1 ? '启用' : '禁用' }}
+						</el-tag>
+					</template>
+				</el-table-column>
+				<el-table-column label="创建时间" width="180" align="center">
+					<template #default="scope">
+						{{ new Date(scope.row.createTime).toLocaleString('zh-CN') }}
+					</template>
+				</el-table-column>
+				<el-table-column label="试卷题目" align="center" width="140">
+					<template #default="scope">
+						<el-button size="small" @click="manageQuestions(scope.row)" class="question-btn">
+							<el-icon>
+								<Collection />
+							</el-icon> 管理题目
+						</el-button>
+					</template>
+				</el-table-column>
+				<el-table-column label="操作" align="center" width="200">
+					<template #default="scope">
+						<div class="operation-btn-group">
+							<el-button size="small" @click="showEditDialog(scope.row)" class="edit-btn">
+								<el-icon>
+									<Edit />
+								</el-icon> 编辑
+							</el-button>
+							<el-button size="small" type="danger" @click="deletePaper(scope.row.id)" class="delete-btn">
+								<el-icon>
+									<Delete />
+								</el-icon> 删除
+							</el-button>
+						</div>
+					</template>
+				</el-table-column>
+			</el-table>
+
+			<!-- 分页 -->
+			<el-pagination background layout="prev, pager, next, sizes, total" :total="total" :page-size="pageSize"
+				:current-page="currentPage" @size-change="handleSizeChange" @current-change="handleCurrentChange"
+				class="pagination" />
+		</el-card>
+
+		<!-- 添加/编辑试卷对话框 -->
+		<el-dialog :title="dialogTitle" v-model="dialogVisible" width="500px" :before-close="handleClose"
+			:destroy-on-close="true">
+			<el-form :model="form" :rules="paperRules" ref="paperFormRef" label-width="100px" style="max-width: 600px"
+				class="paper-form">
+				<el-form-item label="ID" v-if="!isAdd">
+					<el-input v-model="form.id" readonly />
+				</el-form-item>
+				<el-form-item label="试卷名称" prop="name">
+					<el-input v-model="form.name" placeholder="请输入试卷名称"></el-input>
+				</el-form-item>
+				<el-form-item label="试卷描述" prop="description">
+					<el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入试卷描述"></el-input>
+				</el-form-item>
+				<el-form-item label="组卷类型" prop="type">
+					<el-select v-model="form.type" placeholder="请选择组卷类型">
+						<el-option label="自动组卷" :value="1"></el-option>
+						<el-option label="手动组卷" :value="2"></el-option>
+					</el-select>
+				</el-form-item>
+				<el-form-item label="考试时长" prop="totalTime">
+					<el-input-number v-model="form.totalTime" :min="1" :max="300" controls-position="right" />
+					<span class="unit">分钟</span>
+				</el-form-item>
+				<el-form-item label="总分" prop="totalScore">
+					<el-input-number v-model="form.totalScore" :min="1" :max="1000" controls-position="right" />
+					<span class="unit">分</span>
+				</el-form-item>
+				<el-form-item label="状态" prop="status">
+					<el-radio-group v-model="form.status" class="gender-group">
+						<el-radio :label="1">启用</el-radio>
+						<el-radio :label="0">禁用</el-radio>
+					</el-radio-group>
+				</el-form-item>
+			</el-form>
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="dialogVisible = false">取消</el-button>
+					<el-button type="primary" @click="savePaper">确认</el-button>
+				</div>
+			</template>
+		</el-dialog>
+
+		<!-- 管理题目对话框 -->
+		<el-dialog title="管理试卷题目" v-model="questionDialogVisible" width="80%" :before-close="handleQuestionDialogClose"
+			:destroy-on-close="true">
+			<div class="question-management">
+				<div class="question-search">
+					<el-input v-model="questionSearchKeyword" placeholder="搜索题目内容" style="width: 300px;" clearable>
+						<template #prefix>
+							<el-icon class="search-icon">
+								<Search />
+							</el-icon>
+						</template>
+					</el-input>
+					<el-button type="success" @click="searchQuestions" class="search-btn">
+						<el-icon>
+							<Search />
+						</el-icon> 搜索
+					</el-button>
+					<el-button @click="resetQuestionSearch" class="reset-btn">重置</el-button>
+				</div>
+
+				<div class="question-content">
+					<div class="available-questions">
+						<h3>可选题目</h3>
+						<el-table :data="availableQuestions" border height="300" :cell-style="{ padding: '8px' }"
+							style="width: 100%" :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
+							empty-text="暂无数据" @selection-change="handleAvailableSelectionChange">
+							<el-table-column type="selection" width="50" align="center"></el-table-column>
+							<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
+							<el-table-column prop="content" label="题目内容" width="200" align="center"
+								show-overflow-tooltip></el-table-column>
+							<el-table-column label="类型" width="100" align="center">
+								<template #default="scope">
+									<el-tag
+										:type="scope.row.type === 1 ? 'primary' : (scope.row.type === 2 ? 'success' : 'warning')">
+										{{ scope.row.type === 1 ? '单选题' : (scope.row.type === 2 ? '多选题' : '判断题') }}
+									</el-tag>
+								</template>
+							</el-table-column>
+							<el-table-column prop="subject" label="学科" width="100" align="center"></el-table-column>
+							<el-table-column label="难度" width="150" align="center">
+								<template #default="scope">
+									<el-rate v-model="scope.row.difficulty" disabled :max="5" />
+								</template>
+							</el-table-column>
+						</el-table>
+
+						<div class="question-actions">
+							<span class="score-label">设置题目分数：</span>
+							<el-input-number v-model="selectedScore" :min="1" :max="100" size="small"
+								controls-position="right" style="width: 70px;" />
+							<el-button type="primary" @click="addQuestionsToPaper"
+								:disabled="selectedAvailableQuestions.length === 0">添加选中题目</el-button>
+						</div>
+					</div>
+
+					<div class="paper-questions">
+						<h3>试卷题目</h3>
+						<el-table :data="paperQuestions" border height="300" :cell-style="{ padding: '8px' }"
+							style="width: 100%" :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
+							empty-text="暂无数据" @selection-change="handlePaperSelectionChange">
+							<el-table-column type="selection" width="50" align="center"></el-table-column>
+							<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
+							<el-table-column prop="content" label="题目内容" width="200" align="center"
+								show-overflow-tooltip></el-table-column>
+							<el-table-column label="类型" width="100" align="center">
+								<template #default="scope">
+									<el-tag
+										:type="scope.row.type === 1 ? 'primary' : (scope.row.type === 2 ? 'success' : 'warning')">
+										{{ scope.row.type === 1 ? '单选题' : (scope.row.type === 2 ? '多选题' : '判断题') }}
+									</el-tag>
+								</template>
+							</el-table-column>
+							<el-table-column prop="subject" label="学科" width="100" align="center"></el-table-column>
+							<el-table-column label="分数" width="120" align="center">
+								<template #default="scope">
+									<el-input-number v-model="scope.row.score" :min="1" :max="100" size="small"
+										@change="(value) => handleScoreChange(scope.row, value)"
+										controls-position="right" style="width: 70px;" />
+								</template>
+							</el-table-column>
+							<el-table-column label="难度" width="150" align="center">
+								<template #default="scope">
+									<el-rate v-model="scope.row.difficulty" disabled :max="5" />
+								</template>
+							</el-table-column>
+							<el-table-column label="排序" width="120" align="center">
+								<template #default="scope">
+									<el-input-number v-model="scope.row.sort" :min="1" :max="1000" size="small"
+										@change="(value) => handleSortChange(scope.row, value)"
+										controls-position="right" style="width: 70px;" />
+								</template>
+							</el-table-column>
+						</el-table>
+
+						<div class="question-actions">
+							<el-button type="danger" @click="removeQuestionsFromPaper"
+								:disabled="selectedPaperQuestions.length === 0">移除选中题目</el-button>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="questionDialogVisible = false">取消</el-button>
+					<el-button type="primary" @click="savePaperQuestions">保存题目</el-button>
+				</div>
+			</template>
+		</el-dialog>
+	</div>
+</template>
+
+<script setup>
+	import {
+		ref,
+		onMounted,
+		reactive,
+		watch
+	} from 'vue'
+	import axios from 'axios'
+	import {
+		ElMessage,
+		ElMessageBox
+	} from 'element-plus'
+	import {
+		Edit,
+		Delete,
+		Search,
+		Plus,
+		Collection
+	} from '@element-plus/icons-vue'
+
+	// 数据相关
+	const paperList = ref([])
+	const loading = ref(false)
+	const total = ref(0)
+	const pageSize = ref(5)
+	const currentPage = ref(1)
+
+	// 搜索相关
+	const searchKeyword = ref('')
+
+	// 对话框相关
+	const dialogVisible = ref(false)
+	const questionDialogVisible = ref(false)
+	const dialogTitle = ref('')
+	const isAdd = ref(false)
+
+	// 试卷表单
+	const form = reactive({
+		id: '',
+		name: '',
+		description: '',
+		type: 1,
+		totalTime: 120,
+		totalScore: 100,
+		status: 1
+	})
+
+	// 表单验证规则
+	const paperRules = {
+		name: [{
+				required: true,
+				message: '请输入试卷名称',
+				trigger: 'blur'
+			},
+			{
+				min: 1,
+				max: 100,
+				message: '长度在 1 到 100 个字符',
+				trigger: 'blur'
+			}
+		],
+		description: [{
+			required: false,
+			message: '请输入试卷描述',
+			trigger: 'blur'
+		}],
+		type: [{
+			required: true,
+			message: '请选择组卷类型',
+			trigger: 'blur'
+		}],
+		totalTime: [{
+			required: true,
+			message: '请输入考试时长',
+			trigger: 'blur'
+		}],
+		totalScore: [{
+			required: true,
+			message: '请输入总分',
+			trigger: 'blur'
+		}],
+		status: [{
+			required: true,
+			message: '请选择状态',
+			trigger: 'blur'
+		}]
+	}
+
+	// 表单引用
+	const paperFormRef = ref()
+
+	// 获取试卷列表数据（分页）
+	function getData() {
+		loading.value = true
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/getPapersByPage',
+			params: {
+				pageNum: currentPage.value,
+				pageSize: pageSize.value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				paperList.value = res.data.data.list || []
+				total.value = res.data.data.total || 0
+			} else {
+				ElMessage.error('获取试卷列表失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('获取试卷列表失败')
+			console.error("获取试卷列表失败:", err)
+		}).finally(() => {
+			loading.value = false
+		})
+	}
+
+	// 搜索试卷
+	function searchPaper() {
+		if (!searchKeyword.value.trim()) {
+			getData()
+			return
+		}
+
+		loading.value = true
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/searchPapersByPage',
+			params: {
+				name: searchKeyword.value,
+				pageNum: currentPage.value,
+				pageSize: pageSize.value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				paperList.value = res.data.data.list || []
+				total.value = res.data.data.total || 0
+			} else {
+				ElMessage.error('搜索试卷失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('搜索试卷失败')
+			console.error("搜索试卷失败:", err)
+		}).finally(() => {
+			loading.value = false
+		})
+	}
+
+	// 重置搜索
+	function resetSearch() {
+		searchKeyword.value = ''
+		currentPage.value = 1
+		getData()
+	}
+
+	// 分页相关方法
+	function handleCurrentChange(page) {
+		currentPage.value = page
+		if (searchKeyword.value.trim()) {
+			searchPaper()
+		} else {
+			getData()
+		}
+	}
+
+	function handleSizeChange(size) {
+		pageSize.value = size
+		currentPage.value = 1
+		if (searchKeyword.value.trim()) {
+			searchPaper()
+		} else {
+			getData()
+		}
+	}
+
+	// 显示添加对话框
+	function showAddDialog() {
+		isAdd.value = true
+		dialogTitle.value = '新增试卷'
+		dialogVisible.value = true
+		resetForm()
+	}
+
+	// 显示编辑对话框
+	function showEditDialog(row) {
+		isAdd.value = false
+		dialogTitle.value = '编辑试卷'
+		dialogVisible.value = true
+
+		// 赋值
+		form.id = row.id
+		form.name = row.name
+		form.description = row.description
+		form.type = row.type
+		form.totalTime = row.totalTime
+		form.totalScore = row.totalScore
+		form.status = row.status
+	}
+
+	// 关闭对话框
+	function handleClose() {
+		dialogVisible.value = false
+	}
+
+	// 重置表单
+	function resetForm() {
+		form.id = ''
+		form.name = ''
+		form.description = ''
+		form.type = 1
+		form.totalTime = 120
+		form.totalScore = 100
+		form.status = 1
+	}
+
+	// 保存试卷
+	function savePaper() {
+		if (!paperFormRef.value) return
+
+		paperFormRef.value.validate((valid) => {
+			if (valid) {
+				const url = isAdd.value ? 'addPaper' : 'updatePaper'
+
+				// 获取当前登录用户的ID
+				const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+				const currentUserId = currentUser.id || 1; // 默认为管理员ID
+
+				const params = {
+					id: form.id,
+					name: form.name,
+					description: form.description,
+					type: form.type,
+					totalTime: form.totalTime,
+					totalScore: form.totalScore,
+					creatorId: isAdd.value ? currentUserId : undefined, // 只在添加时设置创建者ID
+					status: form.status
+				}
+
+				axios({
+					method: 'get',
+					url: `http://127.0.0.1:8080/paper/${url}`,
+					params: params
+				}).then(res => {
+					if (res.data.code === 0) {
+						ElMessage.success(isAdd.value ? '添加试卷成功' : '更新试卷成功')
+						dialogVisible.value = false
+						getData() // 刷新列表
+					} else {
+						ElMessage.error(isAdd.value ? '添加试卷失败: ' + res.data.msg : '更新试卷失败: ' + res.data
+							.msg)
+					}
+				}).catch(err => {
+					ElMessage.error(isAdd.value ? '添加试卷失败' : '更新试卷失败')
+					console.error(err)
+				})
+			}
+		})
+	}
+
+	// 删除试卷
+	function deletePaper(id) {
+		ElMessageBox.confirm('确定要删除这个试卷吗？删除试卷将同时删除试卷中的所有题目关联关系。', '提示', {
+			confirmButtonText: '确定',
+			cancelButtonText: '取消',
+			type: 'warning'
+		}).then(() => {
+			axios({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/paper/deletePaper',
+				params: {
+					id
+				}
+			}).then(res => {
+				if (res.data.code === 0) {
+					ElMessage.success('删除成功')
+					getData() // 刷新列表
+				} else {
+					ElMessage.error('删除失败: ' + res.data.msg)
+				}
+			}).catch(err => {
+				ElMessage.error('删除失败')
+				console.error(err)
+			})
+		}).catch(() => {
+			// 用户取消删除
+		})
+	}
+
+	// 管理题目相关
+	const currentPaperId = ref(null)
+	const availableQuestions = ref([])
+	const paperQuestions = ref([])
+	const questionSearchKeyword = ref('')
+	const selectedAvailableQuestions = ref([])
+	const selectedPaperQuestions = ref([])
+	const selectedScore = ref(1)
+
+	// 管理试卷题目
+	function manageQuestions(paper) {
+		currentPaperId.value = paper.id
+		questionDialogVisible.value = true
+		getAvailableQuestions()
+		getPaperQuestions()
+	}
+
+	// 获取可选题目
+	function getAvailableQuestions() {
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/questionListByPage',
+			params: {
+				pageSize: 1000, // 获取所有题目
+				pageNum: 1
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				availableQuestions.value = res.data.data.list || []
+			} else {
+				ElMessage.error('获取题目列表失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('获取题目列表失败')
+			console.error("获取题目列表失败:", err)
+		})
+	}
+
+	// 获取试卷中的题目
+	function getPaperQuestions() {
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
+			params: {
+				id: currentPaperId.value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				paperQuestions.value = res.data.paperWithQuestions.questionList || []
+			} else {
+				ElMessage.error('获取试卷题目失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('获取试卷题目失败')
+			console.error("获取试卷题目失败:", err)
+		})
+	}
+
+	// 搜索题目
+	function searchQuestions() {
+		if (!questionSearchKeyword.value.trim()) {
+			getAvailableQuestions()
+			return
+		}
+
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/searchQuestion',
+			params: {
+				keyword: questionSearchKeyword.value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				availableQuestions.value = res.data.data || []
+			} else {
+				ElMessage.error('搜索题目失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('搜索题目失败')
+			console.error("搜索题目失败:", err)
+		})
+	}
+
+	// 重置题目搜索
+	function resetQuestionSearch() {
+		questionSearchKeyword.value = ''
+		getAvailableQuestions()
+	}
+
+	// 处理可选题目选择变化
+	function handleAvailableSelectionChange(selection) {
+		selectedAvailableQuestions.value = selection
+	}
+
+	// 处理试卷题目选择变化
+	function handlePaperSelectionChange(selection) {
+		selectedPaperQuestions.value = selection
+	}
+
+	// 处理分数变化
+	function handleScoreChange(question, value) {
+		// 更新题目分数
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/updateQuestionScoreInPaper',
+			params: {
+				paperId: currentPaperId.value,
+				questionId: question.id,
+				score: value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				ElMessage.success('题目分数更新成功')
+			} else {
+				ElMessage.error('题目分数更新失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('题目分数更新失败')
+			console.error("题目分数更新失败:", err)
+		})
+	}
+
+	// 处理排序变化
+	function handleSortChange(question, value) {
+		// 更新题目排序
+		axios({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/updateQuestionSortInPaper',
+			params: {
+				paperId: currentPaperId.value,
+				questionId: question.id,
+				sort: value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				ElMessage.success('题目排序更新成功')
+			} else {
+				ElMessage.error('题目排序更新失败: ' + res.data.msg)
+			}
+		}).catch(err => {
+			ElMessage.error('题目排序更新失败')
+			console.error("题目排序更新失败:", err)
+		})
+	}
+
+	// 计算下一个序号
+	function getNextSortNumber() {
+		if (paperQuestions.value.length === 0) {
+			return 1;
+		}
+
+		// 找到当前最大的序号并加1
+		const maxSort = Math.max(...paperQuestions.value.map(q => q.sort || 0));
+		return maxSort + 1;
+	}
+
+	// 添加题目到试卷
+	function addQuestionsToPaper() {
+		if (selectedAvailableQuestions.value.length === 0) {
+			ElMessage.warning('请先选择要添加的题目')
+			return
+		}
+
+		let successCount = 0
+		let failCount = 0
+
+		// 获取下一个序号
+		const nextSort = getNextSortNumber();
+
+		selectedAvailableQuestions.value.forEach((question, index) => {
+			axios({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/paper/addQuestionToPaper',
+				params: {
+					paperId: currentPaperId.value,
+					questionId: question.id,
+					score: selectedScore.value,
+					sort: nextSort + index // 自动递增序号
+				}
+			}).then(res => {
+				if (res.data.code === 0) {
+					successCount++
+				} else {
+					failCount++
+				}
+
+				// 检查是否所有请求都已完成
+				if (successCount + failCount === selectedAvailableQuestions.value.length) {
+					if (successCount > 0) {
+						ElMessage.success(`成功添加 ${successCount} 道题目`)
+					}
+					if (failCount > 0) {
+						ElMessage.error(`${failCount} 道题目添加失败`)
+					}
+
+					// 刷新题目列表
+					getPaperQuestions()
+				}
+			}).catch(err => {
+				failCount++
+				console.error("添加题目失败:", err)
+
+				// 检查是否所有请求都已完成
+				if (successCount + failCount === selectedAvailableQuestions.value.length) {
+					if (successCount > 0) {
+						ElMessage.success(`成功添加 ${successCount} 道题目`)
+					}
+					ElMessage.error(`${failCount} 道题目添加失败`)
+
+					// 刷新题目列表
+					getPaperQuestions()
+				}
+			})
+		})
+	}
+
+	// 从试卷中移除题目
+	function removeQuestionsFromPaper() {
+		if (selectedPaperQuestions.value.length === 0) {
+			ElMessage.warning('请先选择要移除的题目')
+			return
+		}
+
+		let successCount = 0
+		let failCount = 0
+
+		selectedPaperQuestions.value.forEach(question => {
+			axios({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/paper/removeQuestionFromPaper',
+				params: {
+					paperId: currentPaperId.value,
+					questionId: question.id
+				}
+			}).then(res => {
+				if (res.data.code === 0) {
+					successCount++
+				} else {
+					failCount++
+				}
+
+				// 检查是否所有请求都已完成
+				if (successCount + failCount === selectedPaperQuestions.value.length) {
+					if (successCount > 0) {
+						ElMessage.success(`成功移除 ${successCount} 道题目`)
+					}
+					if (failCount > 0) {
+						ElMessage.error(`${failCount} 道题目移除失败`)
+					}
+
+					// 刷新题目列表
+					getPaperQuestions()
+				}
+			}).catch(err => {
+				failCount++
+				console.error("移除题目失败:", err)
+
+				// 检查是否所有请求都已完成
+				if (successCount + failCount === selectedPaperQuestions.value.length) {
+					if (successCount > 0) {
+						ElMessage.success(`成功移除 ${successCount} 道题目`)
+					}
+					ElMessage.error(`${failCount} 道题目移除失败`)
+
+					// 刷新题目列表
+					getPaperQuestions()
+				}
+			})
+		})
+	}
+
+	// 保存试卷题目
+	function savePaperQuestions() {
+		// 获取当前试卷的所有题目ID和分数
+		const paperQuestionsData = paperQuestions.value.map(question => ({
+			questionId: question.id,
+			score: question.score,
+			sort: question.sort
+		}));
+
+		// 调用后端API保存试卷题目
+		axios({
+			method: 'post',
+			url: 'http://127.0.0.1:8080/paper/savePaperQuestions',
+			data: {
+				paperId: currentPaperId.value,
+				paperQuestions: paperQuestionsData
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				ElMessage.success('题目保存成功');
+				questionDialogVisible.value = false;
+			} else {
+				ElMessage.error('保存题目失败: ' + res.data.msg);
+			}
+		}).catch(err => {
+			ElMessage.error('保存题目失败');
+			console.error("保存题目失败:", err);
+		});
+	}
+
+	// 关闭题目管理对话框
+	function handleQuestionDialogClose() {
+		questionDialogVisible.value = false
+		currentPaperId.value = null
+		availableQuestions.value = []
+		paperQuestions.value = []
+		selectedAvailableQuestions.value = []
+		selectedPaperQuestions.value = []
+	}
+
+	// 组件挂载时获取数据
+	onMounted(() => {
+		getData()
+	})
+</script>
+
+<style scoped>
+	.paper-management-container {
+		padding: 20px;
+		background-color: #f5f7fa;
+		min-height: 100vh;
+	}
+
+	.page-title {
+		color: #333;
+		margin: 0 0 20px 0;
+		padding-bottom: 10px;
+		border-bottom: 1px solid #e5e7eb;
+	}
+
+	.main-card {
+		box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
+		border-radius: 6px;
+		overflow: hidden;
+	}
+
+	.search-bar {
+		display: flex;
+		align-items: center;
+		padding: 15px 20px;
+		background-color: #fff;
+		border-bottom: 1px solid #f0f0f0;
+		gap: 15px;
+		flex-wrap: wrap;
+	}
+
+	.search-icon {
+		color: #909399;
+	}
+
+	.search-btn,
+	.reset-btn,
+	.add-btn {
+		padding: 8px 16px;
+	}
+
+	.add-btn {
+		margin-left: auto;
+	}
+
+	.pagination {
+		margin-top: 20px;
+		text-align: center;
+		padding: 10px 0;
+	}
+
+	.paper-form {
+		margin-top: 15px;
+	}
+
+	.gender-group {
+		display: flex;
+		gap: 20px;
+		margin-top: 5px;
+	}
+
+	.unit {
+		margin-left: 10px;
+		color: #666;
+	}
+
+	/* 操作栏样式 */
+	.operation-btn-group {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+	}
+
+	.edit-btn,
+	.question-btn,
+	.delete-btn {
+		padding: 6px 12px;
+		font-size: 13px;
+		height: 32px;
+		min-width: 70px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+	}
+
+	.edit-btn {
+		color: #409eff;
+		background-color: #ecf5ff;
+		border-color: #d9ecff;
+		transition: all 0.2s ease;
+	}
+
+	.edit-btn:hover {
+		background-color: #409eff;
+		color: #fff;
+		border-color: #409eff;
+	}
+
+	.question-btn {
+		color: #67c23a;
+		background-color: #f0f9eb;
+		border-color: #c2e7b0;
+		transition: all 0.2s ease;
+	}
+
+	.question-btn:hover {
+		background-color: #67c23a;
+		color: #fff;
+		border-color: #67c23a;
+	}
+
+	.delete-btn {
+		background-color: #fe8b82;
+		border-color: #fecaca;
+		transition: all 0.2s ease;
+	}
+
+	.delete-btn:hover {
+		background-color: #ef4444;
+		border-color: #ef4444;
+	}
+
+	/* 题目管理样式 */
+	.question-management {
+		padding: 20px;
+	}
+
+	.question-search {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		margin-bottom: 20px;
+	}
+
+	.question-content {
+		display: flex;
+		flex-direction: column;
+		gap: 30px;
+	}
+
+	.available-questions,
+	.paper-questions {
+		border: 1px solid #ebeef5;
+		border-radius: 4px;
+		padding: 15px;
+	}
+
+	.available-questions h3,
+	.paper-questions h3 {
+		margin-top: 0;
+		margin-bottom: 15px;
+		color: #333;
+	}
+
+	.question-actions {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		margin-top: 15px;
+	}
+
+	/* 响应式调整 */
+	@media (max-width: 768px) {
+		.search-bar {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.add-btn {
+			margin-left: 0;
+			width: 100%;
+		}
+
+		.el-input {
+			width: 100% !important;
+		}
+	}
+</style>

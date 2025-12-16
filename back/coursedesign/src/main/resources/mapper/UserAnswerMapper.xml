@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.UserAnswerMapper">
+    <insert id="addUserAnswer" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.UserAnswer">
+        INSERT INTO user_answer(exam_record_id, question_id, user_answer, correct_answer, is_correct, score, question_score, create_time, update_time)
+        VALUES(#{examRecordId}, #{questionId}, #{userAnswer}, #{correctAnswer}, #{isCorrect}, #{score}, #{questionScore}, NOW(), NOW())
+    </insert>
+    
+    <insert id="addUserAnswers" parameterType="java.util.List">
+        INSERT INTO user_answer(exam_record_id, question_id, user_answer, correct_answer, is_correct, score, question_score, create_time, update_time)
+        VALUES
+        <foreach collection="list" item="item" separator=",">
+            (#{item.examRecordId}, #{item.questionId}, #{item.userAnswer}, #{item.correctAnswer}, #{item.isCorrect}, #{item.score}, #{item.questionScore}, NOW(), NOW())
+        </foreach>
+    </insert>
+    
+    <update id="updateUserAnswer" parameterType="com.course.c202301020241.model.UserAnswer">
+        UPDATE user_answer 
+        SET exam_record_id=#{examRecordId}, question_id=#{questionId}, user_answer=#{userAnswer}, 
+            correct_answer=#{correctAnswer}, is_correct=#{isCorrect}, score=#{score}, 
+            question_score=#{questionScore}, update_time=NOW()
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deleteUserAnswerById" parameterType="integer">
+        DELETE FROM user_answer WHERE id=#{id}
+    </delete>
+    
+    <delete id="deleteUserAnswersByExamRecordId" parameterType="integer">
+        DELETE FROM user_answer WHERE exam_record_id=#{examRecordId}
+    </delete>
+    
+    <select id="findUserAnswerById" parameterType="integer" resultMap="userAnswerMap">
+        SELECT 
+            ua.id,
+            ua.exam_record_id,
+            ua.question_id,
+            ua.user_answer,
+            ua.correct_answer,
+            ua.is_correct,
+            ua.score,
+            ua.question_score,
+            ua.create_time,
+            ua.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            er.id AS er_id,
+            er.user_id AS er_user_id,
+            er.paper_id AS er_paper_id
+        FROM user_answer ua
+        LEFT JOIN question q ON ua.question_id = q.id
+        LEFT JOIN exam_record er ON ua.exam_record_id = er.id
+        WHERE ua.id = #{id}
+    </select>
+    
+    <select id="findUserAnswersByExamRecordId" parameterType="integer" resultMap="userAnswerMap">
+        SELECT 
+            ua.id,
+            ua.exam_record_id,
+            ua.question_id,
+            ua.user_answer,
+            ua.correct_answer,
+            ua.is_correct,
+            ua.score,
+            ua.question_score,
+            ua.create_time,
+            ua.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            er.id AS er_id,
+            er.user_id AS er_user_id,
+            er.paper_id AS er_paper_id
+        FROM user_answer ua
+        LEFT JOIN question q ON ua.question_id = q.id
+        LEFT JOIN exam_record er ON ua.exam_record_id = er.id
+        WHERE ua.exam_record_id = #{examRecordId}
+        ORDER BY ua.id
+    </select>
+    
+    <select id="findUserAnswersByQuestionId" parameterType="integer" resultMap="userAnswerMap">
+        SELECT 
+            ua.id,
+            ua.exam_record_id,
+            ua.question_id,
+            ua.user_answer,
+            ua.correct_answer,
+            ua.is_correct,
+            ua.score,
+            ua.question_score,
+            ua.create_time,
+            ua.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            er.id AS er_id,
+            er.user_id AS er_user_id,
+            er.paper_id AS er_paper_id
+        FROM user_answer ua
+        LEFT JOIN question q ON ua.question_id = q.id
+        LEFT JOIN exam_record er ON ua.exam_record_id = er.id
+        WHERE ua.question_id = #{questionId}
+        ORDER BY ua.id
+    </select>
+    
+    <select id="findAllUserAnswers" resultMap="userAnswerMap">
+        SELECT 
+            ua.id,
+            ua.exam_record_id,
+            ua.question_id,
+            ua.user_answer,
+            ua.correct_answer,
+            ua.is_correct,
+            ua.score,
+            ua.question_score,
+            ua.create_time,
+            ua.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            er.id AS er_id,
+            er.user_id AS er_user_id,
+            er.paper_id AS er_paper_id
+        FROM user_answer ua
+        LEFT JOIN question q ON ua.question_id = q.id
+        LEFT JOIN exam_record er ON ua.exam_record_id = er.id
+        ORDER BY ua.id
+    </select>
+    
+    <resultMap id="userAnswerMap" type="com.course.c202301020241.model.UserAnswer">
+        <id property="id" column="id"/>
+        <result property="examRecordId" column="exam_record_id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="userAnswer" column="user_answer"/>
+        <result property="correctAnswer" column="correct_answer"/>
+        <result property="isCorrect" column="is_correct"/>
+        <result property="score" column="score"/>
+        <result property="questionScore" column="question_score"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="question" javaType="com.course.c202301020241.model.Question">
+            <id property="id" column="q_id"/>
+            <result property="content" column="q_content"/>
+            <result property="type" column="q_type"/>
+        </association>
+        <association property="examRecord" javaType="com.course.c202301020241.model.ExamRecord">
+            <id property="id" column="er_id"/>
+            <result property="userId" column="er_user_id"/>
+            <result property="paperId" column="er_paper_id"/>
+        </association>
+    </resultMap>
+</mapper>

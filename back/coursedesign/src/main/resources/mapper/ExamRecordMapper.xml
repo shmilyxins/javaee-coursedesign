@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.ExamRecordMapper">
+    <insert id="addExamRecord" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.ExamRecord">
+        INSERT INTO exam_record(user_id, paper_id, paper_name, exam_type, total_score, user_score, 
+                               question_count, correct_count, start_time, end_time, time_used, status, create_time, update_time)
+        VALUES(#{userId}, #{paperId}, #{paperName}, #{examType}, #{totalScore}, #{userScore}, 
+               #{questionCount}, #{correctCount}, #{startTime}, #{endTime}, #{timeUsed}, #{status}, NOW(), NOW())
+    </insert>
+    
+    <update id="updateExamRecord" parameterType="com.course.c202301020241.model.ExamRecord">
+        UPDATE exam_record 
+        SET user_id=#{userId}, paper_id=#{paperId}, paper_name=#{paperName}, exam_type=#{examType}, 
+            total_score=#{totalScore}, user_score=#{userScore}, question_count=#{questionCount}, 
+            correct_count=#{correctCount}, start_time=#{startTime}, end_time=#{endTime}, 
+            time_used=#{timeUsed}, status=#{status}, update_time=NOW()
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deleteExamRecordById" parameterType="integer">
+        DELETE FROM exam_record WHERE id=#{id}
+    </delete>
+    
+    <select id="findExamRecordById" parameterType="integer" resultMap="examRecordMap">
+        SELECT 
+            er.id,
+            er.user_id,
+            er.paper_id,
+            er.paper_name,
+            er.exam_type,
+            er.total_score,
+            er.user_score,
+            er.question_count,
+            er.correct_count,
+            er.start_time,
+            er.end_time,
+            er.time_used,
+            er.status,
+            er.create_time,
+            er.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            u.role,
+            u.status AS u_status,
+            u.create_time AS u_create_time,
+            u.update_time AS u_update_time,
+            ua.id AS ua_id,
+            ua.question_id AS ua_question_id,
+            ua.user_answer AS ua_user_answer,
+            ua.correct_answer AS ua_correct_answer,
+            ua.is_correct AS ua_is_correct,
+            ua.score AS ua_score,
+            ua.question_score AS ua_question_score,
+            ua.create_time AS ua_create_time,
+            ua.update_time AS ua_update_time
+        FROM exam_record er
+        LEFT JOIN user u ON er.user_id = u.id
+        LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        WHERE er.id = #{id}
+    </select>
+    
+    <select id="findExamRecordsByUserId" parameterType="integer" resultMap="examRecordMap">
+        SELECT 
+            er.id,
+            er.user_id,
+            er.paper_id,
+            er.paper_name,
+            er.exam_type,
+            er.total_score,
+            er.user_score,
+            er.question_count,
+            er.correct_count,
+            er.start_time,
+            er.end_time,
+            er.time_used,
+            er.status,
+            er.create_time,
+            er.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            u.role,
+            u.status AS u_status,
+            u.create_time AS u_create_time,
+            u.update_time AS u_update_time,
+            ua.id AS ua_id,
+            ua.question_id AS ua_question_id,
+            ua.user_answer AS ua_user_answer,
+            ua.correct_answer AS ua_correct_answer,
+            ua.is_correct AS ua_is_correct,
+            ua.score AS ua_score,
+            ua.question_score AS ua_question_score,
+            ua.create_time AS ua_create_time,
+            ua.update_time AS ua_update_time
+        FROM exam_record er
+        LEFT JOIN user u ON er.user_id = u.id
+        LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        WHERE er.user_id = #{userId}
+        ORDER BY er.create_time DESC, ua.id
+    </select>
+    
+    <select id="findExamRecordsByUserIdAndType" resultMap="examRecordMap">
+        SELECT 
+            er.id,
+            er.user_id,
+            er.paper_id,
+            er.paper_name,
+            er.exam_type,
+            er.total_score,
+            er.user_score,
+            er.question_count,
+            er.correct_count,
+            er.start_time,
+            er.end_time,
+            er.time_used,
+            er.status,
+            er.create_time,
+            er.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            u.role,
+            u.status AS u_status,
+            u.create_time AS u_create_time,
+            u.update_time AS u_update_time,
+            ua.id AS ua_id,
+            ua.question_id AS ua_question_id,
+            ua.user_answer AS ua_user_answer,
+            ua.correct_answer AS ua_correct_answer,
+            ua.is_correct AS ua_is_correct,
+            ua.score AS ua_score,
+            ua.question_score AS ua_question_score,
+            ua.create_time AS ua_create_time,
+            ua.update_time AS ua_update_time
+        FROM exam_record er
+        LEFT JOIN user u ON er.user_id = u.id
+        LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        WHERE er.user_id = #{userId} AND er.exam_type = #{examType}
+        ORDER BY er.create_time DESC, ua.id
+    </select>
+    
+    <select id="findAllExamRecords" resultMap="examRecordMap">
+        SELECT 
+            er.id,
+            er.user_id,
+            er.paper_id,
+            er.paper_name,
+            er.exam_type,
+            er.total_score,
+            er.user_score,
+            er.question_count,
+            er.correct_count,
+            er.start_time,
+            er.end_time,
+            er.time_used,
+            er.status,
+            er.create_time,
+            er.update_time,
+            u.id AS u_id,
+            u.username,
+            u.email,
+            u.phone,
+            u.role,
+            u.status AS u_status,
+            u.create_time AS u_create_time,
+            u.update_time AS u_update_time,
+            ua.id AS ua_id,
+            ua.question_id AS ua_question_id,
+            ua.user_answer AS ua_user_answer,
+            ua.correct_answer AS ua_correct_answer,
+            ua.is_correct AS ua_is_correct,
+            ua.score AS ua_score,
+            ua.question_score AS ua_question_score,
+            ua.create_time AS ua_create_time,
+            ua.update_time AS ua_update_time
+        FROM exam_record er
+        LEFT JOIN user u ON er.user_id = u.id
+        LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        ORDER BY er.create_time DESC, ua.id
+    </select>
+    
+    <resultMap id="examRecordMap" type="com.course.c202301020241.model.ExamRecord">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="paperId" column="paper_id"/>
+        <result property="paperName" column="paper_name"/>
+        <result property="examType" column="exam_type"/>
+        <result property="totalScore" column="total_score"/>
+        <result property="userScore" column="user_score"/>
+        <result property="questionCount" column="question_count"/>
+        <result property="correctCount" column="correct_count"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="timeUsed" column="time_used"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="user" javaType="com.course.c202301020241.model.User">
+            <id property="id" column="u_id"/>
+            <result property="username" column="username"/>
+            <result property="email" column="email"/>
+            <result property="phone" column="phone"/>
+            <result property="role" column="role"/>
+            <result property="status" column="u_status"/>
+            <result property="createTime" column="u_create_time"/>
+            <result property="updateTime" column="u_update_time"/>
+        </association>
+        <collection property="userAnswers" ofType="com.course.c202301020241.model.UserAnswer">
+            <id property="id" column="ua_id"/>
+            <result property="examRecordId" column="id"/>
+            <result property="questionId" column="ua_question_id"/>
+            <result property="userAnswer" column="ua_user_answer"/>
+            <result property="correctAnswer" column="ua_correct_answer"/>
+            <result property="isCorrect" column="ua_is_correct"/>
+            <result property="score" column="ua_score"/>
+            <result property="questionScore" column="ua_question_score"/>
+            <result property="createTime" column="ua_create_time"/>
+            <result property="updateTime" column="ua_update_time"/>
+        </collection>
+    </resultMap>
+</mapper>

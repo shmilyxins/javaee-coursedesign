@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.QuestionMapper">
+    <insert id="addQuestion" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.Question">
+        INSERT INTO question(content, type, subject, difficulty, description, creator_id, status, create_time, update_time)
+        VALUES(#{content}, #{type}, #{subject}, #{difficulty}, #{description}, #{creatorId}, #{status}, NOW(), NOW())
+    </insert>
+    
+    <insert id="addQuestionInfo" parameterType="com.course.c202301020241.model.QuestionInfo">
+        INSERT INTO question_info(question_id, option_a, option_b, option_c, option_d, option_e, option_f, answer, analysis)
+        VALUES(#{questionId}, #{optionA}, #{optionB}, #{optionC}, #{optionD}, #{optionE}, #{optionF}, #{answer}, #{analysis})
+    </insert>
+    
+    <update id="updateQuestion" parameterType="com.course.c202301020241.model.Question">
+        UPDATE question 
+        SET content=#{content}, type=#{type}, subject=#{subject}, difficulty=#{difficulty}, description=#{description}, 
+            creator_id=#{creatorId}, status=#{status}, update_time=NOW()
+        WHERE id=#{id}
+    </update>
+    
+    <update id="updateQuestionInfo" parameterType="com.course.c202301020241.model.QuestionInfo">
+        UPDATE question_info 
+        SET option_a=#{optionA}, option_b=#{optionB}, option_c=#{optionC}, option_d=#{optionD}, 
+            option_e=#{optionE}, option_f=#{optionF}, answer=#{answer}, analysis=#{analysis}
+        WHERE question_id=#{questionId}
+    </update>
+    
+    <delete id="deleteQuestionById" parameterType="integer">
+        DELETE FROM question WHERE id=#{id}
+    </delete>
+    
+    <delete id="deleteQuestionInfoById" parameterType="integer">
+        DELETE FROM question_info WHERE question_id=#{id}
+    </delete>
+    
+    <select id="findAllQuestions" resultMap="questionMap">
+        SELECT 
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+    </select>
+    
+    <select id="findQuestionById" parameterType="integer" resultMap="questionMap">
+        SELECT 
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.id = #{id}
+    </select>
+    
+    <select id="findQuestionsBySubject" parameterType="string" resultMap="questionMap">
+        SELECT 
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.subject LIKE CONCAT('%', #{subject}, '%')
+    </select>
+    
+    <select id="findQuestionsByIds" parameterType="list" resultMap="questionMap">
+        SELECT 
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.id IN
+        <foreach item="id" collection="list" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+    
+    <resultMap id="questionMap" type="Question">
+        <id property="id" column="id"/>
+        <result property="content" column="content"/>
+        <result property="type" column="type"/>
+        <result property="subject" column="subject"/>
+        <result property="difficulty" column="difficulty"/>
+        <result property="description" column="description"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="creatorId" column="creator_id"/>
+        <result property="status" column="status"/>
+        <association property="questionInfo" javaType="QuestionInfo">
+            <id property="id" column="qi_id"/>
+            <result property="questionId" column="question_id"/>
+            <result property="optionA" column="option_a"/>
+            <result property="optionB" column="option_b"/>
+            <result property="optionC" column="option_c"/>
+            <result property="optionD" column="option_d"/>
+            <result property="optionE" column="option_e"/>
+            <result property="optionF" column="option_f"/>
+            <result property="answer" column="answer"/>
+            <result property="analysis" column="analysis"/>
+        </association>
+    </resultMap>
+</mapper>

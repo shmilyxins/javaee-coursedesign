@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.PaperMapper">
+    <insert id="addPaper" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.Paper">
+        INSERT INTO paper(name, description, type, total_time, total_score, creator_id, status)
+        VALUES(#{name}, #{description}, #{type}, #{totalTime}, #{totalScore}, #{creatorId}, #{status})
+    </insert>
+    
+    <update id="updatePaper" parameterType="com.course.c202301020241.model.Paper">
+        UPDATE paper 
+        SET name=#{name}, description=#{description}, type=#{type}, total_time=#{totalTime}, 
+            total_score=#{totalScore}, creator_id=#{creatorId}, status=#{status}
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deletePaperById" parameterType="integer">
+        DELETE FROM paper WHERE id=#{id}
+    </delete>
+    
+    <select id="findPaperById" parameterType="integer" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        WHERE id = #{id}
+    </select>
+    
+    <select id="findAllPapers" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="findPapersByCreatorId" parameterType="integer" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        WHERE creator_id = #{creatorId}
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="searchPapersByName" parameterType="string" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        WHERE name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY create_time DESC
+    </select>
+    
+    <select id="findPapersByPage" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="countPapers" resultType="int">
+        SELECT COUNT(*) FROM paper
+    </select>
+    
+    <select id="searchPapersByPage" parameterType="map" resultMap="paperMap">
+        SELECT 
+            id,
+            name,
+            description,
+            type,
+            total_time,
+            total_score,
+            create_time,
+            update_time,
+            creator_id,
+            status
+        FROM paper
+        WHERE name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    <resultMap id="paperMap" type="Paper">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="type" column="type"/>
+        <result property="totalTime" column="total_time"/>
+        <result property="totalScore" column="total_score"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="creatorId" column="creator_id"/>
+        <result property="status" column="status"/>
+    </resultMap>
+    
+    <select id="countPapersByName" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM paper
+        WHERE name LIKE CONCAT('%', #{name}, '%')
+    </select>
+    
+    <select id="findPaperWithQuestionsById" parameterType="integer" resultMap="paperWithQuestionsMap">
+        SELECT 
+            p.id,
+            p.name,
+            p.description,
+            p.type,
+            p.total_time,
+            p.total_score,
+            p.create_time,
+            p.update_time,
+            p.creator_id,
+            p.status,
+            q.id AS qid,
+            q.content AS qcontent,
+            q.type AS qtype,
+            q.subject AS qsubject,
+            q.difficulty AS qdifficulty,
+            q.description AS qdescription,
+            q.create_time AS qcreate_time,
+            q.update_time AS qupdate_time,
+            q.creator_id AS qcreator_id,
+            q.status AS qstatus,
+            pq.score AS qscore,
+            pq.sort AS qsort,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM paper p
+        LEFT JOIN paper_question pq ON p.id = pq.paper_id
+        LEFT JOIN question q ON pq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE p.id = #{id}
+        ORDER BY pq.sort ASC
+    </select>
+    <resultMap id="paperWithQuestionsMap" type="PaperWithQuestions">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="type" column="type"/>
+        <result property="totalTime" column="total_time"/>
+        <result property="totalScore" column="total_score"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="creatorId" column="creator_id"/>
+        <result property="status" column="status"/>
+        <collection property="questionList" ofType="QuestionWithScore">
+            <id property="id" column="qid"/>
+            <result property="content" column="qcontent"/>
+            <result property="type" column="qtype"/>
+            <result property="subject" column="qsubject"/>
+            <result property="difficulty" column="qdifficulty"/>
+            <result property="description" column="qdescription"/>
+            <result property="score" column="qscore"/>
+            <result property="sort" column="qsort"/>
+            <association property="questionInfo" javaType="QuestionInfo">
+                <id property="id" column="qi_id"/>
+                <result property="questionId" column="qi_question_id"/>
+                <result property="optionA" column="qi_option_a"/>
+                <result property="optionB" column="qi_option_b"/>
+                <result property="optionC" column="qi_option_c"/>
+                <result property="optionD" column="qi_option_d"/>
+                <result property="optionE" column="qi_option_e"/>
+                <result property="optionF" column="qi_option_f"/>
+                <result property="answer" column="qi_answer"/>
+                <result property="analysis" column="qi_analysis"/>
+            </association>
+        </collection>
+    </resultMap>
+</mapper>

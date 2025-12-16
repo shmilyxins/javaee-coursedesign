@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.ExamArrangementMapper">
+    <insert id="addExamArrangement" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.ExamArrangement">
+        INSERT INTO exam_arrangement(name, paper_id, status, exam_place, start_time, end_time, total_time, creator_id, create_time, update_time)
+        VALUES(#{name}, #{paperId}, #{status}, #{examPlace}, #{startTime}, #{endTime}, #{totalTime}, #{creatorId}, NOW(), NOW())
+    </insert>
+    
+    <update id="updateExamArrangement" parameterType="com.course.c202301020241.model.ExamArrangement">
+        UPDATE exam_arrangement 
+        SET name=#{name}, paper_id=#{paperId}, status=#{status}, exam_place=#{examPlace}, 
+            start_time=#{startTime}, end_time=#{endTime}, total_time=#{totalTime}, 
+            creator_id=#{creatorId}, update_time=NOW()
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deleteExamArrangementById" parameterType="integer">
+        DELETE FROM exam_arrangement WHERE id=#{id}
+    </delete>
+    
+    <select id="findExamArrangementById" parameterType="integer" resultMap="examArrangementMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time
+        FROM exam_arrangement ea
+        WHERE ea.id = #{id}
+    </select>
+    
+    <select id="findExamArrangementWithPaperById" parameterType="integer" resultMap="examArrangementWithPaperMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time,
+            p.id AS p_id,
+            p.name AS p_name,
+            p.description AS p_description,
+            p.type AS p_type,
+            p.total_time AS p_total_time,
+            p.total_score AS p_total_score,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time,
+            p.creator_id AS p_creator_id,
+            p.status AS p_status
+        FROM exam_arrangement ea
+        LEFT JOIN paper p ON ea.paper_id = p.id
+        WHERE ea.id = #{id}
+    </select>
+    
+    <select id="findAllExamArrangements" resultMap="examArrangementMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time
+        FROM exam_arrangement ea
+        ORDER BY ea.create_time DESC
+    </select>
+    
+    <select id="findAllExamArrangementsWithPaper" resultMap="examArrangementWithPaperMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time,
+            p.id AS p_id,
+            p.name AS p_name,
+            p.description AS p_description,
+            p.type AS p_type,
+            p.total_time AS p_total_time,
+            p.total_score AS p_total_score,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time,
+            p.creator_id AS p_creator_id,
+            p.status AS p_status
+        FROM exam_arrangement ea
+        LEFT JOIN paper p ON ea.paper_id = p.id
+        ORDER BY ea.create_time DESC
+    </select>
+    
+    <select id="findExamArrangementsByName" parameterType="string" resultMap="examArrangementMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time
+        FROM exam_arrangement ea
+        WHERE ea.name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY ea.create_time DESC
+    </select>
+    
+    <select id="findExamArrangementsByNameWithPaper" parameterType="string" resultMap="examArrangementWithPaperMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time,
+            p.id AS p_id,
+            p.name AS p_name,
+            p.description AS p_description,
+            p.type AS p_type,
+            p.total_time AS p_total_time,
+            p.total_score AS p_total_score,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time,
+            p.creator_id AS p_creator_id,
+            p.status AS p_status
+        FROM exam_arrangement ea
+        LEFT JOIN paper p ON ea.paper_id = p.id
+        WHERE ea.name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY ea.create_time DESC
+    </select>
+    
+    <select id="findExamArrangementsByPage" resultMap="examArrangementMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time
+        FROM exam_arrangement ea
+        ORDER BY ea.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="findExamArrangementsByPageWithPaper" resultMap="examArrangementWithPaperMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time,
+            p.id AS p_id,
+            p.name AS p_name,
+            p.description AS p_description,
+            p.type AS p_type,
+            p.total_time AS p_total_time,
+            p.total_score AS p_total_score,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time,
+            p.creator_id AS p_creator_id,
+            p.status AS p_status
+        FROM exam_arrangement ea
+        LEFT JOIN paper p ON ea.paper_id = p.id
+        ORDER BY ea.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="countExamArrangements" resultType="int">
+        SELECT COUNT(*) FROM exam_arrangement
+    </select>
+    
+    <select id="searchExamArrangementsByPage" parameterType="map" resultMap="examArrangementMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time
+        FROM exam_arrangement ea
+        WHERE ea.name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY ea.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="searchExamArrangementsByPageWithPaper" parameterType="map" resultMap="examArrangementWithPaperMap">
+        SELECT 
+            ea.id,
+            ea.name,
+            ea.paper_id,
+            ea.status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time,
+            ea.update_time,
+            p.id AS p_id,
+            p.name AS p_name,
+            p.description AS p_description,
+            p.type AS p_type,
+            p.total_time AS p_total_time,
+            p.total_score AS p_total_score,
+            p.create_time AS p_create_time,
+            p.update_time AS p_update_time,
+            p.creator_id AS p_creator_id,
+            p.status AS p_status
+        FROM exam_arrangement ea
+        LEFT JOIN paper p ON ea.paper_id = p.id
+        WHERE ea.name LIKE CONCAT('%', #{name}, '%')
+        ORDER BY ea.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="countExamArrangementsByName" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM exam_arrangement
+        WHERE name LIKE CONCAT('%', #{name}, '%')
+    </select>
+    
+    <resultMap id="examArrangementMap" type="ExamArrangement">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="paperId" column="paper_id"/>
+        <result property="status" column="status"/>
+        <result property="examPlace" column="exam_place"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="totalTime" column="total_time"/>
+        <result property="creatorId" column="creator_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+    
+    <resultMap id="examArrangementWithPaperMap" type="ExamArrangement">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="paperId" column="paper_id"/>
+        <result property="status" column="status"/>
+        <result property="examPlace" column="exam_place"/>
+        <result property="startTime" column="start_time"/>
+        <result property="endTime" column="end_time"/>
+        <result property="totalTime" column="total_time"/>
+        <result property="creatorId" column="creator_id"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="paper" javaType="Paper">
+            <id property="id" column="p_id"/>
+            <result property="name" column="p_name"/>
+            <result property="description" column="p_description"/>
+            <result property="type" column="p_type"/>
+            <result property="totalTime" column="p_total_time"/>
+            <result property="totalScore" column="p_total_score"/>
+            <result property="createTime" column="p_create_time"/>
+            <result property="updateTime" column="p_update_time"/>
+            <result property="creatorId" column="p_creator_id"/>
+            <result property="status" column="p_status"/>
+        </association>
+    </resultMap>
+</mapper>

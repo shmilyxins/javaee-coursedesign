@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.QuestionCategoryMapper">
+    
+    <!-- 查询所有分类 -->
+    <select id="findAllCategories" resultType="com.course.c202301020241.model.QuestionCategory">
+        SELECT 
+            id,
+            name,
+            description,
+            creator_id AS creatorId,
+            status,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM question_category 
+        ORDER BY id ASC
+    </select>
+    
+    <!-- 查询所有分类及其关联的题目 -->
+    <select id="findAllCategoriesWithQuestions" resultMap="categoryWithQuestions">
+        SELECT 
+            qc.id as categoryId,
+            qc.name,
+            qc.description,
+            qc.creator_id AS creatorId,
+            qc.status,
+            qc.create_time AS createTime,
+            qc.update_time AS updateTime,
+            q.id as questionId,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description as questionDescription,
+            q.create_time as questionCreateTime,
+            q.update_time as questionUpdateTime,
+            q.creator_id as questionCreatorId,
+            q.status as questionStatus,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM question_category qc
+        LEFT JOIN question q ON qc.name = q.subject
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        ORDER BY qc.id ASC, q.id ASC
+    </select>
+    
+    <resultMap id="categoryWithQuestions" type="com.course.c202301020241.model.QuestionCategory">
+        <id property="id" column="categoryId" />
+        <result property="name" column="name" />
+        <result property="description" column="description" />
+        <result property="creatorId" column="creatorId" />
+        <result property="status" column="status" />
+        <result property="createTime" column="createTime" />
+        <result property="updateTime" column="updateTime" />
+        <collection property="questionList" ofType="com.course.c202301020241.model.Question">
+            <id property="id" column="questionId" />
+            <result property="content" column="content" />
+            <result property="type" column="type" />
+            <result property="subject" column="subject" />
+            <result property="difficulty" column="difficulty" />
+            <result property="description" column="questionDescription" />
+            <result property="createTime" column="questionCreateTime" />
+            <result property="updateTime" column="questionUpdateTime" />
+            <result property="creatorId" column="questionCreatorId" />
+            <result property="status" column="questionStatus" />
+            <association property="questionInfo" javaType="com.course.c202301020241.model.QuestionInfo">
+                <id property="id" column="qi_id"/>
+                <result property="questionId" column="question_id"/>
+                <result property="optionA" column="option_a"/>
+                <result property="optionB" column="option_b"/>
+                <result property="optionC" column="option_c"/>
+                <result property="optionD" column="option_d"/>
+                <result property="optionE" column="option_e"/>
+                <result property="optionF" column="option_f"/>
+                <result property="answer" column="answer"/>
+                <result property="analysis" column="analysis"/>
+            </association>
+        </collection>
+    </resultMap>
+    
+    <!-- 根据ID查询分类 -->
+    <select id="findCategoryById" parameterType="Integer" resultType="com.course.c202301020241.model.QuestionCategory">
+        SELECT 
+            id,
+            name,
+            description,
+            creator_id AS creatorId,
+            status,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM question_category 
+        WHERE id = #{id}
+    </select>
+    
+    <!-- 根据名称查询分类 -->
+    <select id="findCategoriesByName" parameterType="String" resultType="com.course.c202301020241.model.QuestionCategory">
+        SELECT 
+            id,
+            name,
+            description,
+            creator_id AS creatorId,
+            status,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM question_category 
+        WHERE name = #{name}
+    </select>
+    
+    <!-- 添加分类 -->
+    <insert id="addCategory" parameterType="com.course.c202301020241.model.QuestionCategory" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO question_category(name, description, creator_id, status, create_time, update_time)
+        VALUES(#{name}, #{description}, #{creatorId}, #{status}, NOW(), NOW())
+    </insert>
+    
+    <!-- 更新分类 -->
+    <update id="updateCategory" parameterType="com.course.c202301020241.model.QuestionCategory">
+        UPDATE question_category 
+        SET name = #{name}, description = #{description}, status = #{status}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除分类 -->
+    <delete id="deleteCategoryById" parameterType="Integer">
+        DELETE FROM question_category WHERE id = #{id}
+    </delete>
+    
+    <!-- 根据关键字搜索分类 -->
+    <select id="searchCategoriesByKey" parameterType="String" resultType="com.course.c202301020241.model.QuestionCategory">
+        SELECT 
+            id,
+            name,
+            description,
+            creator_id AS creatorId,
+            status,
+            create_time AS createTime,
+            update_time AS updateTime
+        FROM question_category
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                name LIKE CONCAT('%', #{_parameter}, '%')
+            </if>
+        </where>
+        ORDER BY id DESC
+    </select>
+    
+</mapper>

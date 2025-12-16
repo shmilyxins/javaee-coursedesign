@@ -1,0 +1,102 @@
+import {
+	createRouter,
+	createWebHashHistory
+} from 'vue-router';
+import AdminDashboard from '../components/AdminDashboard.vue';
+import AdminUser from '../components/AdminUser.vue';
+import AdminQuestion from '../components/AdminQuestion.vue';
+import ExamArrangement from '../components/ExamArrangement.vue';
+import AdminScore from '../components/AdminScore.vue'
+import AdminCategory from '../components/AdminCategory.vue';
+import ExamRecord from '../components/ExamRecord.vue';
+import ExamRecordDetail from '../components/ExamRecordDetail.vue';
+import AdminPaper from '../components/AdminPaper.vue';
+
+import Login from '../components/Login.vue';
+import UserDashboard from '../components/UserDashboard.vue';
+import WrongQuestion from '../components/WrongQuestion.vue';
+import FavoriteQuestion from '../components/FavoriteQuestion.vue';
+import PracticeExam from '../components/PracticeExam.vue';
+import UserExam from '../components/UserExam.vue';
+
+const routes = [{
+		path: '/',
+		redirect: '/login'
+	},
+	{
+		path: '/login',
+		component: Login,
+	},
+	{
+		path: '/admin',
+		children: [{
+				path: 'adminDashboard',
+				component: AdminDashboard
+			},
+			{
+				path: 'adminUser',
+				component: AdminUser
+			},
+			{
+				path: 'adminQuestion',
+				component: AdminQuestion
+			},
+			{
+				path: 'adminCategory',
+				component: AdminCategory
+			},
+			{
+				path: 'examArrangement',
+				component: ExamArrangement
+			},
+			{
+				path: 'examRecord',
+				component: ExamRecord
+			},
+			{
+				path: 'examRecordDetail',
+				component: ExamRecordDetail
+			},
+			{
+				path: 'adminScore',
+				component: AdminScore
+			},
+			{
+				path: 'adminPaper',
+				component: AdminPaper
+			}
+		]
+	},
+	{
+		path: '/user',
+		children: [{
+				path: 'userDashboard',
+				component: UserDashboard
+			},
+			{
+				path: 'userExam',
+				component: UserExam
+			},
+			{
+				path: 'wrongQuestion',
+				component: WrongQuestion
+			},
+			{
+				path: 'favoriteQuestion',
+				component: FavoriteQuestion
+			},
+			{
+				path: 'practiceExam',
+				component: PracticeExam
+			},
+		]
+	}
+
+];
+
+const router = createRouter({
+	history: createWebHashHistory(),
+	routes
+});
+
+export default router;

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.UserQuestionRecordMapper">
+    <insert id="addUserQuestionRecord" 
+            useGeneratedKeys="true" 
+            keyProperty="id" 
+            parameterType="com.course.c202301020241.model.UserQuestionRecord">
+        INSERT INTO user_question_record(user_id, question_id, record_type, user_answer, is_correct, create_time, update_time)
+        VALUES(#{userId}, #{questionId}, #{recordType}, #{userAnswer}, #{isCorrect}, NOW(), NOW())
+    </insert>
+    
+    <update id="updateUserQuestionRecord" parameterType="com.course.c202301020241.model.UserQuestionRecord">
+        UPDATE user_question_record 
+        SET user_id=#{userId}, question_id=#{questionId}, record_type=#{recordType}, 
+            user_answer=#{userAnswer}, is_correct=#{isCorrect}, update_time=NOW()
+        WHERE id=#{id}
+    </update>
+    
+    <delete id="deleteUserQuestionRecordById" parameterType="integer">
+        DELETE FROM user_question_record WHERE id=#{id}
+    </delete>
+    
+    <select id="findUserQuestionRecordById" parameterType="integer" resultMap="userQuestionRecordMap">
+        SELECT 
+            uqr.id,
+            uqr.user_id,
+            uqr.question_id,
+            uqr.record_type,
+            uqr.user_answer,
+            uqr.is_correct,
+            uqr.create_time,
+            uqr.update_time,
+            q.id AS q_id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM user_question_record uqr
+        LEFT JOIN question q ON uqr.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE uqr.id = #{id}
+    </select>
+    
+    <select id="findUserQuestionRecordsByUserIdAndType" resultMap="userQuestionRecordMap">
+        SELECT 
+            uqr.id,
+            uqr.user_id,
+            uqr.question_id,
+            uqr.record_type,
+            uqr.user_answer,
+            uqr.is_correct,
+            uqr.create_time,
+            uqr.update_time,
+            q.id AS q_id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM user_question_record uqr
+        LEFT JOIN question q ON uqr.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE uqr.user_id = #{userId} AND uqr.record_type = #{recordType}
+        ORDER BY uqr.create_time DESC
+    </select>
+    
+    <select id="findUserQuestionRecordsByUserId" resultMap="userQuestionRecordMap">
+        SELECT 
+            uqr.id,
+            uqr.user_id,
+            uqr.question_id,
+            uqr.record_type,
+            uqr.user_answer,
+            uqr.is_correct,
+            uqr.create_time,
+            uqr.update_time,
+            q.id AS q_id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM user_question_record uqr
+        LEFT JOIN question q ON uqr.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE uqr.user_id = #{userId}
+        ORDER BY uqr.create_time DESC
+    </select>
+    
+    <select id="findUserQuestionRecordByUserAndQuestion" resultMap="userQuestionRecordMap">
+        SELECT 
+            uqr.id,
+            uqr.user_id,
+            uqr.question_id,
+            uqr.record_type,
+            uqr.user_answer,
+            uqr.is_correct,
+            uqr.create_time,
+            uqr.update_time,
+            q.id AS q_id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis
+        FROM user_question_record uqr
+        LEFT JOIN question q ON uqr.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE uqr.user_id = #{userId} AND uqr.question_id = #{questionId} AND uqr.record_type = #{recordType}
+    </select>
+    
+    <resultMap id="userQuestionRecordMap" type="UserQuestionRecord">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="recordType" column="record_type"/>
+        <result property="userAnswer" column="user_answer"/>
+        <result property="isCorrect" column="is_correct"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="question" javaType="Question">
+            <id property="id" column="q_id"/>
+            <result property="content" column="content"/>
+            <result property="type" column="type"/>
+            <result property="subject" column="subject"/>
+            <result property="difficulty" column="difficulty"/>
+            <result property="description" column="description"/>
+            <result property="createTime" column="q_create_time"/>
+            <result property="updateTime" column="q_update_time"/>
+            <result property="creatorId" column="creator_id"/>
+            <result property="status" column="status"/>
+            <association property="questionInfo" javaType="QuestionInfo">
+                <id property="id" column="qi_id"/>
+                <result property="questionId" column="qi_question_id"/>
+                <result property="optionA" column="option_a"/>
+                <result property="optionB" column="option_b"/>
+                <result property="optionC" column="option_c"/>
+                <result property="optionD" column="option_d"/>
+                <result property="optionE" column="option_e"/>
+                <result property="optionF" column="option_f"/>
+                <result property="answer" column="answer"/>
+                <result property="analysis" column="analysis"/>
+            </association>
+        </association>
+    </resultMap>
+</mapper>

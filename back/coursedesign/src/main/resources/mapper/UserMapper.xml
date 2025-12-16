@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.UserMapper">
+    <insert id="addUser" useGeneratedKeys="true" keyProperty="id" parameterType="com.course.c202301020241.model.User">
+        INSERT INTO user(username,password,email,phone,role,status,create_time,update_time)
+        VALUES(#{username},#{password},#{email},#{phone},#{role},#{status},NOW(),NOW())
+    </insert>
+    
+    <insert id="addUserInfo" useGeneratedKeys="true" keyProperty="id" parameterType="com.course.c202301020241.model.UserInfo">
+        INSERT INTO user_info(user_id,real_name,gender,avatar)
+        VALUES(#{userId},#{realName},#{gender},#{avatar})
+    </insert>
+    
+    <select id="findUserWithInfoByName" parameterType="String" resultMap="userInfoMap">
+        SELECT user.*,
+               user_info.id AS uiid,
+               user_info.user_id,
+               user_info.real_name,
+               user_info.gender,
+               user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        WHERE user.username = #{username}
+    </select>
+    
+    <select id="findUserByNameAndRole" resultMap="userInfoMap">
+        SELECT user.*,
+        user_info.id AS uiid,
+        user_info.user_id,
+        user_info.real_name,
+        user_info.gender,
+        user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        WHERE user.username = #{param1} AND user.role = #{param2}
+    </select>
+    
+    <select id="findAllUserWithInfo" resultMap="userInfoMap">
+        SELECT user.*,
+        user_info.id AS uiid,
+        user_info.user_id,
+        user_info.real_name,
+        user_info.gender,
+        user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        ORDER BY user.create_time DESC
+    </select>
+    
+    <select id="findAllUserWithExamRecords" resultMap="userWithExamRecords">
+        SELECT 
+            u.id,
+            u.username,
+            u.password,
+            u.email,
+            u.phone,
+            u.role,
+            u.status,
+            u.create_time,
+            u.update_time,
+            ui.id AS uiid,
+            ui.user_id AS user_id,
+            ui.real_name,
+            ui.gender,
+            ui.avatar,
+            er.id AS erid,
+            er.user_id AS er_user_id,
+            er.paper_id,
+            er.paper_name,
+            er.exam_type,
+            er.total_score,
+            er.user_score,
+            er.question_count,
+            er.correct_count,
+            er.start_time,
+            er.end_time,
+            er.time_used,
+            er.status AS er_status,
+            er.create_time AS er_create_time,
+            er.update_time AS er_update_time,
+            ua.id AS ua_id,
+            ua.question_id AS ua_question_id,
+            ua.user_answer AS ua_user_answer,
+            ua.correct_answer AS ua_correct_answer,
+            ua.is_correct AS ua_is_correct,
+            ua.score AS ua_score,
+            ua.question_score AS ua_question_score,
+            ua.create_time AS ua_create_time,
+            ua.update_time AS ua_update_time
+        FROM user u
+        LEFT JOIN user_info ui ON ui.user_id = u.id
+        LEFT JOIN exam_record er ON er.user_id = u.id
+        LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        ORDER BY u.create_time DESC, er.create_time DESC, ua.id
+    </select>
+    
+    <!-- 查询所有用户及其成绩信息 -->
+    <select id="findAllUserWithGrade" resultMap="userInfoWithGrade">
+        SELECT u.id,
+               u.username,
+               u.password,
+               u.email,
+               u.phone,
+               u.status,
+               u.create_time,
+               u.update_time,
+               ui.id AS uiid,
+               ui.user_id AS userid,
+               ui.real_name AS realname,
+               ui.gender,
+               ui.avatar,
+               s.id AS gid,
+               s.user_id AS student_id,
+               ea.name AS course_name,
+               s.score
+        FROM user u
+                 LEFT JOIN user_info ui ON u.id = ui.user_id
+                 LEFT JOIN score s ON u.id = s.user_id
+                 LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+        ORDER BY u.create_time DESC, s.create_time DESC
+    </select>
+    
+    <resultMap id="userInfoMap" type="com.course.c202301020241.model.User">
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="email" column="email" />
+        <result property="phone" column="phone" />
+        <result property="role" column="role" />
+        <result property="status" column="status" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+            <id property="id" column="uiid" />
+            <result property="userId" column="user_id" />
+            <result property="realName" column="real_name" />
+            <result property="gender" column="gender" />
+            <result property="avatar" column="avatar" />
+        </association>
+    </resultMap>
+    
+    <resultMap id="userInfoWithGrade" type="com.course.c202301020241.model.User">
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="email" column="email" />
+        <result property="phone" column="phone" />
+        <result property="status" column="status" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+            <id property="id" column="uiid" />
+            <result property="userId" column="userid" />
+            <result property="realName" column="realname" />
+            <result property="gender" column="gender" />
+            <result property="avatar" column="avatar" />
+        </association>
+        <collection property="scoreList" ofType="com.course.c202301020241.model.Score">
+            <id property="id" column="gid" />
+            <result property="userId" column="student_id" />
+            <result property="score" column="score" />
+            <association property="examArrangement" javaType="com.course.c202301020241.model.ExamArrangement">
+                <result property="name" column="course_name" />
+            </association>
+        </collection>
+    </resultMap>
+    
+    <resultMap id="userWithExamRecords" type="com.course.c202301020241.model.User">
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="email" column="email" />
+        <result property="phone" column="phone" />
+        <result property="role" column="role" />
+        <result property="status" column="status" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <association property="userInfo" javaType="com.course.c202301020241.model.UserInfo">
+            <id property="id" column="uiid" />
+            <result property="userId" column="user_id" />
+            <result property="realName" column="real_name" />
+            <result property="gender" column="gender" />
+            <result property="avatar" column="avatar" />
+        </association>
+        <collection property="recordList" ofType="com.course.c202301020241.model.ExamRecord">
+            <id property="id" column="erid" />
+            <result property="userId" column="er_user_id" />
+            <result property="paperId" column="paper_id" />
+            <result property="paperName" column="paper_name" />
+            <result property="examType" column="exam_type" />
+            <result property="totalScore" column="total_score" />
+            <result property="userScore" column="user_score" />
+            <result property="questionCount" column="question_count" />
+            <result property="correctCount" column="correct_count" />
+            <result property="startTime" column="start_time" />
+            <result property="endTime" column="end_time" />
+            <result property="timeUsed" column="time_used" />
+            <result property="status" column="er_status" />
+            <result property="createTime" column="er_create_time" />
+            <result property="updateTime" column="er_update_time" />
+            <collection property="userAnswers" ofType="com.course.c202301020241.model.UserAnswer">
+                <id property="id" column="ua_id" />
+                <result property="examRecordId" column="erid" />
+                <result property="questionId" column="ua_question_id" />
+                <result property="userAnswer" column="ua_user_answer" />
+                <result property="correctAnswer" column="ua_correct_answer" />
+                <result property="isCorrect" column="ua_is_correct" />
+                <result property="score" column="ua_score" />
+                <result property="questionScore" column="ua_question_score" />
+                <result property="createTime" column="ua_create_time" />
+                <result property="updateTime" column="ua_update_time" />
+            </collection>
+        </collection>
+    </resultMap>
+
+    <delete id="deleteUserById" parameterType="integer">
+        delete from user where id=#{id}
+    </delete>
+
+    <delete id="deleteUserInfoById" parameterType="integer">
+        delete from user_info where user_id=#{id}
+    </delete>
+
+    <update id="updateUser" parameterType="com.course.c202301020241.model.User">
+        update user set username=#{username},password=#{password},email=#{email},phone=#{phone},role=#{role},status=#{status},update_time=NOW() where id=#{id}
+    </update>
+    <update id="updateUserInfo" parameterType="com.course.c202301020241.model.UserInfo">
+        update user_info set real_name= #{realName},gender= #{gender},avatar= #{avatar} where user_id= #{userId}
+    </update>
+    <select id="findUserById" parameterType="integer" resultType="com.course.c202301020241.model.User">
+        select * from user where id=#{id}
+    </select>
+
+    <select id="searchUserByKey" parameterType="String" resultMap="userInfoMap">
+        SELECT user.*,
+               user_info.id AS uiid,
+               user_info.user_id,
+               user_info.real_name,
+               user_info.gender,
+               user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        <where>
+            <if test="_parameter != null and _parameter != ''">
+                user.username LIKE CONCAT('%', #{_parameter}, '%')
+                OR user_info.real_name LIKE CONCAT('%', #{_parameter}, '%')
+                OR user.email LIKE CONCAT('%', #{_parameter}, '%')
+                OR user.phone LIKE CONCAT('%', #{_parameter}, '%')
+            </if>
+        </where>
+    </select>
+    
+</mapper>
