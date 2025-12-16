@@ -89,7 +89,7 @@
 						<span>数据面板</span>
 					</template>
 				</el-menu-item>
-				<el-menu-item index="/user/userExam">
+				<el-menu-item index="/user/examList">
 					<template #title>
 						<el-icon>
 							<Reading />

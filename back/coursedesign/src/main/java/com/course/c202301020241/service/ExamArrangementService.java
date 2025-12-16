@@ -11,8 +11,9 @@ public interface ExamArrangementService {
     ExamArrangement findExamArrangementById(Integer id);
     ExamArrangement findExamArrangementWithPaperById(Integer id);
     List<ExamArrangement> findAllExamArrangements();
+    List<ExamArrangement> findAllExamArrangementsWithPaper();
     List<ExamArrangement> findExamArrangementsByName(String name);
-    
+
     // 分页查询相关方法
     List<ExamArrangement> findExamArrangementsByPage(int pageNum, int pageSize);
     List<ExamArrangement> findExamArrangementsByPageWithPaper(int pageNum, int pageSize);

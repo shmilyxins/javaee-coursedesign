@@ -11,11 +11,79 @@
  Target Server Version : 80025 (8.0.25)
  File Encoding         : 65001
 
- Date: 16/12/2025 18:07:41
+ Date: 16/12/2025 21:27:09
 */
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for discussion_replies
+-- ----------------------------
+DROP TABLE IF EXISTS `discussion_replies`;
+CREATE TABLE `discussion_replies`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '回复ID',
+  `discussion_id` int NOT NULL COMMENT '讨论ID',
+  `parent_id` int NULL DEFAULT 0 COMMENT '父回复ID（0表示直接回复主题）',
+  `user_id` int NOT NULL COMMENT '回复用户ID',
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '回复内容',
+  `like_count` int NULL DEFAULT 0 COMMENT '点赞次数',
+  `is_best` tinyint NULL DEFAULT 0 COMMENT '是否最佳答案：0-否，1-是',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：0-删除，1-正常',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_discussion_id`(`discussion_id` ASC) USING BTREE,
+  INDEX `idx_parent_id`(`parent_id` ASC) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '讨论回复表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of discussion_replies
+-- ----------------------------
+INSERT INTO `discussion_replies` VALUES (1, 1, 0, 1, '桂枝性温，主要适用于风寒表证，肺热咳喘属于热证，用桂枝会加重病情。', 5, 1, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (2, 1, 3, 6, '老师解释得很清楚，受教了！', 1, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (3, 2, 0, 6, '原方的比例是等量的，即人参、白术、茯苓、甘草各等分。', 3, 1, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (4, 3, 0, 1, '六味地黄丸主要适用于肾阴虚证，包括腰膝酸软、头晕耳鸣、盗汗遗精等症状。', 4, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (5, 3, 0, 2, '还可以用于小儿发育迟缓、更年期综合征等属于肾阴虚的情况。', 2, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (6, 3, 5, 1, '补充一下，使用时应注意脾胃虚弱、便溏者慎用。', 3, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (7, 4, 0, 1, '木克土是正常的生理关系，肝木乘脾土是病理状态。在肝气郁结或肝火旺盛时，会过度克制脾胃，导致脾胃功能失调。', 6, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussion_replies` VALUES (8, 4, 7, 3, '这就是中医\"见肝之病，知肝传脾，当先实脾\"的理论依据。', 8, 1, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+
+-- ----------------------------
+-- Table structure for discussions
+-- ----------------------------
+DROP TABLE IF EXISTS `discussions`;
+CREATE TABLE `discussions`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '讨论ID',
+  `question_id` int NOT NULL COMMENT '题目ID',
+  `user_id` int NOT NULL COMMENT '发起用户ID',
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '讨论标题',
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '讨论内容',
+  `view_count` int NULL DEFAULT 0 COMMENT '浏览次数',
+  `like_count` int NULL DEFAULT 0 COMMENT '点赞次数',
+  `reply_count` int NULL DEFAULT 0 COMMENT '回复次数',
+  `is_top` tinyint NULL DEFAULT 0 COMMENT '是否置顶：0-否，1-是',
+  `is_resolved` tinyint NULL DEFAULT 0 COMMENT '是否已解决：0-未解决，1-已解决',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：0-删除，1-正常',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE,
+  INDEX `idx_create_time`(`create_time` ASC) USING BTREE,
+  INDEX `idx_is_top`(`is_top` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '讨论主题表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of discussions
+-- ----------------------------
+INSERT INTO `discussions` VALUES (1, 4, 2, '关于桂枝的疑问', '桂枝为什么不能治疗肺热咳喘？它和麻黄有什么区别？', 25, 3, 2, 0, 1, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussions` VALUES (2, 6, 3, '四君子汤的组成', '请问四君子汤中四味药的配伍比例是多少？', 18, 1, 1, 0, 1, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussions` VALUES (3, 12, 4, '六味地黄丸的适应症', '六味地黄丸除了治疗肝肾阴虚，还有其他适应症吗？', 32, 5, 4, 1, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `discussions` VALUES (4, 15, 2, '五行学说的理解', '五行中木克土，但在临床上为什么说肝木乘脾土？', 45, 8, 6, 0, 0, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
 
 -- ----------------------------
 -- Table structure for exam_arrangement
@@ -34,7 +102,7 @@ CREATE TABLE `exam_arrangement`  (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_arrangement
@@ -67,7 +135,7 @@ CREATE TABLE `exam_record`  (
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_exam_type`(`exam_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_record
@@ -78,6 +146,65 @@ INSERT INTO `exam_record` VALUES (3, 4, 1, '中医药基础知识测试卷', 1, 
 INSERT INTO `exam_record` VALUES (4, 2, 2, '中药学专项练习卷', 2, 100, 95, 10, 9, '2025-11-02 14:00:00', '2025-11-02 14:40:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13');
 INSERT INTO `exam_record` VALUES (5, 5, 2, '中药学专项练习卷', 2, 100, 87, 10, 8, '2025-11-02 14:15:00', '2025-11-02 14:55:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 10:31:20');
 INSERT INTO `exam_record` VALUES (7, 1, 1, 'ew', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-11-23 18:27:05', '2025-11-23 18:27:05');
+
+-- ----------------------------
+-- Table structure for favorite_questions
+-- ----------------------------
+DROP TABLE IF EXISTS `favorite_questions`;
+CREATE TABLE `favorite_questions`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '收藏记录ID',
+  `user_id` int NOT NULL COMMENT '用户ID',
+  `question_id` int NOT NULL COMMENT '题目ID',
+  `category` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '收藏分类',
+  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '收藏备注',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '收藏时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_user_question`(`user_id` ASC, `question_id` ASC) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
+  INDEX `idx_category`(`category` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '收藏题目表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of favorite_questions
+-- ----------------------------
+INSERT INTO `favorite_questions` VALUES (1, 2, 1, '解表药', '重点药物，需要牢记', '2025-12-16 20:46:05');
+INSERT INTO `favorite_questions` VALUES (2, 2, 5, '清热药', '常用清热药物', '2025-12-16 20:46:05');
+INSERT INTO `favorite_questions` VALUES (3, 3, 6, '补益剂', '基础方剂，很重要', '2025-12-16 20:46:05');
+INSERT INTO `favorite_questions` VALUES (4, 3, 13, '补血药', '妇科要药', '2025-12-16 20:46:05');
+INSERT INTO `favorite_questions` VALUES (5, 4, 15, '基础理论', '五行学说基础', '2025-12-16 20:46:05');
+INSERT INTO `favorite_questions` VALUES (6, 4, 14, '基础知识', '中药四气是基础', '2025-12-16 20:46:05');
+
+-- ----------------------------
+-- Table structure for operation_logs
+-- ----------------------------
+DROP TABLE IF EXISTS `operation_logs`;
+CREATE TABLE `operation_logs`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '日志ID',
+  `user_id` int NULL DEFAULT NULL COMMENT '操作用户ID',
+  `module` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '操作模块',
+  `operation` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '操作类型',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '操作描述',
+  `request_method` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求方法',
+  `request_url` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '请求URL',
+  `request_params` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '请求参数',
+  `response_result` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '响应结果',
+  `ip_address` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT 'IP地址',
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '浏览器信息',
+  `execution_time` int NULL DEFAULT 0 COMMENT '执行时长（毫秒）',
+  `status` tinyint NULL DEFAULT 1 COMMENT '执行状态：0-失败，1-成功',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '操作时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_module`(`module` ASC) USING BTREE,
+  INDEX `idx_operation`(`operation` ASC) USING BTREE,
+  INDEX `idx_create_time`(`create_time` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '操作日志表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of operation_logs
+-- ----------------------------
 
 -- ----------------------------
 -- Table structure for paper
@@ -95,7 +222,7 @@ CREATE TABLE `paper`  (
   `creator_id` int NULL DEFAULT NULL,
   `status` int NULL DEFAULT 1 COMMENT '状态 0-禁用 1-启用',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of paper
@@ -118,7 +245,7 @@ CREATE TABLE `paper_question`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 96 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 96 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of paper_question
@@ -168,7 +295,7 @@ CREATE TABLE `question`  (
   `creator_id` int NULL DEFAULT NULL,
   `status` int NULL DEFAULT 1 COMMENT '状态 0-禁用 1-启用',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 52 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 52 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of question
@@ -209,7 +336,7 @@ CREATE TABLE `question_category`  (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of question_category
@@ -240,7 +367,7 @@ CREATE TABLE `question_info`  (
   `answer` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `analysis` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 30 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of question_info
@@ -269,6 +396,91 @@ INSERT INTO `question_info` VALUES (26, 48, 'as', 'sdsd', 'zcx', 'zxc', '', '', 
 INSERT INTO `question_info` VALUES (27, 49, 'dc', '', '', '', '', '', 's', 'ds');
 
 -- ----------------------------
+-- Table structure for question_tag_relations
+-- ----------------------------
+DROP TABLE IF EXISTS `question_tag_relations`;
+CREATE TABLE `question_tag_relations`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '关联ID',
+  `question_id` int NOT NULL COMMENT '题目ID',
+  `tag_id` int NOT NULL COMMENT '标签ID',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_question_tag`(`question_id` ASC, `tag_id` ASC) USING BTREE,
+  INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
+  INDEX `idx_tag_id`(`tag_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '题目标签关联表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of question_tag_relations
+-- ----------------------------
+INSERT INTO `question_tag_relations` VALUES (1, 1, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (2, 1, 5, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (3, 1, 6, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (4, 2, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (5, 2, 5, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (6, 3, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (7, 3, 8, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (8, 4, 2, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (9, 4, 7, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (10, 5, 2, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (11, 5, 5, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (12, 6, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (13, 6, 8, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (14, 6, 9, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (15, 7, 1, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (16, 7, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (17, 8, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (18, 8, 5, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (19, 9, 3, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (20, 9, 7, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (21, 10, 2, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (22, 10, 8, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (23, 10, 9, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (24, 11, 1, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (25, 11, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (26, 12, 2, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (27, 12, 7, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (28, 12, 8, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (29, 13, 4, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (30, 13, 6, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (31, 14, 1, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (32, 14, 5, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (33, 15, 1, '2025-12-16 20:46:05');
+INSERT INTO `question_tag_relations` VALUES (34, 15, 4, '2025-12-16 20:46:05');
+
+-- ----------------------------
+-- Table structure for question_tags
+-- ----------------------------
+DROP TABLE IF EXISTS `question_tags`;
+CREATE TABLE `question_tags`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '标签ID',
+  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '标签名称',
+  `color` varchar(7) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT '#1890ff' COMMENT '标签颜色',
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '标签描述',
+  `usage_count` int NOT NULL DEFAULT 0 COMMENT '使用次数',
+  `creator_id` int NULL DEFAULT NULL COMMENT '创建者ID',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_name`(`name` ASC) USING BTREE,
+  INDEX `idx_usage_count`(`usage_count` ASC) USING BTREE,
+  INDEX `idx_creator_id`(`creator_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '题目标签表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of question_tags
+-- ----------------------------
+INSERT INTO `question_tags` VALUES (1, '重点', '#ff4d4f', '重要知识点，需要重点掌握', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (2, '难点', '#fa8c16', '较难理解的知识点', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (3, '易错', '#fadb14', '容易出错的知识点', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (4, '基础', '#52c41a', '基础知识点', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (5, '药性', '#1890ff', '与药物性质相关', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (6, '功效', '#722ed1', '与药物功效相关', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (7, '主治', '#13c2c2', '与主治病症相关', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (8, '配伍', '#eb2f96', '与药物配伍相关', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (9, '用量', '#fa541c', '与药物用量相关', 0, 9999, '2025-12-16 20:46:05');
+INSERT INTO `question_tags` VALUES (10, '禁忌', '#a0d911', '与使用禁忌相关', 0, 9999, '2025-12-16 20:46:05');
+
+-- ----------------------------
 -- Table structure for score
 -- ----------------------------
 DROP TABLE IF EXISTS `score`;
@@ -284,7 +496,7 @@ CREATE TABLE `score`  (
   UNIQUE INDEX `uk_user_exam`(`user_id` ASC, `exam_arrangement_id` ASC) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_exam_arrangement_id`(`exam_arrangement_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 18 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of score
@@ -303,6 +515,74 @@ INSERT INTO `score` VALUES (12, 5, 3, 100.00, 1, '2025-11-23 14:20:00', '2025-11
 INSERT INTO `score` VALUES (15, 1, 1, 95.00, 1, '2025-11-23 17:11:56', '2025-11-23 17:11:56');
 
 -- ----------------------------
+-- Table structure for study_statistics
+-- ----------------------------
+DROP TABLE IF EXISTS `study_statistics`;
+CREATE TABLE `study_statistics`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '统计ID',
+  `user_id` int NOT NULL COMMENT '用户ID',
+  `stat_date` date NOT NULL COMMENT '统计日期',
+  `category_id` int NULL DEFAULT NULL COMMENT '分类ID（NULL表示全部）',
+  `practice_time` int NULL DEFAULT 0 COMMENT '练习时长（分钟）',
+  `question_count` int NULL DEFAULT 0 COMMENT '答题数量',
+  `correct_count` int NULL DEFAULT 0 COMMENT '正确数量',
+  `wrong_count` int NULL DEFAULT 0 COMMENT '错误数量',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_user_date_category`(`user_id` ASC, `stat_date` ASC, `category_id` ASC) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_stat_date`(`stat_date` ASC) USING BTREE,
+  INDEX `idx_category_id`(`category_id` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '学习统计表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of study_statistics
+-- ----------------------------
+INSERT INTO `study_statistics` VALUES (1, 2, '2025-01-15', NULL, 45, 15, 12, 3, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (2, 2, '2025-01-15', 1, 20, 8, 7, 1, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (3, 2, '2025-01-16', NULL, 30, 10, 8, 2, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (4, 3, '2025-01-15', NULL, 60, 20, 15, 5, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (5, 3, '2025-01-15', 2, 35, 12, 10, 2, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (6, 3, '2025-01-16', NULL, 40, 15, 13, 2, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (7, 4, '2025-01-15', NULL, 55, 18, 14, 4, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `study_statistics` VALUES (8, 4, '2025-01-15', 4, 30, 10, 8, 2, '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+
+-- ----------------------------
+-- Table structure for system_configs
+-- ----------------------------
+DROP TABLE IF EXISTS `system_configs`;
+CREATE TABLE `system_configs`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '配置ID',
+  `config_key` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '配置键',
+  `config_value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '配置值',
+  `config_type` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT 'string' COMMENT '配置类型：string、number、boolean、json',
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '配置说明',
+  `is_public` tinyint NULL DEFAULT 0 COMMENT '是否公开：0-否，1-是',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_config_key`(`config_key` ASC) USING BTREE,
+  INDEX `idx_is_public`(`is_public` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '系统配置表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of system_configs
+-- ----------------------------
+INSERT INTO `system_configs` VALUES (1, 'site_name', '中医药知识测试系统', 'string', '网站名称', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (2, 'site_description', '专业的中医药知识学习和测试平台', 'string', '网站描述', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (3, 'register_enabled', '1', 'boolean', '是否允许用户注册', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (4, 'email_verify_enabled', '0', 'boolean', '是否开启邮箱验证', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (5, 'max_login_attempts', '5', 'number', '最大登录尝试次数', 0, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (6, 'login_lock_time', '30', 'number', '登录锁定时间（分钟）', 0, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (7, 'upload_max_size', '10', 'number', '文件上传最大大小（MB）', 0, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (8, 'point_daily_login', '5', 'number', '每日登录积分', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (9, 'point_practice_question', '1', 'number', '答题积分', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (10, 'point_discussion', '10', 'number', '发布讨论积分', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (11, 'point_reply', '5', 'number', '回复讨论积分', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+INSERT INTO `system_configs` VALUES (12, 'point_best_answer', '50', 'number', '最佳答案积分', 1, '2025-12-16 20:46:04', '2025-12-16 20:46:04');
+
+-- ----------------------------
 -- Table structure for user
 -- ----------------------------
 DROP TABLE IF EXISTS `user`;
@@ -318,7 +598,7 @@ CREATE TABLE `user`  (
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE,
   UNIQUE INDEX `username`(`username` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 10003 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 10003 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user
@@ -328,7 +608,7 @@ INSERT INTO `user` VALUES (2, 'lisi', 'user123', 'lisi@example.com', '1380000000
 INSERT INTO `user` VALUES (3, 'wangwu', 'user123', 'wangwu@example.com', '13800000003', 1, 1, '2025-11-10 21:03:37', '2025-11-22 16:43:13');
 INSERT INTO `user` VALUES (4, 'zhaoliu', '123456', 'zhaoliu@example.com', '13800000004', 1, 1, '2025-11-10 21:03:37', '2025-11-22 16:44:12');
 INSERT INTO `user` VALUES (5, 'retet', 'retgr', 'sad@adaaa', '12541412326', 1, 1, '2025-11-10 21:10:12', '2025-11-22 16:43:27');
-INSERT INTO `user` VALUES (10, 'hry', '', 'ad@wde', '15896365245', 1, 1, '2025-11-10 21:15:03', '2025-11-22 16:13:11');
+INSERT INTO `user` VALUES (10, 'hry', '123456', 'ad@wde', '15896365245', 1, 1, '2025-11-10 21:15:03', '2025-12-16 21:26:17');
 INSERT INTO `user` VALUES (12, 'hf', 'admin123', '123@aa', '12530302020', 0, 1, '2025-11-11 18:50:31', '2025-11-22 16:45:05');
 INSERT INTO `user` VALUES (14, 'bvbn', '123456', '996@dff', '14575849685', 1, 1, '2025-11-11 20:14:01', '2025-11-22 16:44:16');
 INSERT INTO `user` VALUES (9999, 'admin', 'admin123', 'admin@example.com', '13800000000', 0, 1, '2025-11-11 00:06:06', '2025-11-22 16:43:01');
@@ -352,7 +632,7 @@ CREATE TABLE `user_answer`  (
   INDEX `idx_exam_record_id`(`exam_record_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
   INDEX `idx_is_correct`(`is_correct` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user_answer
@@ -393,7 +673,7 @@ CREATE TABLE `user_info`  (
   `gender` int NULL DEFAULT 0 COMMENT '性别 0-未知 1-男 2-女',
   `avatar` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user_info
@@ -407,5 +687,121 @@ INSERT INTO `user_info` VALUES (7, 5, 'aaa', 0, 'abf830fa-6ee7-446e-8869-a1c4af1
 INSERT INTO `user_info` VALUES (9, 10, 'hurenyi', 0, 'ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg');
 INSERT INTO `user_info` VALUES (11, 12, 'aaa', 1, '95a55ebc-7530-4d31-9668-e9f1ab9974d1微信图片_20240716160959.jpg');
 INSERT INTO `user_info` VALUES (13, 14, 'scacd', 0, 'e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI看图.jpg');
+
+-- ----------------------------
+-- Table structure for user_levels
+-- ----------------------------
+DROP TABLE IF EXISTS `user_levels`;
+CREATE TABLE `user_levels`  (
+  `id` tinyint NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `level` tinyint NOT NULL COMMENT '等级',
+  `name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '等级名称',
+  `min_points` int NOT NULL COMMENT '最低积分要求',
+  `max_points` int NULL DEFAULT 0 COMMENT '最高积分（0表示无上限）',
+  `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '等级图标',
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '等级描述',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_level`(`level` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户等级表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of user_levels
+-- ----------------------------
+INSERT INTO `user_levels` VALUES (1, 1, '初学者', 0, 99, NULL, '刚开始学习中医药', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (2, 2, '入门者', 100, 299, NULL, '对中医药有初步了解', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (3, 3, '学徒', 300, 699, NULL, '正在学习中医药知识', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (4, 4, '熟练者', 700, 1499, NULL, '掌握了较多中医药知识', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (5, 5, '精通者', 1500, 2999, NULL, '对中医药有深入了解', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (6, 6, '专家', 3000, 5999, NULL, '中医药领域的专家', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (7, 7, '大师', 6000, 9999, NULL, '中医药领域的大师', '2025-12-16 20:46:04');
+INSERT INTO `user_levels` VALUES (8, 8, '宗师', 10000, 0, NULL, '中医药领域的宗师', '2025-12-16 20:46:04');
+
+-- ----------------------------
+-- Table structure for user_login_logs
+-- ----------------------------
+DROP TABLE IF EXISTS `user_login_logs`;
+CREATE TABLE `user_login_logs`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '登录日志ID',
+  `user_id` int NOT NULL COMMENT '用户ID',
+  `login_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '登录时间',
+  `logout_time` timestamp NULL DEFAULT NULL COMMENT '登出时间',
+  `ip_address` varchar(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '登录IP地址',
+  `user_agent` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '浏览器信息',
+  `login_type` tinyint NULL DEFAULT 1 COMMENT '登录类型：1-正常登录，2-强制登出',
+  `status` tinyint NULL DEFAULT 1 COMMENT '状态：0-失败，1-成功',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_login_time`(`login_time` ASC) USING BTREE,
+  INDEX `idx_ip_address`(`ip_address` ASC) USING BTREE
+) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户登录日志表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of user_login_logs
+-- ----------------------------
+
+-- ----------------------------
+-- Table structure for user_points
+-- ----------------------------
+DROP TABLE IF EXISTS `user_points`;
+CREATE TABLE `user_points`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '积分记录ID',
+  `user_id` int NOT NULL COMMENT '用户ID',
+  `type` tinyint NOT NULL COMMENT '积分类型：1-每日登录，2-答题，3-发布讨论，4-回复讨论，5-最佳答案',
+  `points` int NOT NULL COMMENT '积分数值',
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL COMMENT '积分说明',
+  `related_id` int NULL DEFAULT NULL COMMENT '关联ID（题目ID、讨论ID等）',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '获得时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_type`(`type` ASC) USING BTREE,
+  INDEX `idx_create_time`(`create_time` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '用户积分表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of user_points
+-- ----------------------------
+INSERT INTO `user_points` VALUES (1, 2, 1, 5, '每日登录奖励', NULL, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (2, 2, 2, 1, '答题获得积分', 1, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (3, 3, 1, 5, '每日登录奖励', NULL, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (4, 3, 3, 10, '发布讨论', 1, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (5, 3, 4, 5, '回复讨论', 2, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (6, 3, 5, 50, '最佳答案', 5, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (7, 4, 1, 5, '每日登录奖励', NULL, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (8, 4, 3, 10, '发布讨论', 3, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (9, 4, 4, 5, '回复讨论', 6, '2025-12-16 20:46:05');
+INSERT INTO `user_points` VALUES (10, 4, 5, 50, '最佳答案', 8, '2025-12-16 20:46:05');
+
+-- ----------------------------
+-- Table structure for wrong_questions
+-- ----------------------------
+DROP TABLE IF EXISTS `wrong_questions`;
+CREATE TABLE `wrong_questions`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '错题记录ID',
+  `user_id` int NOT NULL COMMENT '用户ID',
+  `question_id` int NOT NULL COMMENT '题目ID',
+  `first_wrong_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '首次错误时间',
+  `last_wrong_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '最近错误时间',
+  `wrong_count` int NOT NULL DEFAULT 1 COMMENT '错误次数',
+  `corrected_count` int NULL DEFAULT 0 COMMENT '改正次数',
+  `status` tinyint NOT NULL DEFAULT 1 COMMENT '状态：0-已移除，1-仍需练习，2-已掌握',
+  `note` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL COMMENT '学习笔记',
+  `create_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  `update_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+  PRIMARY KEY (`id`) USING BTREE,
+  UNIQUE INDEX `uk_user_question`(`user_id` ASC, `question_id` ASC) USING BTREE,
+  INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
+  INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
+  INDEX `idx_status`(`status` ASC) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '错题本表' ROW_FORMAT = DYNAMIC;
+
+-- ----------------------------
+-- Records of wrong_questions
+-- ----------------------------
+INSERT INTO `wrong_questions` VALUES (1, 2, 4, '2025-12-16 20:46:05', '2025-12-16 20:46:05', 2, 0, 1, '需要记忆桂枝的主治证', '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `wrong_questions` VALUES (2, 2, 7, '2025-12-16 20:46:05', '2025-12-16 20:46:05', 1, 0, 1, '天人相应观念需要理解', '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `wrong_questions` VALUES (3, 3, 6, '2025-12-16 20:46:05', '2025-12-16 20:46:05', 3, 0, 1, '四君子汤的组成经常记错', '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `wrong_questions` VALUES (4, 3, 10, '2025-12-16 20:46:05', '2025-12-16 20:46:05', 1, 0, 1, '银翘散的组成药物较多', '2025-12-16 20:46:05', '2025-12-16 20:46:05');
+INSERT INTO `wrong_questions` VALUES (5, 4, 12, '2025-12-16 20:46:05', '2025-12-16 20:46:05', 2, 0, 1, '六味地黄丸的主治证需要掌握', '2025-12-16 20:46:05', '2025-12-16 20:46:05');
 
 SET FOREIGN_KEY_CHECKS = 1;

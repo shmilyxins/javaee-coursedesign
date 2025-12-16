@@ -242,17 +242,56 @@ public class ExamArrangementController {
         if (pageSize == null || pageSize <= 0) {
             pageSize = 10;
         }
-        
+
         // 修改这里，使用带Paper信息的查询方法
         List<ExamArrangement> examArrangements = examArrangementService.searchExamArrangementsByPageWithPaper(name, pageNum, pageSize);
         int total = examArrangementService.countExamArrangementsByName(name);
-        
+
         Map<String, Object> result = new HashMap<>();
         result.put("list", examArrangements);
         result.put("total", total);
         result.put("pageNum", pageNum);
         result.put("pageSize", pageSize);
-        
+
+        return Result.ok().put("data", result);
+    }
+
+    /**
+     * 获取可用考试列表（用户端）
+     * 只返回未开始和进行中的考试
+     */
+    @RequestMapping("getAvailableExams")
+    public Result getAvailableExams(Integer pageNum, Integer pageSize) {
+        if (pageNum == null || pageNum <= 0) {
+            pageNum = 1;
+        }
+        if (pageSize == null || pageSize <= 0) {
+            pageSize = 10;
+        }
+
+        // 获取所有考试（带试卷信息）
+        List<ExamArrangement> allExams = examArrangementService.findAllExamArrangementsWithPaper();
+
+        // 过滤出未开始和进行中的考试
+        List<ExamArrangement> availableExams = allExams.stream()
+                .filter(exam -> exam.getStatus() != null && (exam.getStatus() == 0 || exam.getStatus() == 1))
+                .collect(java.util.stream.Collectors.toList());
+
+        // 手动分页
+        int total = availableExams.size();
+        int startIndex = (pageNum - 1) * pageSize;
+        int endIndex = Math.min(startIndex + pageSize, total);
+
+        List<ExamArrangement> pageList = startIndex < total ?
+                availableExams.subList(startIndex, endIndex) :
+                java.util.Collections.emptyList();
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", pageList);
+        result.put("total", total);
+        result.put("pageNum", pageNum);
+        result.put("pageSize", pageSize);
+
         return Result.ok().put("data", result);
     }
 }

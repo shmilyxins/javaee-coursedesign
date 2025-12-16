@@ -43,7 +43,12 @@ public class ExamArrangementServiceImpl implements ExamArrangementService {
     public List<ExamArrangement> findAllExamArrangements() {
         return examArrangementMapper.findAllExamArrangements();
     }
-    
+
+    @Override
+    public List<ExamArrangement> findAllExamArrangementsWithPaper() {
+        return examArrangementMapper.findAllExamArrangementsWithPaper();
+    }
+
     @Override
     public List<ExamArrangement> findExamArrangementsByName(String name) {
         return examArrangementMapper.findExamArrangementsByName(name);

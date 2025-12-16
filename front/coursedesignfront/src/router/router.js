@@ -18,6 +18,7 @@ import WrongQuestion from '../components/WrongQuestion.vue';
 import FavoriteQuestion from '../components/FavoriteQuestion.vue';
 import PracticeExam from '../components/PracticeExam.vue';
 import UserExam from '../components/UserExam.vue';
+import ExamList from '../components/ExamList.vue';
 
 const routes = [{
 		path: '/',
@@ -76,6 +77,10 @@ const routes = [{
 			{
 				path: 'userExam',
 				component: UserExam
+			},
+			{
+				path: 'examList',
+				component: ExamList
 			},
 			{
 				path: 'wrongQuestion',
