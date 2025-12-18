@@ -44,11 +44,12 @@
         user_info.avatar
         FROM user
         LEFT JOIN user_info ON user_info.user_id = user.id
+        WHERE user.role = 1
         ORDER BY user.create_time DESC
     </select>
     
     <select id="findAllUserWithExamRecords" resultMap="userWithExamRecords">
-        SELECT 
+        SELECT
             u.id,
             u.username,
             u.password,
@@ -91,6 +92,7 @@
         LEFT JOIN user_info ui ON ui.user_id = u.id
         LEFT JOIN exam_record er ON er.user_id = u.id
         LEFT JOIN user_answer ua ON er.id = ua.exam_record_id
+        WHERE u.role = 1
         ORDER BY u.create_time DESC, er.create_time DESC, ua.id
     </select>
     
@@ -241,11 +243,12 @@
         FROM user
         LEFT JOIN user_info ON user_info.user_id = user.id
         <where>
+            user.role = 1
             <if test="_parameter != null and _parameter != ''">
-                user.username LIKE CONCAT('%', #{_parameter}, '%')
+                AND (user.username LIKE CONCAT('%', #{_parameter}, '%')
                 OR user_info.real_name LIKE CONCAT('%', #{_parameter}, '%')
                 OR user.email LIKE CONCAT('%', #{_parameter}, '%')
-                OR user.phone LIKE CONCAT('%', #{_parameter}, '%')
+                OR user.phone LIKE CONCAT('%', #{_parameter}, '%'))
             </if>
         </where>
     </select>
