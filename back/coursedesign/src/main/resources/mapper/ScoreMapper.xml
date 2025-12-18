@@ -97,7 +97,7 @@
 
     <!-- 分页查询所有用户及其成绩信息 -->
     <select id="findUserWithGradeByPage" parameterType="map" resultMap="userWithGradeMap">
-        SELECT 
+        SELECT
             u.id,
             u.username,
             u.password,
@@ -111,46 +111,42 @@
             ui.user_id,
             ui.real_name,
             ui.gender,
-            ui.avatar,
-            s.id AS sid,
-            s.user_id AS s_user_id,
-            s.exam_arrangement_id,
-            s.score AS s_score,
-            s.status AS s_status,
-            s.create_time AS s_create_time,
-            s.update_time AS s_update_time,
-            ea.id AS ea_id,
-            ea.name AS ea_name,
-            ea.paper_id,
-            ea.status AS ea_status,
-            ea.exam_place,
-            ea.start_time,
-            ea.end_time,
-            ea.total_time,
-            ea.creator_id,
-            ea.create_time AS ea_create_time,
-            ea.update_time AS ea_update_time
+            ui.avatar
         FROM user u
         LEFT JOIN user_info ui ON ui.user_id = u.id
-        LEFT JOIN score s ON u.id = s.user_id
-        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
-        ORDER BY u.create_time DESC, s.create_time DESC
+        <where>
+            u.role = 1
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="examName != null and examName != ''">
+                AND EXISTS (
+                    SELECT 1 FROM score s
+                    LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+                    WHERE s.user_id = u.id AND ea.name LIKE CONCAT('%', #{examName}, '%')
+                )
+            </if>
+        </where>
+        ORDER BY u.create_time DESC
         LIMIT #{offset}, #{limit}
     </select>
 
     <!-- 统计用户及其成绩信息总数 -->
     <select id="countUserWithGrade" parameterType="map" resultType="int">
-        SELECT COUNT(DISTINCT u.id)
+        SELECT COUNT(u.id)
         FROM user u
         LEFT JOIN user_info ui ON ui.user_id = u.id
-        LEFT JOIN score s ON u.id = s.user_id
-        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
         <where>
+            u.role = 1
             <if test="username != null and username != ''">
                 AND u.username LIKE CONCAT('%', #{username}, '%')
             </if>
             <if test="examName != null and examName != ''">
-                AND ea.name LIKE CONCAT('%', #{examName}, '%')
+                AND EXISTS (
+                    SELECT 1 FROM score s
+                    LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
+                    WHERE s.user_id = u.id AND ea.name LIKE CONCAT('%', #{examName}, '%')
+                )
             </if>
         </where>
     </select>

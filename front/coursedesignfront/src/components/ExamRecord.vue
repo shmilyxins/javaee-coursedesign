@@ -153,6 +153,18 @@
             </template>
           </el-table-column>
         </el-table>
+
+        <!-- 考试记录分页 -->
+        <el-pagination
+          background
+          layout="prev, pager, next, sizes, total"
+          :total="examRecordTotal"
+          :page-size="examRecordPageSize"
+          :current-page="examRecordCurrentPage"
+          @size-change="handleExamRecordSizeChange"
+          @current-change="handleExamRecordCurrentChange"
+          class="exam-record-pagination"
+        />
       </div>
     </el-dialog>
     
@@ -253,7 +265,7 @@ const router = useRouter()
 const userList = ref([])
 const loading = ref(false)
 const total = ref(0)
-const pageSize = ref(10)
+const pageSize = ref(5)  // 设置页面大小为5，与考试记录一致
 const currentPage = ref(1)
 
 // 搜索相关
@@ -264,6 +276,11 @@ const examRecordDialogVisible = ref(false)
 const examRecordLoading = ref(false)
 const currentUser = ref({})
 const currentExamRecords = ref([])
+
+// 考试记录分页相关
+const examRecordTotal = ref(0)
+const examRecordPageSize = ref(5)
+const examRecordCurrentPage = ref(1)
 
 // 计算考试记录弹窗标题
 const examRecordDialogTitleText = computed(() => {
@@ -340,17 +357,34 @@ function getData() {
   loading.value = true
   axios({
     method: 'get',
-    url: 'http://127.0.0.1:8080/getAllUserWithExamRecords'
+    url: 'http://127.0.0.1:8080/getAllUserWithExamRecords',
+    params: {
+      pageSize: pageSize.value,
+      pageNum: currentPage.value
+    }
   }).then(res => {
     if (res.data.code === 0) {
-      userList.value = res.data.users || []
-      total.value = userList.value.length
+      // 假设后端返回的数据格式为 { users: { list: [], total: 0 } }
+      const data = res.data.users
+      if (data && typeof data === 'object' && data.list) {
+        // 如果返回的是分页数据格式
+        userList.value = data.list || []
+        total.value = data.total || 0
+      } else {
+        // 如果返回的是直接数组格式（兼容处理）
+        userList.value = data || []
+        total.value = (data || []).length
+      }
     } else {
       ElMessage.error('获取用户列表失败: ' + res.data.msg)
+      userList.value = []
+      total.value = 0
     }
   }).catch(err => {
     ElMessage.error('获取用户列表失败')
     console.error("获取用户列表失败:", err)
+    userList.value = []
+    total.value = 0
   }).finally(() => {
     loading.value = false
   })
@@ -486,7 +520,8 @@ function getUserRoleType(role) {
 // 显示考试记录弹窗
 function showExamRecords(user) {
   currentUser.value = user
-  currentExamRecords.value = user.recordList || []
+  examRecordCurrentPage.value = 1 // 重置到第一页
+  getExamRecordsByUserId() // 获取分页数据
   examRecordDialogVisible.value = true
 }
 
@@ -561,29 +596,55 @@ function handleExamRecordFormDialogClose() {
 // 保存考试记录
 function saveExamRecord() {
   if (!examRecordFormRef.value) return
-  
+
   examRecordFormRef.value.validate((valid) => {
     if (valid) {
       const url = isAddExamRecord.value ? 'addExamRecord' : 'updateExamRecord'
-      
+      const params = isAddExamRecord.value
+        ? {
+            userId: examRecordForm.value.userId,
+            paperId: examRecordForm.value.paperId,
+            paperName: examRecordForm.value.paperName,
+            examType: examRecordForm.value.examType,
+            totalScore: examRecordForm.value.totalScore,
+            userScore: examRecordForm.value.userScore,
+            questionCount: examRecordForm.value.questionCount,
+            correctCount: examRecordForm.value.correctCount,
+            startTime: examRecordForm.value.startTime,
+            endTime: examRecordForm.value.endTime,
+            timeUsed: examRecordForm.value.timeUsed,
+            status: examRecordForm.value.status
+          }
+        : {
+            id: examRecordForm.value.id,
+            userId: examRecordForm.value.userId,
+            paperId: examRecordForm.value.paperId,
+            paperName: examRecordForm.value.paperName,
+            examType: examRecordForm.value.examType,
+            totalScore: examRecordForm.value.totalScore,
+            userScore: examRecordForm.value.userScore,
+            questionCount: examRecordForm.value.questionCount,
+            correctCount: examRecordForm.value.correctCount,
+            startTime: examRecordForm.value.startTime,
+            endTime: examRecordForm.value.endTime,
+            timeUsed: examRecordForm.value.timeUsed,
+            status: examRecordForm.value.status
+          }
+
       axios({
-        method: 'post',
+        method: 'get',
         url: `http://127.0.0.1:8080/examRecord/${url}`,
-        data: examRecordForm.value
+        params: params
       }).then(res => {
         if (res.data.code === 0) {
           ElMessage.success(isAddExamRecord.value ? '添加考试记录成功' : '更新考试记录成功')
           examRecordFormDialogVisible.value = false
-          // 更新当前用户的考试记录列表
-          getData() // 重新获取数据
-          // 重新显示当前用户的考试记录
-          if (examRecordDialogVisible.value) {
-            const user = userList.value.find(u => u.id === currentUser.value.id)
-            if (user) {
-              currentUser.value = user
-              currentExamRecords.value = user.recordList || []
-            }
-          }
+
+          // 立即更新弹窗中的考试记录列表
+          refreshCurrentExamRecords()
+
+          // 同时更新主页面的用户列表数据
+          getData()
         } else {
           ElMessage.error(isAddExamRecord.value ? '添加考试记录失败: ' + res.data.msg : '更新考试记录失败: ' + res.data.msg)
         }
@@ -595,6 +656,64 @@ function saveExamRecord() {
   })
 }
 
+// 获取当前用户的分页考试记录
+function getExamRecordsByUserId() {
+  if (!currentUser.value || !currentUser.value.id) return
+
+  examRecordLoading.value = true
+  axios({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
+    params: {
+      userId: currentUser.value.id,
+      pageSize: examRecordPageSize.value,
+      pageNum: examRecordCurrentPage.value
+    }
+  }).then(res => {
+    if (res.data.code === 0) {
+      // 假设后端返回的数据格式为 { data: { list: [], total: 0 } }
+      const data = res.data.data
+      if (data && typeof data === 'object') {
+        // 如果返回的是分页数据格式
+        currentExamRecords.value = data.list || []
+        examRecordTotal.value = data.total || 0
+      } else {
+        // 如果返回的是直接数组格式（兼容处理）
+        currentExamRecords.value = data || []
+        examRecordTotal.value = (data || []).length
+      }
+    } else {
+      ElMessage.error('获取考试记录失败: ' + res.data.msg)
+      currentExamRecords.value = []
+      examRecordTotal.value = 0
+    }
+  }).catch(err => {
+    ElMessage.error('获取考试记录失败')
+    console.error("获取考试记录失败:", err)
+    currentExamRecords.value = []
+    examRecordTotal.value = 0
+  }).finally(() => {
+    examRecordLoading.value = false
+  })
+}
+
+// 刷新当前用户的考试记录列表
+function refreshCurrentExamRecords() {
+  getExamRecordsByUserId() // 使用分页函数刷新
+}
+
+// 考试记录分页相关方法
+function handleExamRecordCurrentChange(page) {
+  examRecordCurrentPage.value = page
+  getExamRecordsByUserId()
+}
+
+function handleExamRecordSizeChange(size) {
+  examRecordPageSize.value = size
+  examRecordCurrentPage.value = 1
+  getExamRecordsByUserId()
+}
+
 // 删除考试记录
 function deleteExamRecord(recordId) {
   ElMessageBox.confirm('确定要删除这个考试记录吗？', '提示', {
@@ -603,22 +722,24 @@ function deleteExamRecord(recordId) {
     type: 'warning'
   }).then(() => {
     axios({
-      method: 'post',
-      url: 'http://127.0.0.1:8080/examRecord/deleteExamRecord',
-      data: { id: recordId }
+      method: 'get',
+      url: 'http://127.0.0.1:8080/examRecord/deleteExamRecordById',
+      params: { id: recordId }
     }).then(res => {
       if (res.data.code === 0) {
         ElMessage.success('删除成功')
-        // 更新当前用户的考试记录列表
-        getData() // 重新获取数据
-        // 重新显示当前用户的考试记录
-        if (examRecordDialogVisible.value) {
-          const user = userList.value.find(u => u.id === currentUser.value.id)
-          if (user) {
-            currentUser.value = user
-            currentExamRecords.value = user.recordList || []
-          }
+
+        // 立即从当前显示的列表中移除该记录（无需等待后端响应）
+        const index = currentExamRecords.value.findIndex(record => record.id === recordId)
+        if (index !== -1) {
+          currentExamRecords.value.splice(index, 1)
         }
+
+        // 刷新当前用户的考试记录列表
+        refreshCurrentExamRecords()
+
+        // 同时更新主页面的用户列表数据
+        getData()
       } else {
         ElMessage.error('删除失败: ' + res.data.msg)
       }
@@ -701,6 +822,12 @@ onMounted(() => {
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid #eee;
+}
+
+.exam-record-pagination {
+  margin-top: 20px;
+  text-align: center;
+  padding: 10px 0;
 }
 
 /* 响应式调整 */

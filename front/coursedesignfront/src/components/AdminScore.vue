@@ -295,17 +295,20 @@ function loadScores() {
       // 处理返回的数据，每个用户只显示一条记录
       const users = res.data.list || []
       const uniqueUsers = []
-      
+
       // 使用Map来去重，确保每个用户只出现一次
+      // 修复：使用userId作为去重键，因为score表中可能返回的是score记录，而不是用户记录
       const userMap = new Map()
-      
+
       users.forEach(user => {
-        if (user && user.id && !userMap.has(user.id)) {
-          userMap.set(user.id, user)
+        // 尝试获取用户ID，优先使用userId，然后是id
+        const userId = user.userId || user.id
+        if (user && userId && !userMap.has(userId)) {
+          userMap.set(userId, user)
           uniqueUsers.push(user)
         }
       })
-      
+
       scoreList.value = uniqueUsers
       total.value = res.data.total || 0
     } else {

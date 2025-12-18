@@ -14,6 +14,8 @@ import org.springframework.web.multipart.MultipartFile;
 import java.io.File;
 import java.util.List;
 import java.util.UUID;
+import java.util.HashMap;
+import java.util.Map;
 
 @CrossOrigin
 @RestController
@@ -29,9 +31,30 @@ public class UserController {
     }
     
     @RequestMapping("/getAllUserWithExamRecords")
-    public Result getAllUserWithExamRecords(){
-        List<User> userList = userService.findAllUserWithExamRecords();
-        return Result.ok().put("users", userList);
+    public Result getAllUserWithExamRecords(Integer pageSize, Integer pageNum){
+        // 如果没有传递分页参数，返回所有数据
+        if (pageSize == null || pageNum == null) {
+            List<User> userList = userService.findAllUserWithExamRecords();
+            return Result.ok().put("users", userList);
+        }
+
+        // 获取所有用户数据
+        List<User> allUsers = userService.findAllUserWithExamRecords();
+        int total = allUsers.size();
+
+        // 计算起始位置
+        int start = (pageNum - 1) * pageSize;
+        int end = Math.min(start + pageSize, total);
+
+        // 手动分页
+        List<User> pageUsers = allUsers.subList(start, end);
+
+        // 构建分页结果
+        Map<String, Object> pageData = new HashMap<>();
+        pageData.put("list", pageUsers);
+        pageData.put("total", total);
+
+        return Result.ok().put("users", pageData);
     }
     
     @RequestMapping("/searchUserWithExamRecords")
