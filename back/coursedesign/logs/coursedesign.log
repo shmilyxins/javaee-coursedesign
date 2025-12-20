@@ -1,0 +1,1247 @@
+2025-12-20 11:40:25 [restartedMain] INFO  c.c.c.CoursedesignApplication - Starting CoursedesignApplication using Java 21.0.4 with PID 19600 (D:\code\coursedesign\back\coursedesign\target\classes started by 黄飞 in D:\code\coursedesign\back\coursedesign)
+2025-12-20 11:40:25 [restartedMain] DEBUG c.c.c.CoursedesignApplication - Running with Spring Boot v3.5.7, Spring v6.2.12
+2025-12-20 11:40:25 [restartedMain] INFO  c.c.c.CoursedesignApplication - The following 1 profile is active: "dev"
+2025-12-20 11:40:25 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-20 11:40:25 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-20 11:40:27 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-20 11:40:27 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-20 11:40:27 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-20 11:40:27 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-20 11:40:27 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1519 ms
+2025-12-20 11:40:28 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 83 mappings in 'requestMappingHandlerMapping'
+2025-12-20 11:40:28 [restartedMain] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-12-20 11:40:28 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-12-20 11:40:28 [restartedMain] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-12-20 11:40:28 [restartedMain] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-12-20 11:40:28 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-20 11:40:28 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-12-20 11:40:28 [restartedMain] INFO  c.c.c.CoursedesignApplication - Started CoursedesignApplication in 3.381 seconds (process running for 4.273)
+2025-12-20 11:40:43 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-20 11:40:43 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected StandardServletMultipartResolver
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected AcceptHeaderLocaleResolver
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected FixedThemeResolver
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@4c41c7d3
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@4789511d
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-12-20 11:40:43 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 5 ms
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 11:40:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:40:55 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=hry&password=123456&role=1", parameters={masked}
+2025-12-20 11:40:55 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-20 11:40:56 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Starting...
+2025-12-20 11:40:57 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.pool.HikariPool - defaultDataSource - Added connection com.mysql.cj.jdbc.ConnectionImpl@74d344bc
+2025-12-20 11:40:57 [http-nio-8080-exec-3] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Start completed.
+2025-12-20 11:40:57 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:40:57 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, code=0, data={expiresIn=3599245, tokenType=Bearer, user=User(id=10, username=hry, passwor (truncated)...]
+2025-12-20 11:40:57 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:41:09 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=hry&password=123456&role=1", parameters={masked}
+2025-12-20 11:41:09 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-20 11:41:09 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:41:09 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, code=0, data={expiresIn=3599418, tokenType=Bearer, user=User(id=10, username=hry, passwor (truncated)...]
+2025-12-20 11:41:09 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:43:26 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=admin&password=admin123&role=0", parameters={masked}
+2025-12-20 11:43:26 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-20 11:43:26 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:43:26 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, code=0, data={expiresIn=3599167, tokenType=Bearer, user=User(id=9999, username=admin, pas (truncated)...]
+2025-12-20 11:43:26 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/null", parameters={}
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.r.ResourceHttpRequestHandler - Resource not found
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource null.]
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 404 NOT_FOUND
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error", parameters={}
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json;q=0.8', given [image/avif, image/webp, image/apng, image/svg+xml, image/*, */*;q=0.8] and supported [application/json, application/*+json]
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 11:45:12 CST 2025, status=404, error=Not Found, trace=org.springframework.web. (truncated)...]
+2025-12-20 11:45:12 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 404
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/null", parameters={}
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.r.ResourceHttpRequestHandler - Resource not found
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.servlet.resource.NoResourceFoundException: No static resource null.]
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 404 NOT_FOUND
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error", parameters={}
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json;q=0.8', given [image/avif, image/webp, image/apng, image/svg+xml, image/*, */*;q=0.8] and supported [application/json, application/*+json]
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 11:45:18 CST 2025, status=404, error=Not Found, trace=org.springframework.web. (truncated)...]
+2025-12-20 11:45:18 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 404
+2025-12-20 11:45:31 [File Watcher] INFO  o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 51 class path changes (0 additions, 51 deletions, 0 modifications)
+2025-12-20 11:45:31 [Thread-5] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-20 11:45:31 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-12-20 11:45:31 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Shutdown initiated...
+2025-12-20 11:45:32 [Thread-5] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Shutdown completed.
+2025-12-20 11:45:32 [restartedMain] INFO  c.c.c.CoursedesignApplication - Starting CoursedesignApplication using Java 21.0.4 with PID 19600 (D:\code\coursedesign\back\coursedesign\target\classes started by 黄飞 in D:\code\coursedesign\back\coursedesign)
+2025-12-20 11:45:32 [restartedMain] DEBUG c.c.c.CoursedesignApplication - Running with Spring Boot v3.5.7, Spring v6.2.12
+2025-12-20 11:45:32 [restartedMain] INFO  c.c.c.CoursedesignApplication - The following 1 profile is active: "dev"
+2025-12-20 11:45:33 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-20 11:45:33 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-20 11:45:33 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-20 11:45:33 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-20 11:45:33 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 974 ms
+2025-12-20 11:45:33 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'scoreController': Lookup method resolution failed
+2025-12-20 11:45:33 [restartedMain] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-12-20 11:45:33 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-12-20 11:45:33 [restartedMain] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'scoreController': Lookup method resolution failed
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:498) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.determineCandidateConstructors(AutowiredAnnotationBeanPostProcessor.java:368) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.determineConstructorsFromBeanPostProcessors(AbstractAutowireCapableBeanFactory.java:1334) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1229) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:569) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:529) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:339) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:373) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:337) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:202) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.instantiateSingleton(DefaultListableBeanFactory.java:1228) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingleton(DefaultListableBeanFactory.java:1194) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:1130) ~[spring-beans-6.2.12.jar:6.2.12]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:990) ~[spring-context-6.2.12.jar:6.2.12]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:627) ~[spring-context-6.2.12.jar:6.2.12]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.5.7.jar:3.5.7]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:752) ~[spring-boot-3.5.7.jar:3.5.7]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:439) ~[spring-boot-3.5.7.jar:3.5.7]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:318) ~[spring-boot-3.5.7.jar:3.5.7]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1361) ~[spring-boot-3.5.7.jar:3.5.7]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1350) ~[spring-boot-3.5.7.jar:3.5.7]
+	at com.course.c202301020241.CoursedesignApplication.main(CoursedesignApplication.java:10) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.5.7.jar:3.5.7]
+Caused by: java.lang.IllegalStateException: Failed to introspect Class [com.course.c202301020241.controller.ScoreController] from ClassLoader [org.springframework.boot.devtools.restart.classloader.RestartClassLoader@3307ecb1]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:483) ~[spring-core-6.2.12.jar:6.2.12]
+	at org.springframework.util.ReflectionUtils.doWithLocalMethods(ReflectionUtils.java:320) ~[spring-core-6.2.12.jar:6.2.12]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.checkLookupMethods(AutowiredAnnotationBeanPostProcessor.java:476) ~[spring-beans-6.2.12.jar:6.2.12]
+	... 24 common frames omitted
+Caused by: java.lang.NoClassDefFoundError: com/course/c202301020241/utils/Result
+	at java.base/java.lang.Class.getDeclaredMethods0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.privateGetDeclaredMethods(Class.java:3578) ~[na:na]
+	at java.base/java.lang.Class.getDeclaredMethods(Class.java:2676) ~[na:na]
+	at org.springframework.util.ReflectionUtils.getDeclaredMethods(ReflectionUtils.java:465) ~[spring-core-6.2.12.jar:6.2.12]
+	... 26 common frames omitted
+Caused by: java.lang.ClassNotFoundException: com.course.c202301020241.utils.Result
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641) ~[na:na]
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188) ~[na:na]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[na:na]
+	at java.base/java.lang.Class.forName0(Native Method) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:534) ~[na:na]
+	at java.base/java.lang.Class.forName(Class.java:513) ~[na:na]
+	at org.springframework.boot.devtools.restart.classloader.RestartClassLoader.loadClass(RestartClassLoader.java:121) ~[spring-boot-devtools-3.5.7.jar:3.5.7]
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:526) ~[na:na]
+	... 30 common frames omitted
+2025-12-20 11:45:36 [restartedMain] INFO  c.c.c.CoursedesignApplication - Starting CoursedesignApplication using Java 21.0.4 with PID 19600 (D:\code\coursedesign\back\coursedesign\target\classes started by 黄飞 in D:\code\coursedesign\back\coursedesign)
+2025-12-20 11:45:36 [restartedMain] DEBUG c.c.c.CoursedesignApplication - Running with Spring Boot v3.5.7, Spring v6.2.12
+2025-12-20 11:45:36 [restartedMain] INFO  c.c.c.CoursedesignApplication - The following 1 profile is active: "dev"
+2025-12-20 11:45:37 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-20 11:45:37 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-20 11:45:37 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-20 11:45:37 [restartedMain] INFO  o.a.c.c.C.[Tomcat-1].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-20 11:45:37 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 847 ms
+2025-12-20 11:45:37 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 83 mappings in 'requestMappingHandlerMapping'
+2025-12-20 11:45:37 [restartedMain] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-12-20 11:45:37 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-12-20 11:45:37 [restartedMain] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-12-20 11:45:37 [restartedMain] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-12-20 11:45:38 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-20 11:45:38 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-12-20 11:45:38 [restartedMain] INFO  c.c.c.CoursedesignApplication - Started CoursedesignApplication in 1.654 seconds (process running for 313.994)
+2025-12-20 11:45:38 [restartedMain] INFO  o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2025-12-20 11:45:39 [restartedMain] INFO  c.c.c.CoursedesignApplication - Starting CoursedesignApplication using Java 21.0.4 with PID 25796 (D:\code\coursedesign\back\coursedesign\target\classes started by 黄飞 in D:\code\coursedesign\back\coursedesign)
+2025-12-20 11:45:39 [restartedMain] DEBUG c.c.c.CoursedesignApplication - Running with Spring Boot v3.5.7, Spring v6.2.12
+2025-12-20 11:45:39 [restartedMain] INFO  c.c.c.CoursedesignApplication - The following 1 profile is active: "dev"
+2025-12-20 11:45:39 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-20 11:45:39 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-20 11:45:41 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-20 11:45:41 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-20 11:45:41 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-20 11:45:41 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-20 11:45:41 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1721 ms
+2025-12-20 11:45:41 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 83 mappings in 'requestMappingHandlerMapping'
+2025-12-20 11:45:41 [restartedMain] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-12-20 11:45:41 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-12-20 11:45:42 [restartedMain] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-12-20 11:45:42 [restartedMain] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-12-20 11:45:42 [restartedMain] WARN  o.s.b.d.a.OptionalLiveReloadServer - Unable to start LiveReload server
+2025-12-20 11:45:42 [restartedMain] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.context.ApplicationContextException: Failed to start bean 'webServerStartStop'
+2025-12-20 11:45:42 [restartedMain] INFO  o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2025-12-20 11:45:42 [restartedMain] ERROR o.s.b.d.LoggingFailureAnalysisReporter - 
+
+***************************
+APPLICATION FAILED TO START
+***************************
+
+Description:
+
+Web server failed to start. Port 8080 was already in use.
+
+Action:
+
+Identify and stop the process that's listening on port 8080 or configure this application to listen on another port.
+
+2025-12-20 11:47:42 [SpringApplicationShutdownHook] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2025-12-20 11:47:42 [tomcat-shutdown] INFO  o.s.b.w.e.tomcat.GracefulShutdown - Graceful shutdown complete
+2025-12-20 11:48:34 [restartedMain] INFO  c.c.c.CoursedesignApplication - Starting CoursedesignApplication using Java 21.0.4 with PID 33468 (D:\code\coursedesign\back\coursedesign\target\classes started by 黄飞 in D:\code\coursedesign\back\coursedesign)
+2025-12-20 11:48:34 [restartedMain] DEBUG c.c.c.CoursedesignApplication - Running with Spring Boot v3.5.7, Spring v6.2.12
+2025-12-20 11:48:34 [restartedMain] INFO  c.c.c.CoursedesignApplication - The following 1 profile is active: "dev"
+2025-12-20 11:48:34 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2025-12-20 11:48:34 [restartedMain] INFO  o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2025-12-20 11:48:36 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2025-12-20 11:48:36 [restartedMain] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-12-20 11:48:36 [restartedMain] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.48]
+2025-12-20 11:48:36 [restartedMain] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-12-20 11:48:36 [restartedMain] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1717 ms
+2025-12-20 11:48:37 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - 83 mappings in 'requestMappingHandlerMapping'
+2025-12-20 11:48:37 [restartedMain] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Patterns [/webjars/**, /**] in 'resourceHandlerMapping'
+2025-12-20 11:48:37 [restartedMain] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter - ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-12-20 11:48:37 [restartedMain] WARN  o.s.b.a.t.ThymeleafAutoConfiguration$DefaultTemplateResolverConfiguration - Cannot find template location: classpath:/templates/ (please add some templates, check your Thymeleaf configuration, or set spring.thymeleaf.check-template-location=false)
+2025-12-20 11:48:37 [restartedMain] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-12-20 11:48:37 [restartedMain] INFO  o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2025-12-20 11:48:37 [restartedMain] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2025-12-20 11:48:37 [restartedMain] INFO  c.c.c.CoursedesignApplication - Started CoursedesignApplication in 3.589 seconds (process running for 4.299)
+2025-12-20 11:48:54 [http-nio-8080-exec-1] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-12-20 11:48:54 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected StandardServletMultipartResolver
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected AcceptHeaderLocaleResolver
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected FixedThemeResolver
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@5089f095
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Detected org.springframework.web.servlet.support.SessionFlashMapManager@25269e88
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-12-20 11:48:54 [http-nio-8080-exec-1] INFO  o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=admin&password=admin123&role=0", parameters={masked}
+2025-12-20 11:48:54 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-20 11:48:54 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Starting...
+2025-12-20 11:48:56 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - defaultDataSource - Added connection com.mysql.cj.jdbc.ConnectionImpl@3a4255ec
+2025-12-20 11:48:56 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - defaultDataSource - Start completed.
+2025-12-20 11:48:56 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:48:56 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, expiresIn=3599511, code=0, tokenType=Bearer, user=User(id=9999, username=admin, password= (truncated)...]
+2025-12-20 11:48:56 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:48:57 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:48:57 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:48:57 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:49:02 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-20 11:49:02 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:49:02 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=7, pa (truncated)...]
+2025-12-20 11:49:02 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 11:49:02 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 11:49:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:49:02 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:02 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:02 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 11:49:02 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-20 11:49:02 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:02 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:02 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:49:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-20 11:49:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:49:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=23, p (truncated)...]
+2025-12-20 11:49:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:49:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-20 11:49:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:49:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=9, pa (truncated)...]
+2025-12-20 11:49:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:49:07 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:49:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:49:55 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:49:55 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:49:55 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:55 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:49:55 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:49:55 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:49:56 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:49:56 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:49:56 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:49:56 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:49:56 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:50:12 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:50:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:50:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:50:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:50:12 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:50:19 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:50:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:50:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:50:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:50:19 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:50:31 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:50:31 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:50:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:50:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:50:32 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:50:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:50:52 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:50:52 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:50:52 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:50:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:50:57 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:50:57 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:50:57 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:50:57 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:50:57 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:07 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:07 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:07 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:07 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:07 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:13 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:13 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:19 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:19 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:19 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:25 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:25 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:25 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:25 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:25 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:30 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:30 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:30 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:30 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:30 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:51:35 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:51:35 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:51:35 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:51:35 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:51:35 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:52:39 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:52:39 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:52:39 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:52:39 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:52:39 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:52:39 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:52:39 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:52:39 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:52:58 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:52:58 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:52:58 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:52:58 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:52:58 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:52:59 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:52:59 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:52:59 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:55:59 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:55:59 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:55:59 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:56:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:56:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:56:16 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:56:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:17 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:56:17 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:56:17 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:56:17 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:56:17 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:22 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:56:22 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:56:22 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:56:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:56:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:56:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:56:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:48 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:56:48 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:56:48 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:48 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:56:48 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:56:48 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:56:48 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:56:48 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:56:54 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:56:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:56:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:56:54 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:56:54 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:56:54 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:56:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:01 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:01 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:01 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:01 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:01 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:08 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:08 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:08 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:08 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:08 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:08 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:08 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:08 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:17 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:17 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:17 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:17 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:17 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:17 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:17 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:17 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:23 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:23 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:23 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:29 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:29 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:30 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:30 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:30 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:30 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:30 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:30 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:37 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:37 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:37 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:37 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:37 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:45 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:45 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:45 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:45 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:45 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:50 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:57:50 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:57:50 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:57:50 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:57:50 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:57:50 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:57:50 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:57:50 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:58:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:58:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 11:58:54 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 11:58:54 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 11:58:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:58:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:58:58 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:58:58 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-20 11:58:58 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:58:59 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-20 11:58:59 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:58:59 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 11:58:59 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:58:59 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 11:58:59 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:58:59 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:58:59 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:58:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 11:58:59 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:58:59 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:58:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:58:59 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:58:59 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-20 11:59:00 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-20 11:59:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-20 11:59:00 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-20 11:59:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:59:00 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:59:03 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:59:03 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-20 11:59:04 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:59:04 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=7, pa (truncated)...]
+2025-12-20 11:59:04 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:04 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 11:59:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 11:59:04 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:59:04 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 11:59:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-20 11:59:04 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:04 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:04 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:04 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:04 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:04 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:04 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:08 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:59:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-20 11:59:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:59:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=23, p (truncated)...]
+2025-12-20 11:59:08 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:09 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 11:59:09 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-20 11:59:09 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:59:09 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=9, pa (truncated)...]
+2025-12-20 11:59:09 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:12 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:59:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 11:59:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 11:59:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 11:59:12 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:13 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:59:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 11:59:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 11:59:13 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 11:59:13 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:59:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:59:41 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 11:59:41 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 11:59:41 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 11:59:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 11:59:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 11:59:41 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 11:59:41 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 11:59:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 11:59:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:00:51 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:00:51 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:00:51 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:00:51 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:00:51 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:00:51 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/paper/getAllPapers", parameters={}
+2025-12-20 12:00:51 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:00:51 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:00:51 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:00:51 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:00:51 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:00:51 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 12:00:51 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:00:52 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:00:52 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=4, name=aa, description=dsa, type=2, totalTime=120, totalScor (truncated)...]
+2025-12-20 12:00:52 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:00:52 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:00:52 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=5, list=[ExamArrangement(id=6, name=2025中医药知识测试, paper (truncated)...]
+2025-12-20 12:00:52 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:51 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:01:51 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-20 12:01:52 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:01:52 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-20 12:01:52 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:52 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:01:52 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 12:01:52 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:01:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 12:01:52 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:01:52 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:01:52 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:01:52 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:01:52 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:52 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:52 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:53 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:01:53 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:01:53 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 12:01:53 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:01:53 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:01:53 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=5, list=[ExamArrangement(id=6, name=2025中医药知识测试, paper (truncated)...]
+2025-12-20 12:01:53 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:53 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:01:53 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=4, name=aa, description=dsa, type=2, totalTime=120, totalScor (truncated)...]
+2025-12-20 12:01:53 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:01:54 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-20 12:01:54 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-20 12:01:54 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-20 12:01:54 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-20 12:01:54 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:01:54 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:02:14 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 12:02:14 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:02:14 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:02:14 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:02:14 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:14 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=4, name=aa, description=dsa, type=2, totalTime=120, totalScor (truncated)...]
+2025-12-20 12:02:14 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:14 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:14 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=5, list=[ExamArrangement(id=6, name=2025中医药知识测试, paper (truncated)...]
+2025-12-20 12:02:14 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:02:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-20 12:02:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-20 12:02:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:15 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:02:15 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 12:02:15 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:15 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:15 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:02:15 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 12:02:15 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:15 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:15 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:15 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:15 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:15 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:16 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:02:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:02:16 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 12:02:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:02:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=4, name=aa, description=dsa, type=2, totalTime=120, totalScor (truncated)...]
+2025-12-20 12:02:16 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=5, list=[ExamArrangement(id=6, name=2025中医药知识测试, paper (truncated)...]
+2025-12-20 12:02:16 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:18 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-20 12:02:18 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-20 12:02:18 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-20 12:02:18 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-20 12:02:18 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:02:18 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:02:54 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-20 12:02:54 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-20 12:02:54 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-20 12:02:54 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-20 12:02:54 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-20 12:02:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-20 12:02:54 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:54 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=6, name=2025中医药知识测试, paperId=1, status=1, examPla (truncated)...]
+2025-12-20 12:02:54 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:02:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-20 12:02:54 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 12:02:54 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:02:54 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:02:54 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:01 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:04:01 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-20 12:04:02 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:02 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-20 12:04:02 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:02 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 12:04:02 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:02 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:04:02 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:02 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:04:02 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:02 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 12:04:02 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:02 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:02 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:02 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:02 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:02 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:04:02 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-20 12:04:02 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-20 12:04:02 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-20 12:04:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=4, name=aa, description=dsa, type=2, totalTime=120, totalScor (truncated)...]
+2025-12-20 12:04:03 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:03 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:03 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=5, list=[ExamArrangement(id=6, name=2025中医药知识测试, paper (truncated)...]
+2025-12-20 12:04:03 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:03 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-20 12:04:03 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-20 12:04:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=4, pageSize=5, list=[Paper(id=4, name=aa, description=dsa, type=2, (truncated)...]
+2025-12-20 12:04:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:04:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-20 12:04:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=23, p (truncated)...]
+2025-12-20 12:04:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:04:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-20 12:04:06 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:06 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=9, pa (truncated)...]
+2025-12-20 12:04:06 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:06 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-20 12:04:06 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-20 12:04:07 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:07 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=7, pa (truncated)...]
+2025-12-20 12:04:07 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:07 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:04:07 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-20 12:04:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-20 12:04:07 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-20 12:04:07 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:07 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:07 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:07 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-20 12:04:07 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:07 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:07 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:07 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:07 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:07 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=hry&password=123456&role=1", parameters={masked}
+2025-12-20 12:04:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-20 12:04:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, expiresIn=3599717, code=0, tokenType=Bearer, user=User(id=10, username=hry, password=1234 (truncated)...]
+2025-12-20 12:04:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:34 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:04:34 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:34 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:37 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:04:37 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:04:37 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:04:39 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userQuestionRecord/findUserQuestionRecordsByUserIdAndType?userId=10&recordType=1", parameters={masked}
+2025-12-20 12:04:39 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserQuestionRecordController#findUserQuestionRecordsByUserIdAndType(Integer, Integer)
+2025-12-20 12:04:39 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userQuestionRecord/findUserQuestionRecordsByUserIdAndType?userId=10&recordType=2", parameters={masked}
+2025-12-20 12:04:39 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserQuestionRecordController#findUserQuestionRecordsByUserIdAndType(Integer, Integer)
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Failed to complete request: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Failed to complete request: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []
+2025-12-20 12:04:40 [http-nio-8080-exec-10] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []] with root cause
+java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:953)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:370)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58)
+	at jdk.proxy4/jdk.proxy4.$Proxy91.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at com.github.pagehelper.PageInterceptor.intercept(PageInterceptor.java:151)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy89.query(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy68.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy3/jdk.proxy3.$Proxy78.findUserQuestionRecordsByUserIdAndType(Unknown Source)
+	at com.course.c202301020241.service.impl.UserQuestionRecordServiceImpl.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordServiceImpl.java:39)
+	at com.course.c202301020241.controller.UserQuestionRecordController.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordController.java:76)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-12-20 12:04:40 [http-nio-8080-exec-4] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []] with root cause
+java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:953)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:370)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58)
+	at jdk.proxy4/jdk.proxy4.$Proxy91.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at com.github.pagehelper.PageInterceptor.intercept(PageInterceptor.java:151)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy89.query(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy68.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy3/jdk.proxy3.$Proxy78.findUserQuestionRecordsByUserIdAndType(Unknown Source)
+	at com.course.c202301020241.service.impl.UserQuestionRecordServiceImpl.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordServiceImpl.java:39)
+	at com.course.c202301020241.controller.UserQuestionRecordController.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordController.java:76)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error?userId=10&recordType=2", parameters={masked}
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error?userId=10&recordType=1", parameters={masked}
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 12:04:40 CST 2025, status=500, error=Internal Server Error, trace=org.springfr (truncated)...]
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 12:04:40 CST 2025, status=500, error=Internal Server Error, trace=org.springfr (truncated)...]
+2025-12-20 12:04:40 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 500
+2025-12-20 12:04:40 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 500
+2025-12-20 12:04:40 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:04:40 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:04:40 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:04:46 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:04:46 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:04:46 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:04:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:04:47 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:04:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-20 12:06:23 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:06:23 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:06:23 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:06:44 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:06:44 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:06:44 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:06:44 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:06:44 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:06:44 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:06:44 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:06:44 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:06:45 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:06:45 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:06:45 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:07:01 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:07:01 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:07:01 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:07:01 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:07:01 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:07:01 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:07:01 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:07:01 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:09:28 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:09:28 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:09:28 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:09:28 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:09:28 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:09:29 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:09:29 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:09:29 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:10:21 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:10:21 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:10:21 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:10:21 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:10:21 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:10:21 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:10:21 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:10:21 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:11:00 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:11:00 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:11:00 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:11:00 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:11:00 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:11:00 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:11:00 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:11:00 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:11:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:11:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:11:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:11:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:11:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:11:35 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:11:35 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:11:35 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:13:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:13:43 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:13:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:13:43 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:13:43 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:13:44 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:13:44 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:13:44 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:14:07 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:14:07 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:14:07 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:14:08 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:14:08 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:14:08 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:14:08 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:14:08 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:14:17 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-20 12:14:17 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-20 12:14:17 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:14:17 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:14:17 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:14:18 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:14:18 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:14:18 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:15:02 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-20 12:15:02 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-20 12:15:03 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:15:03 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=3, pageSize=10, list=[ExamArrangement(id=6, name=2025中医药知识测试, pape (truncated)...]
+2025-12-20 12:15:03 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:15:03 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - OPTIONS "/userQuestionRecord/findUserQuestionRecordsByUserIdAndType?userId=10&recordType=1", parameters={masked}
+2025-12-20 12:15:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserQuestionRecordController#findUserQuestionRecordsByUserIdAndType(Integer, Integer)
+2025-12-20 12:15:03 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-20 12:15:03 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userQuestionRecord/findUserQuestionRecordsByUserIdAndType?userId=10&recordType=1", parameters={masked}
+2025-12-20 12:15:03 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserQuestionRecordController#findUserQuestionRecordsByUserIdAndType(Integer, Integer)
+2025-12-20 12:15:03 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Failed to complete request: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []
+2025-12-20 12:15:03 [http-nio-8080-exec-1] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []] with root cause
+java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:953)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:370)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58)
+	at jdk.proxy4/jdk.proxy4.$Proxy91.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at com.github.pagehelper.PageInterceptor.intercept(PageInterceptor.java:151)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy89.query(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy68.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy3/jdk.proxy3.$Proxy78.findUserQuestionRecordsByUserIdAndType(Unknown Source)
+	at com.course.c202301020241.service.impl.UserQuestionRecordServiceImpl.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordServiceImpl.java:39)
+	at com.course.c202301020241.controller.UserQuestionRecordController.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordController.java:76)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-12-20 12:15:03 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error?userId=10&recordType=1", parameters={masked}
+2025-12-20 12:15:03 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 12:15:04 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:15:04 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 12:15:03 CST 2025, status=500, error=Internal Server Error, trace=org.springfr (truncated)...]
+2025-12-20 12:15:04 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 500
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userQuestionRecord/findUserQuestionRecordsByUserIdAndType?userId=10&recordType=2", parameters={masked}
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserQuestionRecordController#findUserQuestionRecordsByUserIdAndType(Integer, Integer)
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Failed to complete request: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []
+2025-12-20 12:15:04 [http-nio-8080-exec-10] ERROR o.a.c.c.C.[.[.[.[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.springframework.jdbc.BadSqlGrammarException: 
+### Error querying database.  Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+### The error may exist in file [D:\code\coursedesign\back\coursedesign\target\classes\mapper\UserQuestionRecordMapper.xml]
+### The error may involve defaultParameterMap
+### The error occurred while setting parameters
+### SQL: SELECT              uqr.id,             uqr.user_id,             uqr.question_id,             uqr.record_type,             uqr.user_answer,             uqr.is_correct,             uqr.create_time,             uqr.update_time,             q.id AS q_id,             q.content,             q.type,             q.subject,             q.difficulty,             q.description,             q.create_time AS q_create_time,             q.update_time AS q_update_time,             q.creator_id,             q.status,             qi.id AS qi_id,             qi.question_id AS qi_question_id,             qi.option_a,             qi.option_b,             qi.option_c,             qi.option_d,             qi.option_e,             qi.option_f,             qi.answer,             qi.analysis         FROM user_question_record uqr         LEFT JOIN question q ON uqr.question_id = q.id         LEFT JOIN question_info qi ON q.id = qi.question_id         WHERE uqr.user_id = ? AND uqr.record_type = ?         ORDER BY uqr.create_time DESC
+### Cause: java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+; bad SQL grammar []] with root cause
+java.sql.SQLSyntaxErrorException: Table 'coursedesign202301020241.user_question_record' doesn't exist
+	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:120)
+	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:953)
+	at com.mysql.cj.jdbc.ClientPreparedStatement.execute(ClientPreparedStatement.java:370)
+	at com.zaxxer.hikari.pool.ProxyPreparedStatement.execute(ProxyPreparedStatement.java:44)
+	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.execute(HikariProxyPreparedStatement.java)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.ibatis.logging.jdbc.PreparedStatementLogger.invoke(PreparedStatementLogger.java:58)
+	at jdk.proxy4/jdk.proxy4.$Proxy91.execute(Unknown Source)
+	at org.apache.ibatis.executor.statement.PreparedStatementHandler.query(PreparedStatementHandler.java:65)
+	at org.apache.ibatis.executor.statement.RoutingStatementHandler.query(RoutingStatementHandler.java:80)
+	at org.apache.ibatis.executor.SimpleExecutor.doQuery(SimpleExecutor.java:65)
+	at org.apache.ibatis.executor.BaseExecutor.queryFromDatabase(BaseExecutor.java:336)
+	at org.apache.ibatis.executor.BaseExecutor.query(BaseExecutor.java:158)
+	at org.apache.ibatis.executor.CachingExecutor.query(CachingExecutor.java:110)
+	at com.github.pagehelper.PageInterceptor.intercept(PageInterceptor.java:151)
+	at org.apache.ibatis.plugin.Plugin.invoke(Plugin.java:59)
+	at jdk.proxy2/jdk.proxy2.$Proxy89.query(Unknown Source)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:154)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:147)
+	at org.apache.ibatis.session.defaults.DefaultSqlSession.selectList(DefaultSqlSession.java:142)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.mybatis.spring.SqlSessionTemplate$SqlSessionInterceptor.invoke(SqlSessionTemplate.java:333)
+	at jdk.proxy2/jdk.proxy2.$Proxy68.selectList(Unknown Source)
+	at org.mybatis.spring.SqlSessionTemplate.selectList(SqlSessionTemplate.java:194)
+	at org.apache.ibatis.binding.MapperMethod.executeForMany(MapperMethod.java:147)
+	at org.apache.ibatis.binding.MapperMethod.execute(MapperMethod.java:80)
+	at org.apache.ibatis.binding.MapperProxy$PlainMethodInvoker.invoke(MapperProxy.java:141)
+	at org.apache.ibatis.binding.MapperProxy.invoke(MapperProxy.java:86)
+	at jdk.proxy3/jdk.proxy3.$Proxy78.findUserQuestionRecordsByUserIdAndType(Unknown Source)
+	at com.course.c202301020241.service.impl.UserQuestionRecordServiceImpl.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordServiceImpl.java:39)
+	at com.course.c202301020241.controller.UserQuestionRecordController.findUserQuestionRecordsByUserIdAndType(UserQuestionRecordController.java:76)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:258)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:191)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:991)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:896)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:162)
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:138)
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:165)
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:88)
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482)
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:113)
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:72)
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:342)
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:399)
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:903)
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1774)
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:973)
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:491)
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - "ERROR" dispatch for GET "/error?userId=10&recordType=2", parameters={masked}
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.HttpEntityMethodProcessor - Writing [{timestamp=Sat Dec 20 12:15:04 CST 2025, status=500, error=Internal Server Error, trace=org.springfr (truncated)...]
+2025-12-20 12:15:04 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Exiting from "ERROR" dispatch, status 500

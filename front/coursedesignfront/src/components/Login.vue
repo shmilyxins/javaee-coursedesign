@@ -217,44 +217,80 @@ const handleLogin = async () => {
         timeout: 10000 // 设置10秒超时
       }).then(res => {
         loading.value = false
+        console.log('登录接口返回数据:', res.data); // 添加调试信息
+
         if (res.data.code === 0) {
           ElMessage.success('登录成功')
-          // 保存用户信息到本地存储
-		  localStorage.setItem('user', JSON.stringify(res.data.user))
-		  localStorage.setItem('userId', res.data.userId)
-          localStorage.setItem('username', loginForm.username)
-          localStorage.setItem('userRole', loginForm.role.toString())
-		  // 如果返回了头像信息，保存头像URL
-		  console.log(res.data.user.userInfo.avatar)
-		  if (res.data.user.userInfo.avatar != null) {
-		    localStorage.setItem('userAvatar', res.data.user.userInfo.avatar)
-		  }
-          
-          console.log('登录成功，用户角色:', loginForm.role.toString());
-          
-          // 根据角色跳转到不同页面 - 修复路由路径
-          if (loginForm.role === 0) {
-            // 管理员跳转到管理端首页
-            router.push('/admin/adminDashboard').catch(err => {
-              console.error('路由跳转错误:', err);
-            });
-          } else {
-            // 普通用户跳转到用户端首页（假设存在用户端首页路由）
-            router.push('/user/userDashboard').catch(err => {
-              console.error('路由跳转错误:', err);
-            });
+
+          // 安全地保存用户信息到本地存储
+          try {
+            // 保存用户基本信息
+            const user = res.data.user;
+            if (user) {
+              localStorage.setItem('user', JSON.stringify(user));
+              localStorage.setItem('userId', user.id || '');
+              localStorage.setItem('username', loginForm.username);
+              localStorage.setItem('userRole', user.role || loginForm.role.toString());
+
+              // 保存JWT令牌
+              if (res.data.token) {
+                localStorage.setItem('jwtToken', res.data.token);
+                console.log('JWT令牌已保存');
+              }
+
+              // 安全地处理用户头像信息
+              if (user.userInfo && user.userInfo.avatar) {
+                localStorage.setItem('userAvatar', user.userInfo.avatar);
+                console.log('用户头像已保存:', user.userInfo.avatar);
+              }
+            }
+
+            console.log('登录成功，用户角色:', loginForm.role.toString());
+
+            // 延迟跳转，确保数据保存完成
+            setTimeout(() => {
+              // 根据角色跳转到不同页面
+              if (loginForm.role === 0) {
+                // 管理员跳转到管理端首页
+                console.log('跳转到管理员页面');
+                router.push('/admin').catch(err => {
+                  console.error('路由跳转错误:', err);
+                  // 如果管理员页面不存在，跳转到首页
+                  router.push('/');
+                });
+              } else {
+                // 普通用户跳转到用户端首页
+                console.log('跳转到用户页面');
+                router.push('/user').catch(err => {
+                  console.error('路由跳转错误:', err);
+                  // 如果用户页面不存在，跳转到首页
+                  router.push('/');
+                });
+              }
+            }, 500);
+
+          } catch (error) {
+            console.error('保存用户信息时出错:', error);
+            ElMessage.error('保存用户信息失败，请重新登录');
           }
         } else {
           ElMessage.error(res.data.msg || '登录失败')
         }
       }).catch(err => {
         loading.value = false
-        if (err.code === 'ECONNABORTED' || (err.message && err.message.includes('timeout'))) {
-          ElMessage.error('请求超时，请检查网络连接')
+        console.error('登录错误:', err)
+
+        // 显示更详细的错误信息
+        if (err.response) {
+          // 服务器返回了错误响应
+          ElMessage.error(`登录失败: ${err.response.data.message || err.response.data.msg || '服务器错误'}`)
+        } else if (err.request) {
+          // 请求已发出但没有收到响应
+          ElMessage.error('网络连接失败，请检查网络连接或服务器是否正常运行')
         } else {
-          ElMessage.error('登录失败，请检查网络连接')
+          // 请求配置错误
+          ElMessage.error('登录请求失败，请检查网络连接或联系管理员')
         }
-        console.error(err)
       })
     }
   })

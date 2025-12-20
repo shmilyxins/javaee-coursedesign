@@ -134,7 +134,7 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import axios from 'axios'
+import request from '../api/request.js'
 
 // 组件名称
 const name = 'ExamList'
@@ -154,8 +154,6 @@ const pagination = ref({
   total: 0
 })
 
-// API基础URL
-const API_BASE_URL = 'http://localhost:8080'
 
 // 生命周期
 onMounted(() => {
@@ -163,63 +161,63 @@ onMounted(() => {
 })
 
 // 获取考试列表
-const fetchExamList = async () => {
+const fetchExamList = () => {
   loading.value = true
-  try {
-    const response = await axios.get(`${API_BASE_URL}/examArrangement/getAvailableExams`, {
-      params: {
-        pageNum: pagination.value.pageNum,
-        pageSize: pagination.value.pageSize
-      }
-    })
-
-    if (response.data.code === 0 && response.data.data) {
-      examList.value = response.data.data.list || []
-      pagination.value.total = response.data.data.total || 0
-    } else {
-      ElMessage.error(response.data.msg || '获取考试列表失败')
+  request({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/examArrangement/getAvailableExams',
+    params: {
+      pageNum: pagination.value.pageNum,
+      pageSize: pagination.value.pageSize
     }
-  } catch (error) {
-    console.error('获取考试列表失败:', error)
-    ElMessage.error('网络错误，获取考试列表失败')
-  } finally {
+  }).then(res => {
+    if (res.data.code === 0 && res.data.data) {
+      examList.value = res.data.data.list || []
+      pagination.value.total = res.data.data.total || 0
+    } else {
+      ElMessage.error('获取考试列表失败: ' + res.data.msg)
+    }
+  }).catch(err => {
+    console.error('获取考试列表失败:', err)
+    ElMessage.error('获取考试列表失败')
+  }).finally(() => {
     loading.value = false
-  }
+  })
 }
 
 // 搜索考试
-const handleSearch = async () => {
+const handleSearch = () => {
   if (!searchForm.value.name) {
     fetchExamList()
     return
   }
 
   loading.value = true
-  try {
-    const response = await axios.get(`${API_BASE_URL}/examArrangement/searchExamArrangementsByPage`, {
-      params: {
-        name: searchForm.value.name,
-        pageNum: pagination.value.pageNum,
-        pageSize: pagination.value.pageSize
-      }
-    })
-
-    if (response.data.code === 0 && response.data.data) {
+  request({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/examArrangement/searchExamArrangementsByPage',
+    params: {
+      name: searchForm.value.name,
+      pageNum: pagination.value.pageNum,
+      pageSize: pagination.value.pageSize
+    }
+  }).then(res => {
+    if (res.data.code === 0 && res.data.data) {
       // 过滤出未开始和进行中的考试
-      const filteredList = (response.data.data.list || []).filter(
+      const filteredList = (res.data.data.list || []).filter(
         exam => exam.status === 0 || exam.status === 1
       )
       examList.value = filteredList
       pagination.value.total = filteredList.length
     } else {
-      ElMessage.error(response.data.msg || '搜索考试失败')
+      ElMessage.error('搜索考试失败: ' + res.data.msg)
     }
-  } catch (error) {
-    console.error('搜索考试失败:', error)
-    ElMessage.error('网络错误，搜索考试失败')
-  } finally {
+  }).catch(err => {
+    console.error('搜索考试失败:', err)
+    ElMessage.error('搜索考试失败')
+  }).finally(() => {
     loading.value = false
-  }
+  })
 }
 
 // 重置搜索

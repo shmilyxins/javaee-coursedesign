@@ -187,7 +187,7 @@
 
 <script setup>
 	import { ref, onMounted, reactive } from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
@@ -204,7 +204,7 @@
 	// 获取题目列表数据
 	function getData() {
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/questionListByPage',
 			params:{
@@ -241,7 +241,7 @@
 	    cancelButtonText: '取消',
 	    type: 'warning',
 	  }).then(() => {
-	    axios({
+	    request({
 	      method: 'get',
 	      url: 'http://127.0.0.1:8080/deleteQuestionById',
 	      params: { id }
@@ -355,7 +355,7 @@
 		const currentUserId = currentUser.id || 1; // 默认为管理员ID
 		
 		// 传递平级参数，去掉questionInfo嵌套
-		axios({
+		request({
 			method: 'get',
 			url: `http://127.0.0.1:8080/${url}`,
 			params: {
@@ -397,7 +397,7 @@
 		}
 		
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/searchQuestion',
 			params: { keyword: searchKeyword.value }

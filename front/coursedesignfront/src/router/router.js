@@ -29,6 +29,7 @@ const routes = [{
 	},
 	{
 		path: '/admin',
+		redirect: '/admin/adminDashboard',
 		children: [{
 				path: 'adminDashboard',
 				component: AdminDashboard
@@ -69,6 +70,7 @@ const routes = [{
 	},
 	{
 		path: '/user',
+		redirect: '/user/userDashboard',
 		children: [{
 				path: 'userDashboard',
 				component: UserDashboard

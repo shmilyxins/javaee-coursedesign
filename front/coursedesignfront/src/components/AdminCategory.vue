@@ -333,7 +333,7 @@
 
 <script setup>
 import { ref, onMounted, reactive } from 'vue'
-import axios from 'axios'
+import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
 
@@ -380,7 +380,7 @@ const categoryFormRef = ref()
 // 获取分类列表数据（与题库管理方式一致）
 function getData() {
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/category/categoryListByPage',
     params: {
@@ -419,7 +419,7 @@ function getData() {
 // 获取分类及其题目信息
 function getCategoriesWithQuestions() {
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/category/getAllCategoriesWithQuestions'
   }).then(res => {
@@ -441,7 +441,7 @@ function searchCategory() {
   }
   
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/category/searchCategory',
     params: { keyword: searchKeyword.value }
@@ -533,7 +533,7 @@ function saveCategory() {
         status: form.status
       }
       
-      axios({
+      request({
         method: 'get',
         url: `http://127.0.0.1:8080/category/${url}`,
         params: params
@@ -556,7 +556,7 @@ function deleteCategory(id) {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    axios({
+    request({
       method: 'get',
       url: 'http://127.0.0.1:8080/category/deleteCategory',
       params: { id }
@@ -638,7 +638,7 @@ function manageQuestions(row) {
 function getQuestionsByCategory(subject) {
   questionLoading.value = true
   // 获取所有题目，不分页，确保能获取到最新添加的题目
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/questionListByPage',
     params: {
@@ -668,7 +668,7 @@ function searchQuestionsInCategory() {
   }
   
   questionLoading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/searchQuestion',
     params: { keyword: questionSearchKeyword.value }
@@ -803,7 +803,7 @@ function saveQuestion() {
         creatorId: currentUserId
       }
       
-      axios({
+      request({
         method: 'get',
         url: `http://127.0.0.1:8080/${url}`,
         params: params
@@ -828,7 +828,7 @@ function deleteQuestionFromCategory(id) {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    axios({
+    request({
       method: 'get',
       url: 'http://127.0.0.1:8080/deleteQuestionById',
       params: { id }

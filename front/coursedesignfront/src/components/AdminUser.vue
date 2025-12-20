@@ -170,7 +170,7 @@
 		onMounted,
 		reactive
 	} from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import {
 		Edit,
 		Delete,
@@ -193,7 +193,7 @@
 	// 获取用户列表数据
 	function getData() {
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/userListByPage',
 			params:{
@@ -230,7 +230,7 @@
 	    cancelButtonText: '取消',
 	    type: 'warning',
 	  }).then(() => {
-	    axios({
+	    request({
 	      method: 'get',
 	      url: 'http://127.0.0.1:8080/deleteUserById',
 	      params: { id }
@@ -301,7 +301,7 @@
 		
 		const url = isAdd.value ? 'registerCommit' : 'updateUser'
 		
-		axios({
+		request({
 			method: 'get',
 			url: `http://127.0.0.1:8080/${url}`,
 			params: form
@@ -332,7 +332,7 @@
 		}
 		
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/searchUser',
 			params: { keyword: searchKeyword.value }

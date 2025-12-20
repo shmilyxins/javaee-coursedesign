@@ -249,7 +249,7 @@
 		reactive,
 		watch
 	} from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import {
 		ElMessage,
 		ElMessageBox
@@ -336,7 +336,7 @@
 	// 获取试卷列表数据（分页）
 	function getData() {
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/getPapersByPage',
 			params: {
@@ -366,7 +366,7 @@
 		}
 
 		loading.value = true
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/searchPapersByPage',
 			params: {
@@ -479,7 +479,7 @@
 					status: form.status
 				}
 
-				axios({
+				request({
 					method: 'get',
 					url: `http://127.0.0.1:8080/paper/${url}`,
 					params: params
@@ -507,7 +507,7 @@
 			cancelButtonText: '取消',
 			type: 'warning'
 		}).then(() => {
-			axios({
+			request({
 				method: 'get',
 				url: 'http://127.0.0.1:8080/paper/deletePaper',
 				params: {
@@ -548,7 +548,7 @@
 
 	// 获取可选题目
 	function getAvailableQuestions() {
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/questionListByPage',
 			params: {
@@ -569,7 +569,7 @@
 
 	// 获取试卷中的题目
 	function getPaperQuestions() {
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
 			params: {
@@ -594,7 +594,7 @@
 			return
 		}
 
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/searchQuestion',
 			params: {
@@ -631,7 +631,7 @@
 	// 处理分数变化
 	function handleScoreChange(question, value) {
 		// 更新题目分数
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/updateQuestionScoreInPaper',
 			params: {
@@ -654,7 +654,7 @@
 	// 处理排序变化
 	function handleSortChange(question, value) {
 		// 更新题目排序
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/updateQuestionSortInPaper',
 			params: {
@@ -699,7 +699,7 @@
 		const nextSort = getNextSortNumber();
 
 		selectedAvailableQuestions.value.forEach((question, index) => {
-			axios({
+			request({
 				method: 'get',
 				url: 'http://127.0.0.1:8080/paper/addQuestionToPaper',
 				params: {
@@ -756,7 +756,7 @@
 		let failCount = 0
 
 		selectedPaperQuestions.value.forEach(question => {
-			axios({
+			request({
 				method: 'get',
 				url: 'http://127.0.0.1:8080/paper/removeQuestionFromPaper',
 				params: {
@@ -810,7 +810,7 @@
 		}));
 
 		// 调用后端API保存试卷题目
-		axios({
+		request({
 			method: 'post',
 			url: 'http://127.0.0.1:8080/paper/savePaperQuestions',
 			data: {

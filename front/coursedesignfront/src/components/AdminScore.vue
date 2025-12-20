@@ -218,7 +218,7 @@
 
 <script setup>
 import { ref, onMounted, reactive } from 'vue'
-import axios from 'axios'
+import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Edit, Delete, Search, View } from '@element-plus/icons-vue'
 
@@ -281,7 +281,7 @@ function loadScores() {
   // 获取考试安排列表
   loadExamArrangements()
   
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/score/getUserWithGradeByPage',
     params: {
@@ -324,7 +324,7 @@ function loadScores() {
 
 // 获取考试安排列表
 function loadExamArrangements() {
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/examArrangement/getAllExamArrangements'
   }).then(res => {
@@ -420,7 +420,7 @@ function deleteScoreItem(row) {
     type: 'warning'
   }).then(() => {
     // 调用后端接口删除成绩
-    axios({
+    request({
       method: 'get',
       url: 'http://127.0.0.1:8080/score/deleteScore',
       params: { id: row.id }
@@ -477,7 +477,7 @@ function saveScoreItem() {
       ? 'http://127.0.0.1:8080/score/updateScore' 
       : 'http://127.0.0.1:8080/score/addScore'
     
-    axios({
+    request({
       method: method,
       url: url,
       params: scoreData
@@ -513,7 +513,7 @@ function viewScoreReport(row) {
 // 获取用户所有成绩信息
 function fetchUserScoreReport(userId) {
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/score/getUserScoresByUserId',
     params: { userId: userId }

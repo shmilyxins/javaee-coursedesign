@@ -8,6 +8,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
  * Web配置类：注册拦截器、配置跨域等
+ * 实现JWT认证拦截和CORS跨域配置
  */
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
@@ -17,27 +18,88 @@ public class WebConfig implements WebMvcConfigurer {
 
     /**
      * 注册拦截器并配置拦截规则
+     * 根据中医药知识测试系统的业务需求配置路径拦截
      */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(jwtInterceptor)
-                .addPathPatterns("/productListByPageTypeDesc","/getUserByToken") // 需要拦截的路径
-                .addPathPatterns("/admin/**") // 管理员接口
-                .excludePathPatterns("/logincommit", "/registercommit") // 排除登录接口
-                .excludePathPatterns("/home/**"); // 排除首页等公开接口
+                // 需要JWT认证的路径
+                .addPathPatterns(
+                    // 用户相关接口
+                    "/userinfobyusername",
+                    "/updateUserInfo",
+                    "/getUserByToken",
+
+                    // 题库管理相关接口
+                    "/question/**",
+                    "/questionCategory/**",
+
+                    // 试卷和考试相关接口
+                    "/paper/**",
+                    "/examArrangement/**",
+                    "/examRecord/**",
+
+                    // 成绩和统计相关接口
+                    "/score/**",
+                    "/statistics/**",
+
+                    // 管理员专属接口
+                    "/admin/**"
+                )
+                // 排除不需要JWT认证的公开接口
+                .excludePathPatterns(
+                    // 用户认证相关
+                    "/loginCommit",
+                    "/logincommit",
+                    "/registerCommit",
+                    "/registercommit",
+                    "/registeruser",
+
+                    // 公开访问接口
+                    "/home/**",
+                    "/public/**",
+                    "/index/**",
+
+                    // 系统健康检查和静态资源
+                    "/health/**",
+                    "/static/**",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/favicon.ico"
+                );
     }
 
     /**
      * 配置跨域（前后端分离项目必备）
+     * 支持Vue前端与Spring Boot后端的跨域通信
      */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOriginPatterns("*") // 前端实际域名// 生产环境建议指定具体域名（如 "http://localhost:8081"）
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("Authorization", "Content-Type") // 明确允许Authorization和Content-Type头
-                .exposedHeaders("Authorization") // 允许前端读取响应头中的Authorization（可选）
+                // 允许的前端域名，生产环境应该配置具体域名
+                .allowedOriginPatterns("*")
+                // 允许的HTTP方法
+                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH")
+                // 允许的请求头
+                .allowedHeaders(
+                    "Authorization",
+                    "Content-Type",
+                    "X-Requested-With",
+                    "Accept",
+                    "Origin",
+                    "Access-Control-Request-Method",
+                    "Access-Control-Request-Headers"
+                )
+                // 暴露给前端的响应头
+                .exposedHeaders(
+                    "Authorization",
+                    "X-Token-Refresh-Needed",
+                    "X-Total-Count"
+                )
+                // 是否允许携带凭证（cookies等）
                 .allowCredentials(true)
+                // 预检请求的缓存时间（秒）
                 .maxAge(3600);
     }
 }

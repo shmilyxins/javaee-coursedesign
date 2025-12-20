@@ -1,0 +1,98 @@
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+# Spring Boot 核心配置
+spring:
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/coursedesign?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # Jackson配置
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    serialization:
+      write-dates-as-timestamps: false
+
+  # 激活的环境配置
+  profiles:
+    active: dev
+
+# MyBatis配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.course.c202301020241.model
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# PageHelper分页插件配置
+pagehelper:
+  helper-dialect: mysql
+  reasonable: true
+  support-methods-arguments: true
+  params: count=countSql
+
+# JWT配置
+jwt:
+  # JWT密钥（生产环境应该使用更复杂的密钥，建议从环境变量读取）
+  secret: mySecretKey1234567890abcdef1234567890abcdef
+  # JWT过期时间（毫秒），默认2小时
+  expiration: 7200000
+  # JWT刷新阈值（毫秒），剩余时间小于此值时提示前端刷新
+  refresh-threshold: 1800000
+
+# 日志配置
+logging:
+  level:
+    com.course.c202301020241: debug
+    org.springframework.web: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} - %msg%n'
+    file: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n'
+  file:
+    name: logs/coursedesign.log
+    max-size: 10MB
+    max-history: 30
+
+# 开发环境特定配置
+---
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+  # 开发环境数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/coursedesign?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+
+# JWT开发环境配置
+jwt:
+  # 开发环境密钥（较短，便于测试）
+  secret: devSecret1234567890abcdef1234567890abcdef
+  # 开发环境过期时间（1小时，便于测试）
+  expiration: 3600000
+
+# 生产环境配置
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+  # 生产环境数据库
+  datasource:
+    url: jdbc:mysql://localhost:3306/coursedesign_prod?useUnicode=true&characterEncoding=utf8&useSSL=true&serverTimezone=Asia/Shanghai
+
+# JWT生产环境配置（建议从环境变量读取）
+jwt:
+  # 生产环境密钥（从环境变量读取，更安全）
+  secret: ${JWT_SECRET:prodSecret1234567890abcdef1234567890abcdef}
+  # 生产环境过期时间（4小时）
+  expiration: 14400000

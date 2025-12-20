@@ -177,7 +177,7 @@
 
 <script setup>
 import { ref, onMounted, reactive, watch, computed } from 'vue'
-import axios from 'axios'
+import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
 
@@ -235,7 +235,7 @@ const examArrangementFormRef = ref()
 // 获取考试安排列表数据（分页）
 function getData() {
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/examArrangement/getExamArrangementsByPage',
     params: {
@@ -265,7 +265,7 @@ function searchExamArrangement() {
   }
   
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/examArrangement/searchExamArrangementsByPage',
     params: { 
@@ -427,7 +427,7 @@ function saveExamArrangement() {
         // 移除totalTime参数，因为它会在后端自动计算
       }
       
-      axios({
+      request({
         method: 'get',
         url: `http://127.0.0.1:8080/examArrangement/${url}`,
         params: formatParams
@@ -454,7 +454,7 @@ function deleteExamArrangement(id) {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    axios({
+    request({
       method: 'get',
       url: 'http://127.0.0.1:8080/examArrangement/deleteExamArrangement',
       params: { id }
@@ -476,7 +476,7 @@ function deleteExamArrangement(id) {
 
 // 获取所有试卷
 function getAllPapers() {
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/paper/getAllPapers'
   }).then(res => {

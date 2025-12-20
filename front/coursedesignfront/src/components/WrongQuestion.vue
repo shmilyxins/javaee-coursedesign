@@ -119,7 +119,7 @@
 
 <script setup>
 	import { ref, onMounted } from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
 	onMounted(() => {
@@ -138,7 +138,7 @@
 	// 获取错题列表
 	function getWrongQuestions() {
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
-		axios({
+		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
 			params: {
@@ -199,7 +199,7 @@
 			cancelButtonText: '取消',
 			type: 'warning',
 		}).then(() => {
-			axios({
+			request({
 				method: 'get',
 				url: 'http://127.0.0.1:8080/userQuestionRecord/deleteUserQuestionRecordById',
 				params: { id: row.id }
