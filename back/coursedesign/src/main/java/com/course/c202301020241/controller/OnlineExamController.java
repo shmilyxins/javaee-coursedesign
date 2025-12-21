@@ -21,6 +21,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
 
 @CrossOrigin
 @RestController
@@ -535,10 +536,15 @@ public class OnlineExamController {
             }
 
             Integer userId = jwtUtils.getUserIdFromToken(token);
+            System.out.println("用户ID: " + userId);
 
             // 获取考试记录并验证
+            System.out.println("开始查找考试记录，ID: " + examRecordId);
             ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            System.out.println("查找结果: " + examRecord);
+
             if (examRecord == null) {
+                System.err.println("考试记录不存在，ID: " + examRecordId);
                 return Result.error("考试记录不存在");
             }
 
@@ -640,7 +646,26 @@ public class OnlineExamController {
      * 提交考试
      */
     @RequestMapping("submitExam")
-    public Result submitExam(Integer examRecordId, HttpServletRequest request) {
+    public Result submitExam(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
+        Integer examRecordId = null;
+        if (requestData != null && requestData.containsKey("examRecordId")) {
+            Object idObj = requestData.get("examRecordId");
+            if (idObj instanceof Integer) {
+                examRecordId = (Integer) idObj;
+            } else if (idObj instanceof String) {
+                examRecordId = Integer.parseInt((String) idObj);
+            }
+        }
+
+        if (examRecordId == null) {
+            System.out.println("提交考试失败：考试记录ID不能为空");
+            return Result.error("考试记录ID不能为空");
+        }
+
+        System.out.println("=== 开始提交考试 ===");
+        System.out.println("考试记录ID: " + examRecordId);
+        System.out.println("请求体数据: " + requestData);
+
         try {
             // 验证用户身份
             String token = extractToken(request);
@@ -649,10 +674,15 @@ public class OnlineExamController {
             }
 
             Integer userId = jwtUtils.getUserIdFromToken(token);
+            System.out.println("用户ID: " + userId);
 
             // 获取考试记录并验证
+            System.out.println("开始查找考试记录，ID: " + examRecordId);
             ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            System.out.println("查找结果: " + examRecord);
+
             if (examRecord == null) {
+                System.err.println("考试记录不存在，ID: " + examRecordId);
                 return Result.error("考试记录不存在");
             }
 
@@ -677,17 +707,92 @@ public class OnlineExamController {
             // 计算得分
             int totalScore = calculateExamScore(questions, userAnswers);
 
+            // 计算实际用时和题目数量
+            Date currentTime = new Date();
+            int timeUsedSeconds = 0;
+            int questionCount = questions.size();
+            int correctCount = 0;
+
+            if (examRecord.getStartTime() != null) {
+                timeUsedSeconds = (int) ((currentTime.getTime() - examRecord.getStartTime().getTime()) / 1000);
+            }
+
+            // 计算正确题目数量
+            for (Question question : questions) {
+                Integer questionId = question.getId();
+                String correctAnswer = question.getAnswer();
+
+                // 查找用户对该题的答案
+                UserAnswer userAnswer = userAnswers.stream()
+                        .filter(answer -> questionId.equals(answer.getQuestionId()))
+                        .findFirst()
+                        .orElse(null);
+
+                if (userAnswer != null && userAnswer.getUserAnswer() != null) {
+                    String userAnswerStr = userAnswer.getUserAnswer().trim();
+
+                    // 根据题目类型判断答案是否正确
+                    boolean isCorrect = false;
+                    Integer questionType = question.getType();
+
+                    if (questionType != null) {
+                        switch (questionType) {
+                            case 1: // 单选题
+                            case 3: // 判断题
+                                isCorrect = correctAnswer.equals(userAnswerStr);
+                                break;
+                            case 2: // 多选题
+                                isCorrect = compareMultiChoiceAnswers(correctAnswer, userAnswerStr);
+                                break;
+                            default:
+                                isCorrect = correctAnswer.equals(userAnswerStr);
+                                break;
+                        }
+                    }
+
+                    if (isCorrect) {
+                        correctCount++;
+                    }
+                }
+            }
+
+            System.out.println("=== 考试统计信息 ===");
+            System.out.println("开始时间: " + examRecord.getStartTime());
+            System.out.println("结束时间: " + currentTime);
+            System.out.println("实际用时: " + timeUsedSeconds + "秒 (" + Math.round(timeUsedSeconds / 60.0) + "分钟)");
+            System.out.println("题目总数: " + questionCount);
+            System.out.println("正确题数: " + correctCount);
+            System.out.println("错误题数: " + (questionCount - correctCount));
+            System.out.println("正确率: " + (questionCount > 0 ? Math.round((double) correctCount / questionCount * 100) : 0) + "%");
+
             // 更新考试记录
             examRecord.setUserScore(totalScore);
             examRecord.setScore(totalScore); // 兼容字段
             examRecord.setStatus(1); // 已完成
-            examRecord.setEndTime(new Date());
+            examRecord.setEndTime(currentTime);
+            examRecord.setTimeUsed(timeUsedSeconds); // 实际用时(秒)
+            examRecord.setQuestionCount(questionCount); // 题目总数
+            examRecord.setCorrectCount(correctCount); // 正确题数
+
+            System.out.println("更新考试记录 - 用时: " + timeUsedSeconds + "秒, 题目数: " + questionCount + ", 正确数: " + correctCount);
             examRecordService.updateExamRecord(examRecord);
 
             Map<String, Object> result = new HashMap<>();
             result.put("examRecord", examRecord);
             result.put("totalScore", totalScore);
             result.put("passStatus", totalScore >= examRecord.getTotalScore() * 0.6 ? "通过" : "未通过");
+
+            // 添加详细的统计信息
+            Map<String, Object> statistics = new HashMap<>();
+            statistics.put("timeUsed", timeUsedSeconds); // 用时(秒)
+            statistics.put("timeUsedMinutes", Math.round(timeUsedSeconds / 60.0)); // 用时(分钟)
+            statistics.put("questionCount", questionCount); // 题目总数
+            statistics.put("correctCount", correctCount); // 正确题数
+            statistics.put("wrongCount", questionCount - correctCount); // 错误题数
+            statistics.put("accuracyPercentage", questionCount > 0 ?
+                           Math.round((double) correctCount / questionCount * 100) : 0); // 正确率
+
+            result.put("statistics", statistics);
 
             return Result.ok("考试提交成功").put("data", result);
 
@@ -702,11 +807,19 @@ public class OnlineExamController {
      */
     private int calculateExamScore(List<Question> questions, List<UserAnswer> userAnswers) {
         int totalScore = 0;
+        int correctCount = 0;
+        int answeredCount = 0;
+
+        System.out.println("=== 开始计算考试分数 ===");
+        System.out.println("题目总数: " + questions.size());
+        System.out.println("用户答案数: " + userAnswers.size());
 
         for (Question question : questions) {
             Integer questionId = question.getId();
             String correctAnswer = question.getAnswer(); // 来自questionInfo表的answer字段
             Integer score = question.getScore();
+
+            System.out.println("题目ID: " + questionId + ", 分值: " + score + ", 正确答案: " + correctAnswer);
 
             // 查找用户对该题的答案
             UserAnswer userAnswer = userAnswers.stream()
@@ -716,6 +829,8 @@ public class OnlineExamController {
 
             if (userAnswer != null && userAnswer.getUserAnswer() != null) {
                 String userAnswerStr = userAnswer.getUserAnswer().trim();
+                answeredCount++;
+                System.out.println("用户答案: " + userAnswerStr);
 
                 // 根据题目类型判断答案是否正确
                 boolean isCorrect = false;
@@ -737,11 +852,28 @@ public class OnlineExamController {
                     }
                 }
 
-                if (isCorrect && score != null) {
-                    totalScore += score;
+                System.out.println("答题结果: " + (isCorrect ? "正确" : "错误"));
+
+                if (isCorrect) {
+                    correctCount++;
+                    if (score != null) {
+                        totalScore += score;
+                        System.out.println("获得分数: +" + score + ", 当前总分: " + totalScore);
+                    } else {
+                        System.out.println("警告: 题目分值为null!");
+                    }
                 }
+            } else {
+                System.out.println("未答题");
             }
         }
+
+        System.out.println("=== 评分统计 ===");
+        System.out.println("答题总数: " + answeredCount);
+        System.out.println("正确题数: " + correctCount);
+        System.out.println("错误题数: " + (answeredCount - correctCount));
+        System.out.println("最终总分: " + totalScore);
+        System.out.println("==================");
 
         return totalScore;
     }
@@ -751,28 +883,131 @@ public class OnlineExamController {
      */
     private boolean compareMultiChoiceAnswers(String correctAnswer, String userAnswer) {
         if (correctAnswer == null || userAnswer == null) {
+            System.out.println("多选题比较失败：答案为空");
             return false;
         }
 
-        // 将答案字符串按逗号分割并排序
-        String[] correctParts = correctAnswer.split(",");
-        String[] userParts = userAnswer.split(",");
+        // 去除前后空格并转换为大写
+        String cleanCorrectAnswer = correctAnswer.trim().toUpperCase();
+        String cleanUserAnswer = userAnswer.trim().toUpperCase();
 
-        if (correctParts.length != userParts.length) {
-            return false;
+        System.out.println("=== 多选题答案比较 ===");
+        System.out.println("标准答案: " + cleanCorrectAnswer);
+        System.out.println("用户答案: " + cleanUserAnswer);
+
+        // 使用改进的解析方法：同时处理逗号分隔和连续字符格式
+        java.util.Set<String> correctSet = parseAnswerOptions(cleanCorrectAnswer);
+        java.util.Set<String> userSet = parseAnswerOptions(cleanUserAnswer);
+
+        boolean isCorrect = correctSet.equals(userSet);
+
+        System.out.println("解析后标准答案Set: " + correctSet);
+        System.out.println("解析后用户答案Set: " + userSet);
+        System.out.println("比较结果: " + (isCorrect ? "正确" : "错误"));
+        System.out.println("========================");
+
+        return isCorrect;
+    }
+
+    /**
+     * 解析多选题答案选项，支持多种格式：
+     * - "A,B" 或 "A, B" (逗号分隔)
+     * - "AB" (连续字符)
+     * - "A B" (空格分隔)
+     * - "A、B" (中文顿号分隔)
+     */
+    private java.util.Set<String> parseAnswerOptions(String answer) {
+        java.util.Set<String> options = new java.util.HashSet<>();
+
+        if (answer == null || answer.trim().isEmpty()) {
+            return options;
         }
 
-        // 对答案选项进行排序后比较
-        java.util.Arrays.sort(correctParts);
-        java.util.Arrays.sort(userParts);
+        String cleanAnswer = answer.trim().toUpperCase();
 
-        for (int i = 0; i < correctParts.length; i++) {
-            if (!correctParts[i].trim().equals(userParts[i].trim())) {
-                return false;
+        // 首先尝试按逗号分割
+        if (cleanAnswer.contains(",")) {
+            String[] parts = cleanAnswer.split(",");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        }
+        // 其次尝试按中文顿号分割
+        else if (cleanAnswer.contains("、")) {
+            String[] parts = cleanAnswer.split("、");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        }
+        // 其次尝试按空格分割
+        else if (cleanAnswer.contains(" ")) {
+            String[] parts = cleanAnswer.split(" ");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        }
+        // 最后尝试解析连续字符格式（如 "AB"）
+        else {
+            // 按单个字符解析，只保留字母A-Z
+            for (char c : cleanAnswer.toCharArray()) {
+                if (c >= 'A' && c <= 'Z') {
+                    options.add(String.valueOf(c));
+                }
             }
         }
 
-        return true;
+        return options;
+    }
+
+    /**
+     * 验证是否为有效的选项格式
+     */
+    private boolean isValidOption(String option) {
+        if (option == null || option.isEmpty()) {
+            return false;
+        }
+
+        // 如果是单字符，必须是A-Z
+        if (option.length() == 1) {
+            char c = option.charAt(0);
+            return c >= 'A' && c <= 'Z';
+        }
+
+        // 多字符格式暂时不处理，只处理标准格式
+        return false;
+    }
+
+    /**
+     * 测试多选题评分逻辑
+     */
+    @RequestMapping("testMultiChoice")
+    public Result testMultiChoice(@RequestBody Map<String, String> params) {
+        String correctAnswer = params.get("correctAnswer");
+        String userAnswer = params.get("userAnswer");
+
+        if (correctAnswer == null || userAnswer == null) {
+            return Result.error("缺少参数");
+        }
+
+        boolean isCorrect = compareMultiChoiceAnswers(correctAnswer, userAnswer);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("correctAnswer", correctAnswer);
+        result.put("userAnswer", userAnswer);
+        result.put("isCorrect", isCorrect);
+        result.put("correctSet", parseAnswerOptions(correctAnswer.trim().toUpperCase()));
+        result.put("userSet", parseAnswerOptions(userAnswer.trim().toUpperCase()));
+
+        return Result.ok("测试完成").put("data", result);
     }
 
     /**
@@ -788,10 +1023,15 @@ public class OnlineExamController {
             }
 
             Integer userId = jwtUtils.getUserIdFromToken(token);
+            System.out.println("用户ID: " + userId);
 
             // 获取考试记录并验证
+            System.out.println("开始查找考试记录，ID: " + examRecordId);
             ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            System.out.println("查找结果: " + examRecord);
+
             if (examRecord == null) {
+                System.err.println("考试记录不存在，ID: " + examRecordId);
                 return Result.error("考试记录不存在");
             }
 
@@ -973,6 +1213,137 @@ public class OnlineExamController {
     }
 
     /**
+     * 获取考试详细结果
+     */
+    @RequestMapping("getExamResultDetail")
+    public Result getExamResultDetail(Integer examRecordId, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+            System.out.println("用户ID: " + userId);
+
+            // 获取考试记录并验证
+            System.out.println("开始查找考试记录，ID: " + examRecordId);
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            System.out.println("查找结果: " + examRecord);
+
+            if (examRecord == null) {
+                System.err.println("考试记录不存在，ID: " + examRecordId);
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试是否已完成
+            if (examRecord.getStatus() == null || examRecord.getStatus() != 1) {
+                return Result.error("考试尚未结束，无法查看结果");
+            }
+
+            // 获取试卷题目和用户答案
+            List<Question> questions = questionService.findQuestionsByPaperId(examRecord.getPaperId());
+            List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
+
+            // 构建详细结果数据
+            List<Map<String, Object>> questionResults = new ArrayList<>();
+
+            for (Question question : questions) {
+                Map<String, Object> questionResult = new HashMap<>();
+
+                // 基本信息
+                questionResult.put("id", question.getId());
+                questionResult.put("type", question.getType());
+                questionResult.put("content", question.getContent());
+                questionResult.put("options", question.getOptions());
+                questionResult.put("score", question.getScore());
+                // 解析字段，如果questionInfo存在则使用analysis字段，否则为空
+                String explanation = "";
+                if (question.getQuestionInfo() != null && question.getQuestionInfo().getAnalysis() != null) {
+                    explanation = question.getQuestionInfo().getAnalysis();
+                }
+                questionResult.put("explanation", explanation);
+
+                // 正确答案
+                questionResult.put("correctAnswer", question.getAnswer());
+
+                // 用户答案
+                String userAnswer = "";
+                for (UserAnswer ua : userAnswers) {
+                    if (question.getId().equals(ua.getQuestionId())) {
+                        userAnswer = ua.getUserAnswer() != null ? ua.getUserAnswer() : "";
+                        break;
+                    }
+                }
+                questionResult.put("userAnswer", userAnswer);
+
+                // 判断是否正确
+                boolean isCorrect = false;
+                Integer questionType = question.getType();
+                String correctAnswer = question.getAnswer();
+
+                if (correctAnswer != null && userAnswer != null) {
+                    switch (questionType) {
+                        case 1: // 单选题
+                        case 3: // 判断题
+                            isCorrect = correctAnswer.equals(userAnswer);
+                            break;
+                        case 2: // 多选题
+                            isCorrect = compareMultiChoiceAnswers(correctAnswer, userAnswer);
+                            break;
+                        default:
+                            isCorrect = correctAnswer.equals(userAnswer);
+                            break;
+                    }
+                }
+                questionResult.put("isCorrect", isCorrect);
+
+                // 实际得分
+                int actualScore = (isCorrect && question.getScore() != null) ? question.getScore() : 0;
+                questionResult.put("actualScore", actualScore);
+
+                questionResults.add(questionResult);
+            }
+
+            // 构建返回数据
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecord", examRecord);
+            result.put("totalScore", examRecord.getUserScore());
+            result.put("passStatus", examRecord.getUserScore() >= examRecord.getTotalScore() * 0.6 ? "通过" : "未通过");
+            result.put("questions", questionResults);
+
+            // 统计信息
+            int correctCount = 0;
+            int totalScore = 0;
+            for (Map<String, Object> qr : questionResults) {
+                if ((Boolean) qr.get("isCorrect")) {
+                    correctCount++;
+                }
+                Integer score = (Integer) qr.get("score");
+                if (score != null) {
+                    totalScore += score;
+                }
+            }
+
+            result.put("correctCount", correctCount);
+            result.put("wrongCount", questionResults.size() - correctCount);
+            result.put("accuracyPercentage", questionResults.size() > 0 ?
+                       Math.round((double) correctCount / questionResults.size() * 100) : 0);
+
+            return Result.ok("获取考试结果成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取考试结果失败：" + e.getMessage());
+        }
+    }
+
+    /**
      * 获取考试恢复信息
      */
     @RequestMapping("getExamResumeInfo")
@@ -985,10 +1356,15 @@ public class OnlineExamController {
             }
 
             Integer userId = jwtUtils.getUserIdFromToken(token);
+            System.out.println("用户ID: " + userId);
 
             // 获取考试记录并验证
+            System.out.println("开始查找考试记录，ID: " + examRecordId);
             ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            System.out.println("查找结果: " + examRecord);
+
             if (examRecord == null) {
+                System.err.println("考试记录不存在，ID: " + examRecordId);
                 return Result.error("考试记录不存在");
             }
 

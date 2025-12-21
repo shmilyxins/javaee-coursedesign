@@ -169,7 +169,7 @@
             qi.answer,
             qi.analysis,
             pq.score AS pq_score,
-            qi.answer AS answer,
+            qi.answer AS qi_answer,
             CONCAT(
                 IFNULL(qi.option_a, ''), ',',
                 IFNULL(qi.option_b, ''), ',',
@@ -197,7 +197,7 @@
         <result property="creatorId" column="creator_id"/>
         <result property="status" column="status"/>
         <result property="score" column="pq_score"/>
-        <result property="answer" column="answer"/>
+        <result property="answer" column="qi_answer"/>
         <result property="options" column="options"/>
         <association property="questionInfo" javaType="QuestionInfo">
             <id property="id" column="qi_id"/>
@@ -208,7 +208,7 @@
             <result property="optionD" column="option_d"/>
             <result property="optionE" column="option_e"/>
             <result property="optionF" column="option_f"/>
-            <result property="answer" column="answer"/>
+            <result property="answer" column="qi_answer"/>
             <result property="analysis" column="analysis"/>
         </association>
     </resultMap>

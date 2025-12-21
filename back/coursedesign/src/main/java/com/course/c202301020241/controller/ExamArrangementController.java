@@ -1,7 +1,9 @@
 package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.ExamArrangement;
+import com.course.c202301020241.model.ExamRecord;
 import com.course.c202301020241.service.ExamArrangementService;
+import com.course.c202301020241.service.ExamRecordService;
 import com.course.c202301020241.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -22,6 +24,9 @@ public class ExamArrangementController {
     
     @Autowired
     private ExamArrangementService examArrangementService;
+
+    @Autowired
+    private ExamRecordService examRecordService;
     
     /**
      * 添加考试安排
@@ -272,10 +277,44 @@ public class ExamArrangementController {
         // 获取所有考试（带试卷信息）
         List<ExamArrangement> allExams = examArrangementService.findAllExamArrangementsWithPaper();
 
-        // 过滤出未开始和进行中的考试
+        // 过滤出所有有效考试，并按优先级排序
+        // 排序优先级：进行中(1) > 未开始(0) > 已结束(2)
+        // 相同优先级下按开始时间升序排列
         List<ExamArrangement> availableExams = allExams.stream()
-                .filter(exam -> exam.getStatus() != null && (exam.getStatus() == 0 || exam.getStatus() == 1))
+                .filter(exam -> exam.getStatus() != null) // 过滤掉无效状态
+                .sorted((e1, e2) -> {
+                    // 定义状态优先级：进行中(1)=1 > 未开始(0)=2 > 已结束(2)=3
+                    Integer priority1 = getExamPriority(e1.getStatus());
+                    Integer priority2 = getExamPriority(e2.getStatus());
+
+                    // 首先按优先级排序
+                    if (!priority1.equals(priority2)) {
+                        return priority1 - priority2; // 升序：优先级数字小的排在前面
+                    }
+
+                    // 相同优先级下，按开始时间升序排列（早的开始排前面）
+                    Date startTime1 = e1.getStartTime();
+                    Date startTime2 = e2.getStartTime();
+
+                    if (startTime1 != null && startTime2 != null) {
+                        return startTime1.compareTo(startTime2);
+                    } else if (startTime1 != null) {
+                        return -1; // 有开始时间的排在前面
+                    } else if (startTime2 != null) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                })
                 .collect(java.util.stream.Collectors.toList());
+
+        System.out.println("=== 考试排序结果 ===");
+        for (ExamArrangement exam : availableExams) {
+            System.out.println("考试: " + exam.getName() +
+                             ", 状态: " + getStatusText(exam.getStatus()) +
+                             ", 开始时间: " + exam.getStartTime() +
+                             ", 优先级: " + getExamPriority(exam.getStatus()));
+        }
 
         // 手动分页
         int total = availableExams.size();
@@ -293,5 +332,174 @@ public class ExamArrangementController {
         result.put("pageSize", pageSize);
 
         return Result.ok().put("data", result);
+    }
+
+    /**
+     * 根据状态获取考试列表（支持已完成和未完成）
+     * @param pageNum 页码
+     * @param pageSize 每页大小
+     * @param status 状态类型：completed-已完成，uncompleted-未完成，all-全部
+     * @param userId 用户ID（用于判断完成状态）
+     * @return
+     */
+    @RequestMapping("getExamsByStatus")
+    public Result getExamsByStatus(Integer pageNum, Integer pageSize, String status, Integer userId) {
+        if (pageNum == null || pageNum <= 0) {
+            pageNum = 1;
+        }
+        if (pageSize == null || pageSize <= 0) {
+            pageSize = 10;
+        }
+
+        // 获取所有考试（带试卷信息）
+        List<ExamArrangement> allExams = examArrangementService.findAllExamArrangementsWithPaper();
+
+        // 根据状态类型过滤考试
+        List<ExamArrangement> filteredExams = new java.util.ArrayList<>();
+
+        if ("completed".equals(status)) {
+            // 已完成的考试：用户已提交的考试
+            if (userId != null) {
+                // 获取用户已完成的所有考试记录
+                List<ExamRecord> completedRecords = examRecordService.findExamRecordsByUserId(userId)
+                        .stream()
+                        .filter(record -> record.getStatus() != null && record.getStatus() == 1) // 已完成
+                        .collect(java.util.stream.Collectors.toList());
+
+                // 提取考试安排ID
+                java.util.Set<Integer> completedExamIds = completedRecords.stream()
+                        .map(ExamRecord::getExamArrangementId)
+                        .filter(id -> id != null)
+                        .collect(java.util.stream.Collectors.toSet());
+
+                // 获取对应的考试安排
+                filteredExams = allExams.stream()
+                        .filter(exam -> completedExamIds.contains(exam.getId()))
+                        .collect(java.util.stream.Collectors.toList());
+
+                System.out.println("用户 " + userId + " 已完成考试数量: " + filteredExams.size());
+            }
+        } else if ("uncompleted".equals(status)) {
+            // 未完成的考试：未开始或进行中但用户未完成的考试
+            if (userId != null) {
+                // 获取用户已完成的考试安排ID
+                List<ExamRecord> completedRecords = examRecordService.findExamRecordsByUserId(userId)
+                        .stream()
+                        .filter(record -> record.getStatus() != null && record.getStatus() == 1)
+                        .collect(java.util.stream.Collectors.toList());
+
+                java.util.Set<Integer> completedExamIds = completedRecords.stream()
+                        .map(ExamRecord::getExamArrangementId)
+                        .filter(id -> id != null)
+                        .collect(java.util.stream.Collectors.toSet());
+
+                // 过滤出可用但未完成的考试
+                filteredExams = allExams.stream()
+                        .filter(exam -> exam.getStatus() != null && (exam.getStatus() == 0 || exam.getStatus() == 1))
+                        .filter(exam -> !completedExamIds.contains(exam.getId())) // 排除已完成的
+                        .collect(java.util.stream.Collectors.toList());
+
+                System.out.println("用户 " + userId + " 未完成考试数量: " + filteredExams.size());
+            }
+        } else {
+            // 全部考试：显示所有可用考试
+            filteredExams = allExams.stream()
+                    .filter(exam -> exam.getStatus() != null && (exam.getStatus() == 0 || exam.getStatus() == 1))
+                    .collect(java.util.stream.Collectors.toList());
+        }
+
+        // 对所有过滤后的考试进行统一排序
+        // 排序优先级：进行中(1) > 未开始(0) > 已结束(2)
+        // 相同优先级下按开始时间升序排列
+        filteredExams = filteredExams.stream()
+                .sorted((e1, e2) -> {
+                    // 使用统一的优先级排序
+                    Integer priority1 = getExamPriority(e1.getStatus());
+                    Integer priority2 = getExamPriority(e2.getStatus());
+
+                    // 首先按优先级排序
+                    if (!priority1.equals(priority2)) {
+                        return priority1 - priority2; // 升序：优先级数字小的排在前面
+                    }
+
+                    // 相同优先级下，按开始时间升序排列（早的开始排前面）
+                    Date startTime1 = e1.getStartTime();
+                    Date startTime2 = e2.getStartTime();
+
+                    if (startTime1 != null && startTime2 != null) {
+                        return startTime1.compareTo(startTime2);
+                    } else if (startTime1 != null) {
+                        return -1; // 有开始时间的排在前面
+                    } else if (startTime2 != null) {
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                })
+                .collect(java.util.stream.Collectors.toList());
+
+        // 输出排序日志（仅在"全部"标签页时）
+        if ("all".equals(status)) {
+            System.out.println("=== 考试排序结果 (" + status + ") ===");
+            for (ExamArrangement exam : filteredExams) {
+                System.out.println("考试: " + exam.getName() +
+                                 ", 状态: " + getStatusText(exam.getStatus()) +
+                                 ", 开始时间: " + exam.getStartTime() +
+                                 ", 优先级: " + getExamPriority(exam.getStatus()));
+            }
+        }
+
+        // 手动分页
+        int total = filteredExams.size();
+        int startIndex = (pageNum - 1) * pageSize;
+        int endIndex = Math.min(startIndex + pageSize, total);
+
+        List<ExamArrangement> pageList = startIndex < total ?
+                filteredExams.subList(startIndex, endIndex) :
+                java.util.Collections.emptyList();
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", pageList);
+        result.put("total", total);
+        result.put("pageNum", pageNum);
+        result.put("pageSize", pageSize);
+
+        return Result.ok().put("data", result);
+    }
+
+    /**
+     * 获取考试状态优先级
+     * @param status 考试状态 (0-未开始, 1-进行中, 2-已结束)
+     * @return 优先级数值 (1-进行中, 2-未开始, 3-已结束)
+     */
+    private Integer getExamPriority(Integer status) {
+        switch (status) {
+            case 1:  // 进行中
+                return 1;
+            case 0:  // 未开始
+                return 2;
+            case 2:  // 已结束
+                return 3;
+            default:
+                return 999; // 未知状态排在最后
+        }
+    }
+
+    /**
+     * 获取考试状态文本
+     * @param status 考试状态
+     * @return 状态文本
+     */
+    private String getStatusText(Integer status) {
+        switch (status) {
+            case 0:
+                return "未开始";
+            case 1:
+                return "进行中";
+            case 2:
+                return "已结束";
+            default:
+                return "未知";
+        }
     }
 }

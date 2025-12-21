@@ -268,7 +268,7 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage, ElMessageBox, ElLoading } from 'element-plus'
 import { WarningFilled } from '@element-plus/icons-vue'
 import request from '../api/request.js'
 
@@ -1074,8 +1074,38 @@ const handleSubmitExam = () => {
 
 // 确认提交考试
 const confirmSubmitExam = async () => {
+  let loadingInstance = null
   try {
     submitDialogVisible.value = false
+
+    ElMessage.info('正在提交考试，请稍候...')
+    loadingInstance = ElLoading.service({
+      lock: true,
+      text: '正在提交考试并计算成绩...',
+      background: 'rgba(0, 0, 0, 0.7)'
+    })
+
+    console.log('提交考试，考试记录对象:', examData.value.examRecord)
+    console.log('提交考试，考试记录ID:', examData.value.examRecord?.id)
+
+    if (!examData.value.examRecord || !examData.value.examRecord.id) {
+      console.error('考试记录ID不存在')
+      if (loadingInstance) {
+        loadingInstance.close()
+      }
+      ElMessage.error('考试记录异常，请重新开始考试')
+      return
+    }
+
+    // 在提交前最后一次保存所有答案，确保最后一题的答案也能保存
+    console.log('=== 提交前最后一次保存答案 ===')
+    try {
+      await saveExamProgress()
+      console.log('提交前答案保存完成')
+    } catch (error) {
+      console.error('提交前保存答案失败:', error)
+      ElMessage.warning('保存最后答案时出现问题，但将继续提交...')
+    }
 
     const res = await request({
       method: 'post',
@@ -1085,20 +1115,35 @@ const confirmSubmitExam = async () => {
       }
     })
 
+    // 关闭加载
+    if (loadingInstance) {
+      loadingInstance.close()
+    }
+
     if (res.data.code === 0) {
       ElMessage.success('考试提交成功！')
 
       // 清除本地存储的标记数据
       clearMarkedQuestions()
 
-      // 显示考试结果
+      // 清理定时器
+      if (timerInterval.value) {
+        clearInterval(timerInterval.value)
+      }
+      if (autoSaveInterval.value) {
+        clearInterval(autoSaveInterval.value)
+      }
+
+      // 显示简短的成功提示，然后跳转到结果页面
       ElMessageBox.alert(
-        `考试已提交！\n得分：${res.data.data.totalScore}分\n状态：${res.data.data.passStatus}`,
-        '考试结果',
+        `考试已提交！\n您的得分：${res.data.data.totalScore}分\n考试状态：${res.data.data.passStatus}`,
+        '提交成功',
         {
-          confirmButtonText: '确定',
+          confirmButtonText: '查看详细结果',
+          type: 'success',
           callback: () => {
-            router.push('/user/examList')
+            // 跳转到考试结果页面
+            router.push(`/user/examResult/${examData.value.examRecord.id}`)
           }
         }
       )
@@ -1106,8 +1151,12 @@ const confirmSubmitExam = async () => {
       ElMessage.error('提交考试失败：' + res.data.msg)
     }
   } catch (error) {
+    // 确保关闭加载
+    if (loadingInstance) {
+      loadingInstance.close()
+    }
     console.error('提交考试失败:', error)
-    ElMessage.error('提交考试失败')
+    ElMessage.error('提交考试失败，请重试')
   }
 }
 

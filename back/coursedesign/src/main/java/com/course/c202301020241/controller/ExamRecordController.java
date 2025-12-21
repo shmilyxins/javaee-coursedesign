@@ -149,6 +149,15 @@ public class ExamRecordController {
         return Result.ok().put("data", records);
     }
 
+    /**
+     * 根据用户ID和考试安排ID查找考试记录
+     */
+    @RequestMapping("/findExamRecordsByUserIdAndExamId")
+    public Result findExamRecordsByUserIdAndExamId(Integer userId, Integer examArrangementId) {
+        List<ExamRecord> records = examRecordService.findExamRecordsByUserIdAndExamId(userId, examArrangementId);
+        return Result.ok().put("data", records);
+    }
+
     @RequestMapping("/findAllExamRecords")
     public Result findAllExamRecords() {
         List<ExamRecord> records = examRecordService.findAllExamRecords();

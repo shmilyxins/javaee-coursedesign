@@ -19,6 +19,7 @@ import FavoriteQuestion from '../components/FavoriteQuestion.vue';
 import PracticeExam from '../components/PracticeExam.vue';
 import ExamList from '../components/ExamList.vue';
 import OnlineExam from '../components/OnlineExam.vue';
+import ExamResult from '../components/ExamResult.vue';
 
 const routes = [{
 		path: '/',
@@ -95,6 +96,10 @@ const routes = [{
 			{
 				path: 'exam/:examId',
 				component: OnlineExam
+			},
+			{
+				path: 'examResult/:examRecordId',
+				component: ExamResult
 			},
 		]
 	}

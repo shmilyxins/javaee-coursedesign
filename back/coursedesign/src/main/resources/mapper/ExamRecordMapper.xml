@@ -33,6 +33,8 @@
             er.user_score,
             er.exam_arrangement_id,
             er.total_time,
+            er.question_count,
+            er.correct_count,
             er.start_time,
             er.end_time,
             er.time_used,
@@ -141,6 +143,8 @@
         <result property="userScore" column="user_score"/>
         <result property="examArrangementId" column="exam_arrangement_id"/>
         <result property="totalTime" column="total_time"/>
+        <result property="questionCount" column="question_count"/>
+        <result property="correctCount" column="correct_count"/>
         <result property="startTime" column="start_time"/>
         <result property="endTime" column="end_time"/>
         <result property="timeUsed" column="time_used"/>

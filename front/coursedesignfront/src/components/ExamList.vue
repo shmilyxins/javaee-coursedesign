@@ -2,7 +2,6 @@
   <div class="exam-list-container">
     <el-card class="page-header">
       <h2>考试列表</h2>
-      <p>以下是您可以参加的考试</p>
     </el-card>
 
     <!-- 搜索栏 -->
@@ -24,8 +23,19 @@
       </el-form>
     </el-card>
 
-    <!-- 考试列表 -->
+    <!-- 标签页 -->
     <el-card class="exam-list-card">
+      <template #header>
+        <div class="card-header">
+          
+          <el-radio-group v-model="activeTab" @change="handleTabChange" class="tab-group">
+            <el-radio-button label="all">全部</el-radio-button>
+            <el-radio-button label="completed">已完成</el-radio-button>
+            <el-radio-button label="uncompleted">未完成</el-radio-button>
+          </el-radio-group>
+        </div>
+      </template>
+
       <el-table
         v-loading="loading"
         :data="examList"
@@ -86,23 +96,33 @@
 
         <el-table-column label="操作" width="200" align="center" fixed="right">
           <template #default="scope">
-            <!-- 计算当前考试的实际状态 -->
+            <!-- 根据标签页和考试状态显示不同的按钮 -->
+            <!-- 已完成标签页：显示查看详情 -->
             <el-button
-              v-if="getExamStatusByTime(scope.row) === 1 && !isExamCompleted(scope.row)"
+              v-if="activeTab === 'completed'"
+              type="success"
+              size="small"
+              @click="handleViewExamDetail(scope.row)"
+            >
+              查看详情
+            </el-button>
+            <!-- 其他标签页的进行中考试且未完成：显示进入考试 -->
+            <el-button
+              v-else-if="getExamStatusByTime(scope.row) === 1 && !isExamCompleted(scope.row)"
               type="primary"
               size="small"
               @click="handleEnterExam(scope.row)"
             >
               进入考试
             </el-button>
-            <!-- 已完成的考试显示已完成按钮 -->
+            <!-- 其他标签页的已完成考试：也显示查看详情 -->
             <el-button
               v-else-if="isExamCompleted(scope.row)"
               type="success"
               size="small"
-              disabled
+              @click="handleViewExamDetail(scope.row)"
             >
-              已完成
+              查看详情
             </el-button>
             <!-- 已结束的考试显示已结束按钮 -->
             <el-button
@@ -175,15 +195,18 @@ const pagination = ref({
   total: 0
 })
 
-const completedExams = ref(new Set())
+const completedExams = ref(new Set()) // 存储已完成考试的ID
+const activeTab = ref('all') // 当前选中的标签页
 const statusTimer = ref(null)
+const userId = ref(localStorage.getItem('userId'))
+const userExamRecords = ref([]) // 存储用户考试记录
 
 
 // 生命周期
 onMounted(() => {
+  // 先获取用户考试记录，再获取考试列表
+  fetchUserExamRecords()
   fetchExamList()
-  // 暂时注释掉获取已完成考试，避免500错误
-  // fetchCompletedExams()
 
   // 设置定时器，每30秒刷新一次考试状态
   statusTimer.value = setInterval(() => {
@@ -202,13 +225,36 @@ onUnmounted(() => {
 // 获取考试列表
 const fetchExamList = () => {
   loading.value = true
+
+  let url = 'http://127.0.0.1:8080/examArrangement/getAvailableExams'
+  let params = {
+    pageNum: pagination.value.pageNum,
+    pageSize: pagination.value.pageSize
+  }
+
+  // 根据标签页类型调整API和参数
+  if (activeTab.value === 'completed') {
+    url = 'http://127.0.0.1:8080/examArrangement/getExamsByStatus'
+    params = {
+      pageNum: pagination.value.pageNum,
+      pageSize: pagination.value.pageSize,
+      status: 'completed', // 已完成
+      userId: userId.value
+    }
+  } else if (activeTab.value === 'uncompleted') {
+    url = 'http://127.0.0.1:8080/examArrangement/getExamsByStatus'
+    params = {
+      pageNum: pagination.value.pageNum,
+      pageSize: pagination.value.pageSize,
+      status: 'uncompleted', // 未完成
+      userId: userId.value
+    }
+  }
+
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/examArrangement/getAvailableExams',
-    params: {
-      pageNum: pagination.value.pageNum,
-      pageSize: pagination.value.pageSize
-    }
+    url: url,
+    params: params
   }).then(res => {
     if (res.data.code === 0 && res.data.data) {
       examList.value = res.data.data.list || []
@@ -222,6 +268,14 @@ const fetchExamList = () => {
   }).finally(() => {
     loading.value = false
   })
+}
+
+// 标签页切换
+const handleTabChange = (tab) => {
+  // 重置分页
+  pagination.value.pageNum = 1
+  // 重新获取数据
+  fetchExamList()
 }
 
 // 搜索考试
@@ -361,6 +415,40 @@ const handleContinueExam = async (exam) => {
   }
 }
 
+// 查看考试详情
+const handleViewExamDetail = async (exam) => {
+  try {
+    ElMessage.info('正在加载考试详情...')
+
+    // 获取用户的已完成考试记录
+    const res = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserIdAndExamId',
+      params: {
+        userId: userId.value,
+        examArrangementId: exam.id
+      }
+    })
+
+    if (res.data.code === 0 && res.data.data && res.data.data.length > 0) {
+      // 获取最新的已完成考试记录
+      const completedRecord = res.data.data.find(record => record.status === 1)
+
+      if (completedRecord) {
+        // 跳转到考试结果页面
+        router.push(`/user/examResult/${completedRecord.id}`)
+      } else {
+        ElMessage.warning('未找到该考试的完成记录')
+      }
+    } else {
+      ElMessage.warning('未找到该考试的完成记录')
+    }
+  } catch (error) {
+    console.error('获取考试详情失败:', error)
+    ElMessage.error('获取考试详情失败，请重试')
+  }
+}
+
 // 根据时间计算考试状态
 const getExamStatusByTime = (exam) => {
   const now = new Date().getTime()
@@ -436,39 +524,6 @@ const getStatusText = (status, exam) => {
   }
 }
 
-// 获取用户已完成的考试
-const fetchCompletedExams = () => {
-  request({
-    method: 'get',
-    url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
-    params: {
-      userId: getUserIdFromToken()
-    }
-  }).then(res => {
-    if (res.data.code === 0 && res.data.data) {
-      const completed = new Set()
-      // 根据后端返回的数据结构来处理
-      let records = []
-      if (Array.isArray(res.data.data)) {
-        records = res.data.data // 直接是数组
-      } else if (res.data.data.list) {
-        records = res.data.data.list // 分页数据中的list
-      }
-
-      records.forEach(record => {
-        // 如果考试记录已完成，且有关联的试卷ID，则认为该考试已完成
-        // 注意：这里使用paperId作为标识，实际可能需要根据业务逻辑调整
-        if (record.status === 1 && record.paperId) {
-          // 暂时使用paperId来标记已完成，因为examArrangementId可能为空
-          completed.add(record.paperId)
-        }
-      })
-      completedExams.value = completed
-    }
-  }).catch(err => {
-    console.error('获取已完成考试失败:', err)
-  })
-}
 
 // 从localStorage中获取用户ID
 const getUserIdFromToken = () => {
@@ -501,10 +556,66 @@ const getUserIdFromToken = () => {
   return 1
 }
 
+// 获取用户考试记录
+const fetchUserExamRecords = async () => {
+  if (!userId.value) {
+    console.log('用户ID不存在，跳过获取考试记录')
+    return
+  }
+
+  try {
+    const res = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
+      params: {
+        userId: userId.value
+      }
+    })
+
+    if (res.data.code === 0 && res.data.data) {
+      // 处理返回的数据
+      let records = []
+      if (Array.isArray(res.data.data)) {
+        records = res.data.data
+      } else if (res.data.data.list) {
+        records = res.data.data.list
+      }
+
+      userExamRecords.value = records
+
+      // 构建已完成考试的ID集合
+      const completedExamIds = new Set()
+      records.forEach(record => {
+        // 只包含状态为1（已完成）的考试记录
+        if (record.status === 1 && record.examArrangementId) {
+          completedExamIds.add(record.examArrangementId)
+        }
+      })
+
+      completedExams.value = completedExamIds
+      console.log('用户已完成考试数量:', completedExamIds.size)
+      console.log('已完成考试ID:', Array.from(completedExamIds))
+    }
+  } catch (error) {
+    console.error('获取用户考试记录失败:', error)
+  }
+}
+
 // 判断考试是否已完成
 const isExamCompleted = (exam) => {
-  // 暂时返回false，让所有考试都能进入
-  // 后续可以基于考试状态或其他逻辑来判断
+  // 优先检查用户是否真的已提交过该考试
+  if (completedExams.value.has(exam.id)) {
+    return true
+  }
+
+  // 如果没有记录，基于考试时间状态判断
+  const currentTimeBasedStatus = getExamStatusByTime(exam)
+
+  // 如果考试已结束，认为已完成（即使没有提交记录）
+  if (currentTimeBasedStatus === 2) {
+    return true
+  }
+
   return false
 }
 
@@ -560,8 +671,40 @@ const formatDateTime = (dateTime) => {
 
 .pagination-container {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   margin-top: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #333;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.tab-group {
+  display: flex;
+  gap: 0;
+}
+
+.tab-group :deep(.el-radio-button__inner) {
+  padding: 8px 20px;
+  border-radius: 4px 0 0 4px;
+}
+
+.tab-group :deep(.el-radio-button:first-child .el-radio-button__inner) {
+  border-radius: 4px 0 0 4px;
+}
+
+.tab-group :deep(.el-radio-button:last-child .el-radio-button__inner) {
+  border-radius: 0 4px 4px 0;
 }
 
 /* 响应式设计 */

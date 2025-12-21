@@ -12,10 +12,10 @@ const route = useRoute()
 // 控制移动端侧边栏显示
 const isLeftShow = ref(true)
 
-// 检测是否是考试页面 - 实现全屏专注模式
+// 检测是否是考试页面或考试结果页面 - 实现全屏专注模式
 const isExamPage = computed(() => {
   // 检查路由路径是否包含考试相关路径
-  return route.path.startsWith('/user/exam/')
+  return route.path.startsWith('/user/exam/') || route.path.startsWith('/user/examResult/')
 })
 
 // 路由守卫 - 检查用户是否已登录
