@@ -62,7 +62,7 @@
 					class="upload-demo" 
 					drag 
 					:on-success="handleSuccess"
-					action="http://127.0.0.1:8080/uploadCommit" 
+					action="http://127.0.0.1:8087/uploadCommit" 
 					multiple
 					:limit="1"
 				>
@@ -101,7 +101,7 @@
 				<el-table-column label="头像" prop="avatar" align="center" width="100">
 					<template #default="scope">
 						<img 
-							:src="'http://127.0.0.1:8080/' + scope.row.userInfo.avatar" 
+							:src="'http://127.0.0.1:8087/' + scope.row.userInfo.avatar" 
 							alt="头像"
 							class="avatar-img"
 							:onerror="`this.src='https://picsum.photos/50/50?random=${scope.row.id}'`"
@@ -195,7 +195,7 @@
 		loading.value = true
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/userListByPage',
+			url: 'http://127.0.0.1:8087/userListByPage',
 			params:{
 				pageSize: pageSize.value,
 				pageNum: currentPage.value
@@ -232,7 +232,7 @@
 	  }).then(() => {
 	    request({
 	      method: 'get',
-	      url: 'http://127.0.0.1:8080/deleteUserById',
+	      url: 'http://127.0.0.1:8087/deleteUserById',
 	      params: { id }
 	    }).then(res => {
 	      ElMessage.success('删除成功')
@@ -303,7 +303,7 @@
 		
 		request({
 			method: 'get',
-			url: `http://127.0.0.1:8080/${url}`,
+			url: `http://127.0.0.1:8087/${url}`,
 			params: form
 		}).then(res => {
 			ElMessage.success(isAdd.value ? '添加成功' : '更新成功')
@@ -334,7 +334,7 @@
 		loading.value = true
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/searchUser',
+			url: 'http://127.0.0.1:8087/searchUser',
 			params: { keyword: searchKeyword.value }
 		}).then(res => {
 			userInfoList.value = res.data.data || []

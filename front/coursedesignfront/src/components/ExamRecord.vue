@@ -34,7 +34,7 @@
         <el-table-column label="头像" width="100" align="center">
           <template #default="scope">
             <img 
-              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8080/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
+              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8087/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
               alt="头像"
               class="avatar-img"
               @error="handleImageError($event)"
@@ -357,7 +357,7 @@ function getData() {
   loading.value = true
   axios({
     method: 'get',
-    url: 'http://127.0.0.1:8080/getAllUserWithExamRecords',
+    url: 'http://127.0.0.1:8087/getAllUserWithExamRecords',
     params: {
       pageSize: pageSize.value,
       pageNum: currentPage.value
@@ -400,7 +400,7 @@ function searchExamRecord() {
   loading.value = true
   axios({
     method: 'get',
-    url: 'http://127.0.0.1:8080/user/searchUserWithExamRecords',
+    url: 'http://127.0.0.1:8087/user/searchUserWithExamRecords',
     params: { 
       keyword: searchKeyword.value
     }
@@ -633,7 +633,7 @@ function saveExamRecord() {
 
       axios({
         method: 'get',
-        url: `http://127.0.0.1:8080/examRecord/${url}`,
+        url: `http://127.0.0.1:8087/examRecord/${url}`,
         params: params
       }).then(res => {
         if (res.data.code === 0) {
@@ -663,7 +663,7 @@ function getExamRecordsByUserId() {
   examRecordLoading.value = true
   axios({
     method: 'get',
-    url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
+    url: 'http://127.0.0.1:8087/examRecord/findExamRecordsByUserId',
     params: {
       userId: currentUser.value.id,
       pageSize: examRecordPageSize.value,
@@ -723,7 +723,7 @@ function deleteExamRecord(recordId) {
   }).then(() => {
     axios({
       method: 'get',
-      url: 'http://127.0.0.1:8080/examRecord/deleteExamRecordById',
+      url: 'http://127.0.0.1:8087/examRecord/deleteExamRecordById',
       params: { id: recordId }
     }).then(res => {
       if (res.data.code === 0) {

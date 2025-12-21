@@ -18,4 +18,5 @@ public interface QuestionMapper {
     int updateQuestionInfo(QuestionInfo questionInfo);
     int deleteQuestionById(Integer id);
     int deleteQuestionInfoById(Integer id);
+    List<Question> findQuestionsByPaperId(Integer paperId);
 }

@@ -1,0 +1,1145 @@
+package com.course.c202301020241.controller;
+
+import com.course.c202301020241.model.ExamArrangement;
+import com.course.c202301020241.model.ExamRecord;
+import com.course.c202301020241.model.Paper;
+import com.course.c202301020241.model.Question;
+import com.course.c202301020241.model.UserAnswer;
+import com.course.c202301020241.service.*;
+import com.course.c202301020241.utils.Result;
+import com.course.c202301020241.utils.JwtUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestBody;
+import java.util.Map;
+
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@CrossOrigin
+@RestController
+@RequestMapping("onlineExam")
+public class OnlineExamController {
+
+    @Autowired
+    private ExamArrangementService examArrangementService;
+
+    @Autowired
+    private ExamRecordService examRecordService;
+
+    @Autowired
+    private PaperService paperService;
+
+    @Autowired
+    private QuestionService questionService;
+
+    @Autowired
+    private UserAnswerService userAnswerService;
+
+    @Autowired
+    private JwtUtils jwtUtils;
+
+    /**
+     * 从请求中提取JWT token
+     * @param request HTTP请求对象
+     * @return JWT token字符串，如果不存在返回null
+     */
+    private String extractToken(HttpServletRequest request) {
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7); // 去掉 "Bearer " 前缀
+        }
+        return null;
+    }
+
+    /**
+     * 检查现有考试记录
+     */
+    @RequestMapping(value = "checkExistingExam", method = RequestMethod.GET)
+    public Result checkExistingExam(Integer examArrangementId, HttpServletRequest request) {
+        try {
+            // 从JWT令牌中获取用户信息
+            String token = extractToken(request);
+            if (token == null || token.isEmpty()) {
+                return Result.error("用户未登录");
+            }
+
+            String validationResult = jwtUtils.validateToken(token);
+            if (validationResult != null) {
+                return Result.error("登录已过期，请重新登录: " + validationResult);
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 检查考试安排是否存在
+            ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examArrangementId);
+            if (examArrangement == null) {
+                return Result.error("考试安排不存在");
+            }
+
+            // 检查是否已有未完成的考试记录
+            List<ExamRecord> existingRecords = examRecordService.findExamRecordsByUserIdAndExamId(userId, examArrangementId);
+
+            for (ExamRecord record : existingRecords) {
+                // 检查是否为未完成状态
+                if (record.getStatus() == null || record.getStatus() == 0) {
+                    // 检查考试时间是否已过期
+                    boolean isExpired = false;
+                    if (record.getStartTime() != null && record.getTotalTime() != null) {
+                        long elapsedMinutes = (new Date().getTime() - record.getStartTime().getTime()) / (1000 * 60);
+                        if (elapsedMinutes > record.getTotalTime()) {
+                            isExpired = true;
+                            // 标记为已过期
+                            record.setStatus(1);
+                            record.setEndTime(new Date());
+                            examRecordService.updateExamRecord(record);
+                        }
+                    }
+
+                    if (!isExpired) {
+                        Map<String, Object> result = new HashMap<>();
+                        result.put("examRecordId", record.getId());
+                        result.put("startTime", record.getStartTime());
+                        result.put("totalTime", record.getTotalTime());
+
+                        return Result.ok("发现未完成的考试记录").put("data", result);
+                    }
+                }
+            }
+
+            return Result.ok("没有未完成的考试记录").put("data", null);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("检查考试记录失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 开始考试
+     */
+    @RequestMapping(value = "startExam", method = RequestMethod.POST)
+    public Result startExam(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
+        Integer examArrangementId = null;
+        if (requestData != null && requestData.containsKey("examArrangementId")) {
+            Object idObj = requestData.get("examArrangementId");
+            if (idObj instanceof Integer) {
+                examArrangementId = (Integer) idObj;
+            } else if (idObj instanceof String) {
+                examArrangementId = Integer.parseInt((String) idObj);
+            }
+        }
+        try {
+            // 从JWT令牌中获取用户信息
+            String token = extractToken(request);
+            if (token == null || token.isEmpty()) {
+                return Result.error("用户未登录");
+            }
+
+            String validationResult = jwtUtils.validateToken(token);
+            if (validationResult != null) {
+                System.out.println("Token验证失败: " + validationResult);
+                return Result.error("登录已过期，请重新登录: " + validationResult);
+            }
+
+            String username = jwtUtils.getUsernameFromToken(token);
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 检查考试安排是否存在
+            System.out.println("开始查询考试安排，ID: " + examArrangementId);
+            ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examArrangementId);
+            System.out.println("查询结果: " + examArrangement);
+
+            if (examArrangement == null) {
+                return Result.error("考试安排不存在");
+            }
+
+            System.out.println("考试安排存在，试卷ID: " + examArrangement.getPaperId());
+
+            // 获取试卷信息
+            Paper paper = null;
+            if (examArrangement.getPaperId() != null) {
+                System.out.println("开始查询试卷，ID: " + examArrangement.getPaperId());
+                paper = paperService.findPaperById(examArrangement.getPaperId());
+                System.out.println("试卷查询结果: " + paper);
+
+                if (paper == null) {
+                    return Result.error("关联的试卷不存在");
+                }
+                examArrangement.setPaper(paper); // 设置试卷信息到考试安排对象中
+            } else {
+                System.out.println("考试安排没有关联试卷ID");
+                return Result.error("考试安排没有关联试卷");
+            }
+
+            // 检查考试状态
+            Integer status = examArrangement.getStatus();
+            if (status == null) {
+                return Result.error("考试状态无效，无法进入");
+            }
+            if (status == 2) {
+                return Result.error("考试已结束，无法进入");
+            }
+            if (status == 0) {
+                return Result.error("考试尚未开始，无法进入");
+            }
+
+            // 检查是否已经参加过该考试
+            List<ExamRecord> existingRecords = examRecordService.findExamRecordsByUserIdAndExamId(userId, examArrangementId);
+            for (ExamRecord record : existingRecords) {
+                if (record.getStatus() != null && record.getStatus() == 1) {
+                    return Result.error("您已完成该考试，不能重复参加");
+                }
+            }
+
+            // 创建考试记录
+            ExamRecord examRecord = new ExamRecord();
+            examRecord.setUserId(userId);
+            examRecord.setPaperId(examArrangement.getPaperId());
+            examRecord.setPaperName(examArrangement.getPaper().getName());
+            examRecord.setExamArrangementId(examArrangementId);
+            examRecord.setExamType(1); // 正式考试
+            examRecord.setStatus(0); // 进行中
+            examRecord.setStartTime(new Date());
+
+            // 计算实际考试时长：从开始时间到结束时间
+            Integer actualExamDuration = examArrangement.getTotalTime(); // 默认使用安排中的时长
+
+            System.out.println("=== 开始考试调试信息 ===");
+            System.out.println("考试安排ID: " + examArrangementId);
+            System.out.println("考试安排开始时间: " + examArrangement.getStartTime());
+            System.out.println("考试安排结束时间: " + examArrangement.getEndTime());
+            System.out.println("考试安排原始时长: " + examArrangement.getTotalTime() + " 分钟");
+
+            if (examArrangement.getStartTime() != null && examArrangement.getEndTime() != null) {
+                long startMillis = examArrangement.getStartTime().getTime();
+                long endMillis = examArrangement.getEndTime().getTime();
+                actualExamDuration = (int) ((endMillis - startMillis) / (60 * 1000)); // 转换为分钟
+                System.out.println("✓ 计算实际考试时长: " + actualExamDuration + " 分钟 (基于考试安排的开始和结束时间)");
+
+                // 验证时间合理性
+                if (actualExamDuration <= 0) {
+                    System.err.println("⚠ 警告：考试时长计算异常，可能开始时间晚于结束时间");
+                    actualExamDuration = examArrangement.getTotalTime(); // 使用原始时长
+                }
+            } else {
+                System.out.println("⚠ 考试安排缺少开始或结束时间，使用原始时长: " + actualExamDuration + " 分钟");
+            }
+
+            examRecord.setTotalTime(actualExamDuration);
+            System.out.println("设置的考试记录时长: " + actualExamDuration + " 分钟");
+            examRecord.setTotalScore(examArrangement.getPaper().getTotalScore());
+
+            int recordResult = examRecordService.addExamRecord(examRecord);
+            if (recordResult <= 0) {
+                return Result.error("创建考试记录失败");
+            }
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecordId", examRecord.getId());
+            result.put("examArrangement", examArrangement);
+            result.put("startTime", examRecord.getStartTime());
+
+            return Result.ok("开始考试成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("开始考试失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 获取考试题目
+     */
+    @RequestMapping(value = "getExamQuestions", method = RequestMethod.GET)
+    public Result getExamQuestions(Integer examRecordId, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 获取考试记录
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            // 验证考试记录归属
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试状态
+            if (examRecord.getStatus() != null && examRecord.getStatus() == 1) {
+                return Result.error("考试已结束");
+            }
+
+            // 注释掉过于严格的状态检查，避免阻止正常考试过程中的答题
+            /*
+            if (examRecord.getExamArrangementId() != null) {
+                ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                if (examArrangement != null) {
+                    Integer arrangementStatus = examArrangement.getStatus();
+                    if (arrangementStatus != null && arrangementStatus != 1) {
+                        if (arrangementStatus == 2) {
+                            return Result.error("考试已结束，无法继续答题");
+                        } else if (arrangementStatus == 0) {
+                            return Result.error("考试尚未开始，无法继续答题");
+                        }
+                    }
+                }
+            }
+            */
+
+            // 检查考试时间是否超时 - 使用改进的时间计算逻辑
+            boolean isTimeExpired = false;
+            try {
+                if (examRecord.getExamArrangementId() != null) {
+                    // 优先使用考试安排的结束时间
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    if (examArrangement != null && examArrangement.getEndTime() != null) {
+                        long currentTime = new Date().getTime();
+                        long endTime = examArrangement.getEndTime().getTime();
+                        if (currentTime > endTime) {
+                            isTimeExpired = true;
+                        }
+                    }
+                }
+
+                // 备用方案：基于考试记录的开始时间和时长
+                if (!isTimeExpired && examRecord.getStartTime() != null && examRecord.getTotalTime() != null) {
+                    long elapsedMinutes = (new Date().getTime() - examRecord.getStartTime().getTime()) / (1000 * 60);
+                    if (elapsedMinutes > examRecord.getTotalTime()) {
+                        isTimeExpired = true;
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("检查考试时间失败: " + e.getMessage());
+                // 如果检查失败，不认为时间过期，允许继续考试
+                isTimeExpired = false;
+            }
+
+            if (isTimeExpired) {
+                // 自动标记考试为结束状态
+                examRecord.setStatus(1);
+                examRecord.setEndTime(new Date());
+                examRecordService.updateExamRecord(examRecord);
+                return Result.error("考试时间已到，考试已自动提交");
+            }
+
+            // 获取试卷题目
+            Paper paper = paperService.findPaperById(examRecord.getPaperId());
+            if (paper == null) {
+                return Result.error("试卷不存在");
+            }
+
+            List<Question> questions = questionService.findQuestionsByPaperId(paper.getId());
+
+            // 获取用户已保存的答案
+            List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecord", examRecord);
+            // 注意：不再返回paper对象，因为计算逻辑已经改变
+            result.put("questions", questions);
+            result.put("userAnswers", userAnswers);
+
+            // 计算剩余时间（基于考试安排的结束时间）
+            try {
+                double remainingMinutes = 0;
+                boolean hasValidTime = false;
+                Date currentTime = new Date();
+
+                System.out.println("=== 时间计算调试信息 ===");
+                System.out.println("考试记录ID: " + examRecord.getId());
+                System.out.println("考试安排ID: " + examRecord.getExamArrangementId());
+                System.out.println("考试记录开始时间: " + examRecord.getStartTime());
+                System.out.println("考试记录时长: " + examRecord.getTotalTime() + " 分钟");
+                System.out.println("当前时间: " + currentTime);
+
+                // 优先使用考试安排的结束时间（这是正确的做法）
+                if (examRecord.getExamArrangementId() != null) {
+                    System.out.println("🔍 正在查找考试安排信息...");
+                    // 使用带试卷信息的方法，确保完整的考试安排信息
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    System.out.println("考试安排信息: " + (examArrangement != null ? "找到" : "未找到"));
+
+                    if (examArrangement != null) {
+                        System.out.println("📅 考试安排开始时间: " + examArrangement.getStartTime());
+                        System.out.println("📅 考试安排结束时间: " + examArrangement.getEndTime());
+                        System.out.println("⏱️ 考试安排原始时长: " + examArrangement.getTotalTime() + " 分钟");
+
+                        // 额外验证：检查时间对象是否为null
+                        System.out.println("🔍 时间对象验证:");
+                        System.out.println("   startTime is null: " + (examArrangement.getStartTime() == null));
+                        System.out.println("   endTime is null: " + (examArrangement.getEndTime() == null));
+                        System.out.println("   startTime class: " + (examArrangement.getStartTime() != null ? examArrangement.getStartTime().getClass().getName() : "null"));
+                        System.out.println("   endTime class: " + (examArrangement.getEndTime() != null ? examArrangement.getEndTime().getClass().getName() : "null"));
+
+                        if (examArrangement.getEndTime() != null) {
+                            long currentMillis = currentTime.getTime();
+                            long endMillis = examArrangement.getEndTime().getTime();
+                            long remainingMillis = endMillis - currentMillis;
+
+                            // 计算考试总时长（开始时间到结束时间）
+                            long totalExamDurationMillis = 0;
+                            if (examArrangement.getStartTime() != null) {
+                                long startMillis = examArrangement.getStartTime().getTime();
+                                totalExamDurationMillis = endMillis - startMillis;
+                            }
+
+                            System.out.println("📊 时间差计算:");
+                            System.out.println("   当前时间戳: " + currentMillis);
+                            System.out.println("   结束时间戳: " + endMillis);
+                            System.out.println("   剩余毫秒数: " + remainingMillis);
+                            System.out.println("   剩余分钟数: " + (remainingMillis / (60 * 1000.0)));
+
+                            // 额外调试：检查时区和时间格式
+                            System.out.println("⏰ 时间详细分析:");
+                            System.out.println("   当前时间: " + new Date(currentMillis).toString());
+                            System.out.println("   结束时间: " + new Date(endMillis).toString());
+                            System.out.println("   当前时间 to GMT: " + new Date(currentMillis).toGMTString());
+                            System.out.println("   结束时间 to GMT: " + new Date(endMillis).toGMTString());
+
+                            if (remainingMillis > 0) {
+                                remainingMinutes = remainingMillis / (60 * 1000.0);
+                                hasValidTime = true;
+                                double totalDurationMinutes = totalExamDurationMillis / (60 * 1000.0);
+
+                                System.out.println("✅ 考试总时长: " + totalDurationMinutes + " 分钟");
+                                System.out.println("✅ 剩余时间: " + remainingMinutes + " 分钟");
+                                System.out.println("✅ 时间计算: 当前时间(" + new Date(currentMillis) + ") 到 结束时间(" + new Date(endMillis) + ")");
+                                System.out.println("🎯 使用方案: 基于考试安排结束时间的精确计算");
+                            } else {
+                                // 考试时间已过
+                                remainingMinutes = 0;
+                                hasValidTime = true;
+                                System.out.println("❌ 考试时间已过，剩余时间: 0 分钟");
+                                System.out.println("❌ 当前时间(" + new Date(currentMillis) + ") 已超过结束时间(" + new Date(endMillis) + ")");
+                            }
+                        } else {
+                            System.err.println("❌ 关键问题: 考试安排没有设置结束时间！");
+                            System.err.println("   请检查数据库中exam_arrangement表的endTime字段");
+                        }
+                    } else {
+                        System.err.println("❌ 关键问题: 考试安排查找失败！");
+                        System.err.println("   考试安排ID: " + examRecord.getExamArrangementId());
+                        System.err.println("   请检查考试安排是否存在或数据库连接是否正常");
+                    }
+                } else {
+                    System.err.println("❌ 关键问题: 考试记录没有关联考试安排！");
+                    System.err.println("   考试记录ID: " + examRecord.getId());
+                    System.err.println("   请检查exam_record表的exam_arrangement_id字段");
+                }
+
+                // 如果考试安排没有结束时间，基于考试开始时间和时长计算
+                // 注意：这个方案是备用的，不推荐使用
+                if (!hasValidTime && examRecord.getStartTime() != null && examRecord.getTotalTime() != null) {
+                    System.out.println("🔄 🚨 使用备用方案：基于考试记录的开始时间和时长 🚨");
+                    long currentMillis = currentTime.getTime();
+                    long startMillis = examRecord.getStartTime().getTime();
+                    long totalDurationMillis = examRecord.getTotalTime() * 60 * 1000; // 转换为毫秒
+                    long endMillis = startMillis + totalDurationMillis;
+                    long remainingMillis = endMillis - currentMillis;
+
+                    System.out.println("📊 备用方案计算详情:");
+                    System.out.println("   用户开始考试时间: " + new Date(startMillis));
+                    System.out.println("   考试时长: " + examRecord.getTotalTime() + " 分钟");
+                    System.out.println("   计算的结束时间: " + new Date(endMillis));
+                    System.out.println("   剩余毫秒数: " + remainingMillis);
+
+                    if (remainingMillis > 0) {
+                        remainingMinutes = remainingMillis / (60 * 1000.0);
+                        hasValidTime = true;
+                        System.out.println("⚠️ 备用方案剩余时间: " + remainingMinutes + " 分钟");
+                        System.err.println("🚨 重要提醒: 当前使用的是备用方案，时间计算可能不准确！");
+                        System.err.println("🚨 解决方案: 请确保考试安排设置了正确的开始和结束时间");
+                    } else {
+                        remainingMinutes = 0;
+                        hasValidTime = true;
+                        System.out.println("❌ 备用方案：考试时间已过，剩余时间: 0 分钟");
+                    }
+                }
+
+                // 最后的备用方案：设置默认值
+                if (!hasValidTime) {
+                    remainingMinutes = 120.0; // 默认2小时
+                    System.err.println("🚨🚨🚨 使用最后的默认方案: " + remainingMinutes + " 分钟");
+                    System.err.println("🚨 这表示所有时间计算都失败了，系统存在配置问题！");
+                }
+
+                System.out.println("最终剩余时间: " + remainingMinutes + " 分钟");
+                result.put("remainingTime", remainingMinutes);
+
+                // 计算并返回考试总时长（从考试开始时间到结束时间）
+                double totalExamDuration = 0;
+                if (examRecord.getExamArrangementId() != null) {
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    if (examArrangement != null && examArrangement.getStartTime() != null && examArrangement.getEndTime() != null) {
+                        long startMillis = examArrangement.getStartTime().getTime();
+                        long endMillis = examArrangement.getEndTime().getTime();
+                        totalExamDuration = (endMillis - startMillis) / (60 * 1000.0);
+                        System.out.println("考试总时长（基于考试安排）: " + totalExamDuration + " 分钟");
+                    }
+                }
+
+                // 备用方案：使用考试记录的时长
+                if (totalExamDuration == 0 && examRecord.getTotalTime() != null) {
+                    totalExamDuration = examRecord.getTotalTime();
+                    System.out.println("考试总时长（基于考试记录）: " + totalExamDuration + " 分钟");
+                }
+
+                result.put("totalExamDuration", totalExamDuration);
+
+            } catch (Exception e) {
+                System.err.println("计算剩余时间时出错: " + e.getMessage());
+                e.printStackTrace();
+                // 如果计算失败，设置默认值
+                result.put("remainingTime", 120.0); // 默认2小时
+                result.put("totalExamDuration", 120.0); // 默认2小时
+            }
+
+            return Result.ok("获取考试题目成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取考试题目失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 保存考试答案
+     */
+    @RequestMapping(value = "saveAnswer", method = RequestMethod.POST)
+    public Result saveAnswer(Integer examRecordId, Integer questionId, String answer, HttpServletRequest request) {
+        try {
+            // 添加调试日志
+            System.out.println("=== 保存答案调试信息 ===");
+            System.out.println("examRecordId: " + examRecordId);
+            System.out.println("questionId: " + questionId);
+            System.out.println("answer: " + answer);
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 获取考试记录并验证
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试状态
+            if (examRecord.getStatus() != null && examRecord.getStatus() == 1) {
+                return Result.error("考试已结束，无法保存答案");
+            }
+
+            // 检查考试安排状态（仅在考试记录状态为0时检查）
+            // 注释掉过于严格的状态检查，允许在考试进行中保存答案
+            /*
+            if (examRecord.getExamArrangementId() != null && examRecord.getStatus() == 0) {
+                ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                if (examArrangement != null) {
+                    Integer arrangementStatus = examArrangement.getStatus();
+                    if (arrangementStatus != null && arrangementStatus != 1) {
+                        if (arrangementStatus == 2) {
+                            return Result.error("考试已结束，无法保存答案");
+                        } else if (arrangementStatus == 0) {
+                            return Result.error("考试尚未开始，无法保存答案");
+                        }
+                    }
+                }
+            }
+            */
+
+            // 检查考试时间是否超时 - 使用改进的时间计算逻辑
+            boolean isTimeExpired = false;
+            try {
+                if (examRecord.getExamArrangementId() != null) {
+                    // 优先使用考试安排的结束时间
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    if (examArrangement != null && examArrangement.getEndTime() != null) {
+                        long currentTime = new Date().getTime();
+                        long endTime = examArrangement.getEndTime().getTime();
+                        if (currentTime > endTime) {
+                            isTimeExpired = true;
+                        }
+                    }
+                }
+
+                // 备用方案：基于考试记录的开始时间和时长
+                if (!isTimeExpired && examRecord.getStartTime() != null && examRecord.getTotalTime() != null) {
+                    long elapsedMinutes = (new Date().getTime() - examRecord.getStartTime().getTime()) / (1000 * 60);
+                    if (elapsedMinutes > examRecord.getTotalTime()) {
+                        isTimeExpired = true;
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("检查考试时间失败: " + e.getMessage());
+                // 如果检查失败，不认为时间过期，允许继续考试
+                isTimeExpired = false;
+            }
+
+            if (isTimeExpired) {
+                // 自动标记考试为结束状态
+                examRecord.setStatus(1);
+                examRecord.setEndTime(new Date());
+                examRecordService.updateExamRecord(examRecord);
+                return Result.error("考试时间已到，考试已自动提交");
+            }
+
+            // 查找是否已有答案记录
+            UserAnswer existingAnswer = userAnswerService.findUserAnswer(examRecordId, questionId);
+
+            if (existingAnswer != null) {
+                // 更新已有答案
+                System.out.println("更新已有答案，existingAnswer ID: " + existingAnswer.getId());
+                existingAnswer.setUserAnswer(answer);
+                existingAnswer.setUpdateTime(new Date());
+                int updateResult = userAnswerService.updateUserAnswer(existingAnswer);
+                System.out.println("更新结果: " + updateResult);
+            } else {
+                // 创建新答案记录
+                System.out.println("创建新答案记录");
+                UserAnswer userAnswer = new UserAnswer();
+                userAnswer.setExamRecordId(examRecordId);
+                userAnswer.setQuestionId(questionId);
+                userAnswer.setUserAnswer(answer);
+                userAnswer.setCreateTime(new Date());
+                userAnswer.setUpdateTime(new Date());
+                int addResult = userAnswerService.addUserAnswer(userAnswer);
+                System.out.println("添加结果: " + addResult);
+            }
+
+            return Result.ok("保存答案成功");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("保存答案失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 提交考试
+     */
+    @RequestMapping(value = "submitExam", method = RequestMethod.POST)
+    public Result submitExam(Integer examRecordId, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 获取考试记录并验证
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试状态
+            if (examRecord.getStatus() != null && examRecord.getStatus() == 1) {
+                return Result.error("考试已结束，无需重复提交");
+            }
+
+            // 获取试卷题目和标准答案
+            List<Question> questions = questionService.findQuestionsByPaperId(examRecord.getPaperId());
+            if (questions == null || questions.isEmpty()) {
+                return Result.error("试卷题目不存在");
+            }
+
+            // 获取用户答案
+            List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
+
+            // 计算得分
+            int totalScore = calculateExamScore(questions, userAnswers);
+
+            // 更新考试记录
+            examRecord.setUserScore(totalScore);
+            examRecord.setScore(totalScore); // 兼容字段
+            examRecord.setStatus(1); // 已完成
+            examRecord.setEndTime(new Date());
+            examRecordService.updateExamRecord(examRecord);
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecord", examRecord);
+            result.put("totalScore", totalScore);
+            result.put("passStatus", totalScore >= examRecord.getTotalScore() * 0.6 ? "通过" : "未通过");
+
+            return Result.ok("考试提交成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("考试提交失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 计算考试得分
+     */
+    private int calculateExamScore(List<Question> questions, List<UserAnswer> userAnswers) {
+        int totalScore = 0;
+
+        for (Question question : questions) {
+            Integer questionId = question.getId();
+            String correctAnswer = question.getAnswer(); // 来自questionInfo表的answer字段
+            Integer score = question.getScore();
+
+            // 查找用户对该题的答案
+            UserAnswer userAnswer = userAnswers.stream()
+                    .filter(answer -> questionId.equals(answer.getQuestionId()))
+                    .findFirst()
+                    .orElse(null);
+
+            if (userAnswer != null && userAnswer.getUserAnswer() != null) {
+                String userAnswerStr = userAnswer.getUserAnswer().trim();
+
+                // 根据题目类型判断答案是否正确
+                boolean isCorrect = false;
+                Integer questionType = question.getType();
+
+                if (questionType != null) {
+                    switch (questionType) {
+                        case 1: // 单选题
+                        case 3: // 判断题
+                            isCorrect = correctAnswer.equals(userAnswerStr);
+                            break;
+                        case 2: // 多选题
+                            // 多选题需要完全匹配（顺序可能不同）
+                            isCorrect = compareMultiChoiceAnswers(correctAnswer, userAnswerStr);
+                            break;
+                        default:
+                            isCorrect = correctAnswer.equals(userAnswerStr);
+                            break;
+                    }
+                }
+
+                if (isCorrect && score != null) {
+                    totalScore += score;
+                }
+            }
+        }
+
+        return totalScore;
+    }
+
+    /**
+     * 比较多选题答案
+     */
+    private boolean compareMultiChoiceAnswers(String correctAnswer, String userAnswer) {
+        if (correctAnswer == null || userAnswer == null) {
+            return false;
+        }
+
+        // 将答案字符串按逗号分割并排序
+        String[] correctParts = correctAnswer.split(",");
+        String[] userParts = userAnswer.split(",");
+
+        if (correctParts.length != userParts.length) {
+            return false;
+        }
+
+        // 对答案选项进行排序后比较
+        java.util.Arrays.sort(correctParts);
+        java.util.Arrays.sort(userParts);
+
+        for (int i = 0; i < correctParts.length; i++) {
+            if (!correctParts[i].trim().equals(userParts[i].trim())) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
+     * 获取考试状态和剩余时间
+     */
+    @RequestMapping(value = "getExamStatus", method = RequestMethod.GET)
+    public Result getExamStatus(Integer examRecordId, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 获取考试记录并验证
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("status", examRecord.getStatus());
+            result.put("startTime", examRecord.getStartTime());
+            result.put("totalTime", examRecord.getTotalTime());
+
+            // 计算剩余时间
+            if (examRecord.getStartTime() != null && examRecord.getTotalTime() != null &&
+                (examRecord.getStatus() == null || examRecord.getStatus() == 0)) {
+                long elapsedMinutes = (new Date().getTime() - examRecord.getStartTime().getTime()) / (1000 * 60);
+                long remainingMinutes = examRecord.getTotalTime() - elapsedMinutes;
+                result.put("remainingTime", Math.max(0, remainingMinutes));
+                result.put("isOvertime", remainingMinutes <= 0);
+            }
+
+            return Result.ok("获取考试状态成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取考试状态失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 批量保存考试进度（用于自动保存）
+     */
+    @RequestMapping(value = "saveExamProgress", method = RequestMethod.POST)
+    public Result saveExamProgress(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 解析请求数据
+            Integer examRecordId = null;
+            @SuppressWarnings("unchecked")
+            java.util.Map<String, String> answers = new java.util.HashMap<>();
+
+            if (requestData != null) {
+                Object examRecordIdObj = requestData.get("examRecordId");
+                if (examRecordIdObj instanceof Integer) {
+                    examRecordId = (Integer) examRecordIdObj;
+                } else if (examRecordIdObj instanceof String) {
+                    examRecordId = Integer.parseInt((String) examRecordIdObj);
+                }
+
+                Object answersObj = requestData.get("answers");
+                if (answersObj instanceof Map) {
+                    @SuppressWarnings("unchecked")
+                    Map<String, Object> answersMap = (Map<String, Object>) answersObj;
+                    for (Map.Entry<String, Object> entry : answersMap.entrySet()) {
+                        if (entry.getValue() != null) {
+                            answers.put(entry.getKey(), entry.getValue().toString());
+                        }
+                    }
+                }
+            }
+
+            if (examRecordId == null) {
+                return Result.error("考试记录ID不能为空");
+            }
+
+            // 获取考试记录并验证
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试状态
+            if (examRecord.getStatus() != null && examRecord.getStatus() == 1) {
+                return Result.error("考试已结束，无法保存进度");
+            }
+
+            // 检查考试时间是否超时 - 使用改进的时间计算逻辑
+            boolean isTimeExpired = false;
+            try {
+                if (examRecord.getExamArrangementId() != null) {
+                    // 优先使用考试安排的结束时间
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    if (examArrangement != null && examArrangement.getEndTime() != null) {
+                        long currentTime = new Date().getTime();
+                        long endTime = examArrangement.getEndTime().getTime();
+                        if (currentTime > endTime) {
+                            isTimeExpired = true;
+                        }
+                    }
+                }
+
+                // 备用方案：基于考试记录的开始时间和时长
+                if (!isTimeExpired && examRecord.getStartTime() != null && examRecord.getTotalTime() != null) {
+                    long elapsedMinutes = (new Date().getTime() - examRecord.getStartTime().getTime()) / (1000 * 60);
+                    if (elapsedMinutes > examRecord.getTotalTime()) {
+                        isTimeExpired = true;
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("检查考试时间失败: " + e.getMessage());
+                // 如果检查失败，不认为时间过期，允许继续考试
+                isTimeExpired = false;
+            }
+
+            if (isTimeExpired) {
+                // 自动标记考试为结束状态
+                examRecord.setStatus(1);
+                examRecord.setEndTime(new Date());
+                examRecordService.updateExamRecord(examRecord);
+                return Result.error("考试时间已到，考试已自动提交");
+            }
+
+            // 批量保存答案
+            int savedCount = 0;
+            int updatedCount = 0;
+
+            for (Map.Entry<String, String> entry : answers.entrySet()) {
+                try {
+                    Integer questionId = Integer.parseInt(entry.getKey());
+                    String answer = entry.getValue();
+
+                    if (answer == null || answer.trim().isEmpty()) {
+                        continue; // 跳过空答案
+                    }
+
+                    // 查找是否已有答案记录
+                    UserAnswer existingAnswer = userAnswerService.findUserAnswer(examRecordId, questionId);
+
+                    if (existingAnswer != null) {
+                        // 更新已有答案
+                        existingAnswer.setUserAnswer(answer);
+                        existingAnswer.setUpdateTime(new Date());
+                        int updateResult = userAnswerService.updateUserAnswer(existingAnswer);
+                        if (updateResult > 0) {
+                            updatedCount++;
+                        }
+                    } else {
+                        // 创建新答案记录
+                        UserAnswer userAnswer = new UserAnswer();
+                        userAnswer.setExamRecordId(examRecordId);
+                        userAnswer.setQuestionId(questionId);
+                        userAnswer.setUserAnswer(answer);
+                        userAnswer.setCreateTime(new Date());
+                        userAnswer.setUpdateTime(new Date());
+                        int addResult = userAnswerService.addUserAnswer(userAnswer);
+                        if (addResult > 0) {
+                            savedCount++;
+                        }
+                    }
+                } catch (NumberFormatException e) {
+                    System.err.println("无效的题目ID: " + entry.getKey());
+                    // 继续处理其他答案
+                }
+            }
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("savedCount", savedCount);
+            result.put("updatedCount", updatedCount);
+            result.put("totalCount", savedCount + updatedCount);
+            result.put("timestamp", new Date());
+
+            return Result.ok("考试进度保存成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("保存考试进度失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 获取考试恢复信息
+     */
+    @RequestMapping(value = "getExamResumeInfo", method = RequestMethod.GET)
+    public Result getExamResumeInfo(Integer examRecordId, HttpServletRequest request) {
+        try {
+            // 验证用户身份
+            String token = extractToken(request);
+            if (token == null || token.isEmpty() || jwtUtils.validateToken(token) != null) {
+                return Result.error("用户未登录或登录已过期");
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 获取考试记录并验证
+            ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+            if (examRecord == null) {
+                return Result.error("考试记录不存在");
+            }
+
+            if (!userId.equals(examRecord.getUserId())) {
+                return Result.error("无权访问该考试记录");
+            }
+
+            // 检查考试状态
+            if (examRecord.getStatus() != null && examRecord.getStatus() == 1) {
+                return Result.error("考试已结束，无法恢复");
+            }
+
+            // 获取已保存的答案
+            List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
+
+            // 获取试卷题目总数 - 通过查询数据库获取实际的题目数量
+            int totalQuestions = 0;
+            try {
+                List<Question> paperQuestions = questionService.findQuestionsByPaperId(examRecord.getPaperId());
+                if (paperQuestions != null) {
+                    totalQuestions = paperQuestions.size();
+                }
+            } catch (Exception e) {
+                System.err.println("获取试卷题目数量失败: " + e.getMessage());
+                totalQuestions = 0;
+            }
+
+            // 计算答题进度
+            int answeredCount = userAnswers.size();
+            int unansweredCount = totalQuestions - answeredCount;
+            double progressPercentage = totalQuestions > 0 ? (double) answeredCount / totalQuestions * 100 : 0;
+
+            // 计算剩余时间 - 统一的时间计算逻辑
+            double remainingTime = 0;
+            boolean hasValidTime = false;
+            boolean isTimeExpired = false;
+            Date currentTime = new Date();
+
+            System.out.println("=== 恢复考试时间计算调试信息 ===");
+            System.out.println("考试记录ID: " + examRecord.getId());
+            System.out.println("考试安排ID: " + examRecord.getExamArrangementId());
+            System.out.println("当前时间: " + currentTime);
+
+            try {
+                // 优先使用考试安排的结束时间
+                if (examRecord.getExamArrangementId() != null) {
+                    // 使用带试卷信息的方法，确保完整的考试安排信息
+                    ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                    System.out.println("考试安排信息: " + (examArrangement != null ? "找到" : "未找到"));
+
+                    if (examArrangement != null && examArrangement.getEndTime() != null) {
+                        long currentMillis = currentTime.getTime();
+                        long endMillis = examArrangement.getEndTime().getTime();
+                        long remainingMillis = endMillis - currentMillis;
+
+                        // 计算考试总时长（开始时间到结束时间）
+                        long totalExamDurationMillis = 0;
+                        if (examArrangement.getStartTime() != null) {
+                            long startMillis = examArrangement.getStartTime().getTime();
+                            totalExamDurationMillis = endMillis - startMillis;
+                        }
+
+                        hasValidTime = true;
+                        isTimeExpired = (currentMillis > endMillis);
+
+                        if (remainingMillis > 0) {
+                            remainingTime = remainingMillis / (60 * 1000.0);
+                            double totalDurationMinutes = totalExamDurationMillis / (60 * 1000.0);
+                            System.out.println("✓ 考试总时长: " + totalDurationMinutes + " 分钟");
+                            System.out.println("✓ 剩余时间: " + remainingTime + " 分钟");
+                            System.out.println("✓ 时间计算: 当前时间(" + new Date(currentMillis) + ") 到 结束时间(" + new Date(endMillis) + ")");
+                        } else {
+                            remainingTime = 0;
+                            System.out.println("✗ 考试时间已过，剩余时间: 0 分钟");
+                            System.out.println("✗ 当前时间(" + new Date(currentMillis) + ") 已超过结束时间(" + new Date(endMillis) + ")");
+                        }
+                    } else {
+                        System.out.println("⚠ 考试安排没有设置结束时间");
+                    }
+                }
+
+                // 备用方案：基于考试记录的开始时间和时长
+                if (!hasValidTime && examRecord.getStartTime() != null && examRecord.getTotalTime() != null) {
+                    long currentMillis = currentTime.getTime();
+                    long startMillis = examRecord.getStartTime().getTime();
+                    long totalDurationMillis = examRecord.getTotalTime() * 60 * 1000;
+                    long endMillis = startMillis + totalDurationMillis;
+                    long remainingMillis = endMillis - currentMillis;
+
+                    hasValidTime = true;
+                    isTimeExpired = (currentMillis > endMillis);
+
+                    if (remainingMillis > 0) {
+                        remainingTime = remainingMillis / (60 * 1000.0);
+                        System.out.println("✓ 基于考试时长计算剩余时间: " + remainingTime + " 分钟");
+                    } else {
+                        remainingTime = 0;
+                        System.out.println("✗ 基于考试时长计算，考试时间已过，剩余时间: 0 分钟");
+                    }
+                }
+
+                // 最后备用方案
+                if (!hasValidTime) {
+                    remainingTime = 120.0; // 默认2小时
+                    System.out.println("⚠ 没有有效时间信息，使用默认值: " + remainingTime + " 分钟");
+                }
+
+                System.out.println("最终剩余时间: " + remainingTime + " 分钟");
+
+            } catch (Exception e) {
+                System.err.println("计算剩余时间失败: " + e.getMessage());
+                e.printStackTrace();
+                remainingTime = 120.0; // 默认值
+                hasValidTime = false;
+                isTimeExpired = false;
+            }
+
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecord", examRecord);
+            // 注意：不再返回paper对象，因为计算逻辑已经改变
+            result.put("totalQuestions", totalQuestions);
+            result.put("answeredCount", answeredCount);
+            result.put("unansweredCount", unansweredCount);
+            result.put("progressPercentage", Math.round(progressPercentage * 100.0) / 100.0);
+            result.put("remainingTime", remainingTime);
+            result.put("lastSaveTime", userAnswers.stream()
+                    .map(ua -> ua.getUpdateTime() != null ? ua.getUpdateTime() : ua.getCreateTime())
+                    .max(Date::compareTo)
+                    .orElse(examRecord.getStartTime()));
+
+            // 检查是否可以继续考试 - 只有在有有效时间信息且时间确实过期时才不允许恢复
+            boolean canResume = examRecord.getStatus() == null || examRecord.getStatus() == 0;
+            String reason = "";
+
+            if (canResume && hasValidTime && isTimeExpired) {
+                canResume = false;
+                reason = "考试时间已到，无法继续考试";
+                System.out.println("✗ 考试无法恢复: " + reason);
+            } else if (canResume) {
+                reason = "可以继续考试";
+                System.out.println("✓ 考试可以恢复: " + reason);
+            }
+
+            result.put("canResume", canResume);
+            result.put("reason", reason);
+
+            return Result.ok("获取考试恢复信息成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取考试恢复信息失败：" + e.getMessage());
+        }
+    }
+}

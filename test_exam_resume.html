@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>考试恢复功能测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        .result { background-color: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 3px; }
+        .error { background-color: #ffebee; color: #c62828; }
+        .success { background-color: #e8f5e9; color: #2e7d32; }
+        input, button { padding: 8px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>考试恢复功能测试</h1>
+
+    <div class="test-section">
+        <h3>测试 getExamResumeInfo API</h3>
+        <div>
+            <label>考试记录ID: </label>
+            <input type="number" id="examRecordId" placeholder="输入考试记录ID" value="1">
+            <button onclick="testGetExamResumeInfo()">测试</button>
+        </div>
+        <div id="resumeResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 checkExistingExam API</h3>
+        <div>
+            <label>考试安排ID: </label>
+            <input type="number" id="examArrangementId" placeholder="输入考试安排ID" value="1">
+            <button onclick="testCheckExistingExam()">测试</button>
+        </div>
+        <div id="existingResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>模拟JWT Token (用于测试)</h3>
+        <div>
+            <label>Token: </label>
+            <input type="text" id="token" placeholder="输入JWT Token" style="width: 400px;">
+        </div>
+    </div>
+
+    <script>
+        // 模拟的JWT Token，实际使用时需要从登录接口获取
+        const TEST_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.example";
+
+        function getHeaders() {
+            const token = document.getElementById('token').value || TEST_TOKEN;
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            };
+        }
+
+        async function testGetExamResumeInfo() {
+            const examRecordId = document.getElementById('examRecordId').value;
+            const resultDiv = document.getElementById('resumeResult');
+
+            try {
+                const response = await fetch(`http://127.0.0.1:8080/onlineExam/getExamResumeInfo?examRecordId=${examRecordId}`, {
+                    method: 'GET',
+                    headers: getHeaders()
+                });
+
+                const data = await response.json();
+
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result ' + (data.code === 0 ? 'success' : 'error');
+
+                resultDiv.innerHTML = `
+                    <h4>getExamResumeInfo 响应结果:</h4>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                    <p><strong>关键检查点:</strong></p>
+                    <ul>
+                        <li>code: ${data.code} ${data.code === 0 ? '✓' : '✗'}</li>
+                        <li>canResume: ${data.data?.canResume !== undefined ? data.data.canResume : '未定义'} ${data.data?.canResume ? '✓' : '✗'}</li>
+                        <li>remainingTime: ${data.data?.remainingTime || '未定义'} 分钟</li>
+                        <li>reason: ${data.data?.reason || '无'}</li>
+                    </ul>
+                `;
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<h4>请求失败:</h4><p>${error.message}</p>`;
+            }
+        }
+
+        async function testCheckExistingExam() {
+            const examArrangementId = document.getElementById('examArrangementId').value;
+            const resultDiv = document.getElementById('existingResult');
+
+            try {
+                const response = await fetch(`http://127.0.0.1:8080/onlineExam/checkExistingExam?examArrangementId=${examArrangementId}`, {
+                    method: 'GET',
+                    headers: getHeaders()
+                });
+
+                const data = await response.json();
+
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result ' + (data.code === 0 ? 'success' : 'error');
+
+                resultDiv.innerHTML = `
+                    <h4>checkExistingExam 响应结果:</h4>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                    <p><strong>关键检查点:</strong></p>
+                    <ul>
+                        <li>code: ${data.code} ${data.code === 0 ? '✓' : '✗'}</li>
+                        <li>有未完成考试: ${data.data !== null ? '是' : '否'}</li>
+                        <li>examRecordId: ${data.data?.examRecordId || '无'}</li>
+                    </ul>
+                `;
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `<h4>请求失败:</h4><p>${error.message}</p>`;
+            }
+        }
+    </script>
+</body>
+</html>

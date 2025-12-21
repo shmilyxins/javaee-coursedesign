@@ -18,5 +18,9 @@ public class Question {
     private Date updateTime;               // 更新时间
     private Integer creatorId;             // 创建者ID
     private Integer status;                // 状态 0-禁用 1-启用
+    private Integer score;                 // 题目分值
     private QuestionInfo questionInfo;     // 题目详细信息
+    private String answer;                 // 答案
+    private String options;                // 选项
+    private Boolean isMarked;              // 是否标记（前端使用）
 }

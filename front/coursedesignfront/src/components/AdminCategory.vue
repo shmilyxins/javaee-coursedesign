@@ -382,7 +382,7 @@ function getData() {
   loading.value = true
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/category/categoryListByPage',
+    url: 'http://127.0.0.1:8087/category/categoryListByPage',
     params: {
       pageSize: pageSize.value,
       pageNum: currentPage.value
@@ -421,7 +421,7 @@ function getCategoriesWithQuestions() {
   loading.value = true
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/category/getAllCategoriesWithQuestions'
+    url: 'http://127.0.0.1:8087/category/getAllCategoriesWithQuestions'
   }).then(res => {
     // 这里可以处理返回的数据，如果需要在前端显示分类和题目的关联信息
     console.log('分类及其题目信息:', res.data.data)
@@ -443,7 +443,7 @@ function searchCategory() {
   loading.value = true
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/category/searchCategory',
+    url: 'http://127.0.0.1:8087/category/searchCategory',
     params: { keyword: searchKeyword.value }
   }).then(res => {
     if (res.data && res.data.code === 0) {
@@ -535,7 +535,7 @@ function saveCategory() {
       
       request({
         method: 'get',
-        url: `http://127.0.0.1:8080/category/${url}`,
+        url: `http://127.0.0.1:8087/category/${url}`,
         params: params
       }).then(res => {
         ElMessage.success(isAdd.value ? '添加分类成功' : '更新分类成功')
@@ -558,7 +558,7 @@ function deleteCategory(id) {
   }).then(() => {
     request({
       method: 'get',
-      url: 'http://127.0.0.1:8080/category/deleteCategory',
+      url: 'http://127.0.0.1:8087/category/deleteCategory',
       params: { id }
     }).then(res => {
       ElMessage.success('删除成功')
@@ -640,7 +640,7 @@ function getQuestionsByCategory(subject) {
   // 获取所有题目，不分页，确保能获取到最新添加的题目
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/questionListByPage',
+    url: 'http://127.0.0.1:8087/questionListByPage',
     params: {
       pageSize: 1000, // 获取所有题目
       pageNum: 1
@@ -670,7 +670,7 @@ function searchQuestionsInCategory() {
   questionLoading.value = true
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/searchQuestion',
+    url: 'http://127.0.0.1:8087/searchQuestion',
     params: { keyword: questionSearchKeyword.value }
   }).then(res => {
     // 过滤出属于当前分类的题目
@@ -805,7 +805,7 @@ function saveQuestion() {
       
       request({
         method: 'get',
-        url: `http://127.0.0.1:8080/${url}`,
+        url: `http://127.0.0.1:8087/${url}`,
         params: params
       }).then(res => {
         ElMessage.success(isAddQuestion.value ? '添加题目成功' : '更新题目成功')
@@ -830,7 +830,7 @@ function deleteQuestionFromCategory(id) {
   }).then(() => {
     request({
       method: 'get',
-      url: 'http://127.0.0.1:8080/deleteQuestionById',
+      url: 'http://127.0.0.1:8087/deleteQuestionById',
       params: { id }
     }).then(res => {
       ElMessage.success('删除成功')

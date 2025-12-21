@@ -16,4 +16,5 @@ public interface UserAnswerMapper {
     List<UserAnswer> findUserAnswersByExamRecordId(Integer examRecordId);
     List<UserAnswer> findUserAnswersByQuestionId(Integer questionId);
     List<UserAnswer> findAllUserAnswers();
+    UserAnswer findUserAnswer(Integer examRecordId, Integer questionId);
 }

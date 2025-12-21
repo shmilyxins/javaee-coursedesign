@@ -15,7 +15,10 @@ public class ExamRecord {
     private String paperName;              // 试卷名称
     private Integer examType;              // 考试类型 1-正式考试 2-模拟考试
     private Integer totalScore;            // 总分
-    private Integer userScore;             // 用户得分
+    private Integer score;                 // 用户得分（统一用score字段）
+    private Integer userScore;             // 用户得分（兼容字段）
+    private Integer examArrangementId;     // 考试安排ID
+    private Integer totalTime;             // 考试总时长（分钟）
     private Integer questionCount;         // 题目总数
     private Integer correctCount;          // 正确题目数
     private Date startTime;                // 开始时间

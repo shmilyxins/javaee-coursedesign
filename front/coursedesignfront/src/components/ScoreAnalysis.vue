@@ -95,7 +95,7 @@
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
 		axios({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
+			url: 'http://127.0.0.1:8087/examRecord/findExamRecordsByUserId',
 			params: {
 				userId: userId
 			}

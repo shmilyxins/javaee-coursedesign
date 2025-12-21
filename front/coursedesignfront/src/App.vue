@@ -3,7 +3,7 @@ import Top from './components/Top.vue'
 import Bottom from './components/Bottom.vue'
 import Left from './components/Left.vue'
 import Right from './components/Right.vue'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 
 const router = useRouter()
@@ -11,6 +11,12 @@ const route = useRoute()
 
 // 控制移动端侧边栏显示
 const isLeftShow = ref(true)
+
+// 检测是否是考试页面 - 实现全屏专注模式
+const isExamPage = computed(() => {
+  // 检查路由路径是否包含考试相关路径
+  return route.path.startsWith('/user/exam/')
+})
 
 // 路由守卫 - 检查用户是否已登录
 router.beforeEach((to, from, next) => {
@@ -84,36 +90,44 @@ router.afterEach((to, from) => {
 
 <template>
   <div class="app-container">
-    <!-- 顶部导航栏 - 固定在顶部 -->
-    <Top class="top-bar" v-if="$route.path !== '/login'" />
-    
-    <!-- 中间内容区 - 自适应填充剩余空间 -->
-    <div class="main-content" v-if="$route.path !== '/login'">
-      <!-- 移动端侧边栏切换按钮 -->
-      <el-button 
-        icon="Menu" 
-        class="toggle-btn" 
-        @click="isLeftShow = !isLeftShow"
-      ></el-button>
-
-      <!-- 左侧边栏 - 响应式显示 -->
-      <div class="left-container" :class="{ 'left-hide': !isLeftShow }">
-        <Left />
-      </div>
-
-      <!-- 主内容区域 - 自适应宽度，支持滚动 -->
-      <div class="router-container">
-        <router-view />
-      </div>
-    </div>
-    
-    <!-- 登录页面不需要显示顶部和侧边栏 -->
-    <div v-else class="login-wrapper">
+    <!-- 考试页面全屏模式 - 不显示任何导航栏 -->
+    <div v-if="isExamPage" class="exam-fullscreen">
       <router-view />
     </div>
 
-    <!-- 底部信息栏 -->
-    <Bottom class="bottom-bar" v-if="$route.path !== '/login'" />
+    <!-- 普通页面模式 - 显示完整布局 -->
+    <template v-else>
+      <!-- 顶部导航栏 - 固定在顶部 -->
+      <Top class="top-bar" v-if="$route.path !== '/login'" />
+
+      <!-- 中间内容区 - 自适应填充剩余空间 -->
+      <div class="main-content" v-if="$route.path !== '/login'">
+        <!-- 移动端侧边栏切换按钮 -->
+        <el-button
+          icon="Menu"
+          class="toggle-btn"
+          @click="isLeftShow = !isLeftShow"
+        ></el-button>
+
+        <!-- 左侧边栏 - 响应式显示 -->
+        <div class="left-container" :class="{ 'left-hide': !isLeftShow }">
+          <Left />
+        </div>
+
+        <!-- 主内容区域 - 自适应宽度，支持滚动 -->
+        <div class="router-container">
+          <router-view />
+        </div>
+      </div>
+
+      <!-- 登录页面不需要显示顶部和侧边栏 -->
+      <div v-else class="login-wrapper">
+        <router-view />
+      </div>
+
+      <!-- 底部信息栏 -->
+      <Bottom class="bottom-bar" v-if="$route.path !== '/login'" />
+    </template>
   </div>
 </template>
 
@@ -126,6 +140,15 @@ router.afterEach((to, from) => {
   margin: 0;
   padding: 0;
   font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* 考试页面全屏模式 - 完全隐藏所有导航元素 */
+.exam-fullscreen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 /* 顶部导航栏 */

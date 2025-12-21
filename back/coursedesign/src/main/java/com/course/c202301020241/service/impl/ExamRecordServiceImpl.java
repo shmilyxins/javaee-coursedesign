@@ -48,4 +48,9 @@ public class ExamRecordServiceImpl implements ExamRecordService {
     public List<ExamRecord> findAllExamRecords() {
         return examRecordMapper.findAllExamRecords();
     }
+
+    @Override
+    public List<ExamRecord> findExamRecordsByUserIdAndExamId(Integer userId, Integer examArrangementId) {
+        return examRecordMapper.findExamRecordsByUserIdAndExamId(userId, examArrangementId);
+    }
 }

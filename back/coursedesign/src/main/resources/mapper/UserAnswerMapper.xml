@@ -81,7 +81,33 @@
         WHERE ua.exam_record_id = #{examRecordId}
         ORDER BY ua.id
     </select>
-    
+
+    <select id="findUserAnswer" resultMap="userAnswerMap">
+        SELECT
+            ua.id,
+            ua.exam_record_id,
+            ua.question_id,
+            ua.user_answer,
+            ua.correct_answer,
+            ua.is_correct,
+            ua.score,
+            ua.question_score,
+            ua.create_time,
+            ua.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            er.id AS er_id,
+            er.user_id AS er_user_id,
+            er.paper_id AS er_paper_id
+        FROM user_answer ua
+        LEFT JOIN question q ON ua.question_id = q.id
+        LEFT JOIN exam_record er ON ua.exam_record_id = er.id
+        WHERE ua.exam_record_id = #{examRecordId} AND ua.question_id = #{questionId}
+        ORDER BY ua.id
+        LIMIT 1
+    </select>
+
     <select id="findUserAnswersByQuestionId" parameterType="integer" resultMap="userAnswerMap">
         SELECT 
             ua.id,

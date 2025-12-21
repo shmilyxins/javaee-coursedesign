@@ -145,7 +145,46 @@
             #{id}
         </foreach>
     </select>
-    
+
+    <select id="findQuestionsByPaperId" parameterType="integer" resultMap="questionMap">
+        SELECT
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer,
+            qi.analysis,
+            pq.score AS pq_score,
+            qi.answer AS answer,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        LEFT JOIN paper_question pq ON q.id = pq.question_id
+        WHERE pq.paper_id = #{paperId}
+        ORDER BY pq.id
+    </select>
+
     <resultMap id="questionMap" type="Question">
         <id property="id" column="id"/>
         <result property="content" column="content"/>
@@ -157,6 +196,9 @@
         <result property="updateTime" column="update_time"/>
         <result property="creatorId" column="creator_id"/>
         <result property="status" column="status"/>
+        <result property="score" column="pq_score"/>
+        <result property="answer" column="answer"/>
+        <result property="options" column="options"/>
         <association property="questionInfo" javaType="QuestionInfo">
             <id property="id" column="qi_id"/>
             <result property="questionId" column="question_id"/>

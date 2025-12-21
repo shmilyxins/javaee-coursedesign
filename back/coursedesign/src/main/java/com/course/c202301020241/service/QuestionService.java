@@ -22,4 +22,5 @@ public interface QuestionService {
     
     int deleteQuestionById(Integer id);
     public PageInfo<Question> getAllQuestionByPage(int pageNum , int pageSize);
+    List<Question> findQuestionsByPaperId(Integer paperId);
 }

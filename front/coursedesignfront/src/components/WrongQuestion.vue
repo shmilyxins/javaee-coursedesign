@@ -140,7 +140,7 @@
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
+			url: 'http://127.0.0.1:8087/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
 			params: {
 				userId: userId,
 				recordType: 1 // 错题类型
@@ -201,7 +201,7 @@
 		}).then(() => {
 			request({
 				method: 'get',
-				url: 'http://127.0.0.1:8080/userQuestionRecord/deleteUserQuestionRecordById',
+				url: 'http://127.0.0.1:8087/userQuestionRecord/deleteUserQuestionRecordById',
 				params: { id: row.id }
 			}).then(res => {
 				ElMessage.success('移除成功')

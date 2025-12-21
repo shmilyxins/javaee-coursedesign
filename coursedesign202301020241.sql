@@ -11,7 +11,7 @@
  Target Server Version : 80025 (8.0.25)
  File Encoding         : 65001
 
- Date: 16/12/2025 21:27:09
+ Date: 21/12/2025 16:54:44
 */
 
 SET NAMES utf8mb4;
@@ -108,7 +108,7 @@ CREATE TABLE `exam_arrangement`  (
 -- Records of exam_arrangement
 -- ----------------------------
 INSERT INTO `exam_arrangement` VALUES (2, '中药学专项练习', 2, 0, '实验楼102', '2025-11-01 13:00:00', '2025-11-01 15:00:00', 120, 12, '2025-11-11 16:09:28', '2025-11-22 21:39:57');
-INSERT INTO `exam_arrangement` VALUES (3, '2025中医药知识测试', 1, 0, '立德楼2407机房', '2025-11-24 08:00:00', '2025-11-24 10:00:00', 120, 12, '2025-11-22 21:47:09', '2025-11-22 21:47:09');
+INSERT INTO `exam_arrangement` VALUES (3, '2025中医药知识测试', 1, 1, '立德楼2407机房', '2025-12-21 08:00:00', '2025-12-25 10:00:00', 44760, 9999, '2025-11-22 21:47:09', '2025-12-21 16:52:42');
 
 -- ----------------------------
 -- Table structure for exam_record
@@ -130,22 +130,25 @@ CREATE TABLE `exam_record`  (
   `status` int NULL DEFAULT 0 COMMENT 'Status 0-Unfinished 1-Completed 2-Graded',
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `exam_arrangement_id` int NULL DEFAULT NULL COMMENT '考试安排ID',
+  `total_time` int NULL DEFAULT NULL COMMENT '考试总时长(分钟)',
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_exam_type`(`exam_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 8 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 9 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_record
 -- ----------------------------
-INSERT INTO `exam_record` VALUES (1, 2, 1, '中医药基础知识测试卷', 1, 100, 85, 12, 10, '2025-11-01 09:00:00', '2025-11-01 09:55:00', 3300, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13');
-INSERT INTO `exam_record` VALUES (2, 3, 1, '中医药基础知识测试卷', 1, 100, 92, 12, 11, '2025-11-01 09:05:00', '2025-11-01 09:58:00', 3180, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13');
-INSERT INTO `exam_record` VALUES (3, 4, 1, '中医药基础知识测试卷', 1, 100, 78, 12, 9, '2025-11-01 09:10:00', '2025-11-01 10:00:00', 3000, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13');
-INSERT INTO `exam_record` VALUES (4, 2, 2, '中药学专项练习卷', 2, 100, 95, 10, 9, '2025-11-02 14:00:00', '2025-11-02 14:40:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13');
-INSERT INTO `exam_record` VALUES (5, 5, 2, '中药学专项练习卷', 2, 100, 87, 10, 8, '2025-11-02 14:15:00', '2025-11-02 14:55:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 10:31:20');
-INSERT INTO `exam_record` VALUES (7, 1, 1, 'ew', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-11-23 18:27:05', '2025-11-23 18:27:05');
+INSERT INTO `exam_record` VALUES (1, 2, 1, '中医药基础知识测试卷', 1, 100, 85, 12, 10, '2025-11-01 09:00:00', '2025-11-01 09:55:00', 3300, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13', NULL, NULL);
+INSERT INTO `exam_record` VALUES (2, 3, 1, '中医药基础知识测试卷', 1, 100, 92, 12, 11, '2025-11-01 09:05:00', '2025-11-01 09:58:00', 3180, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13', NULL, NULL);
+INSERT INTO `exam_record` VALUES (3, 4, 1, '中医药基础知识测试卷', 1, 100, 78, 12, 9, '2025-11-01 09:10:00', '2025-11-01 10:00:00', 3000, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13', NULL, NULL);
+INSERT INTO `exam_record` VALUES (4, 2, 2, '中药学专项练习卷', 2, 100, 95, 10, 9, '2025-11-02 14:00:00', '2025-11-02 14:40:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 00:10:13', NULL, NULL);
+INSERT INTO `exam_record` VALUES (5, 5, 2, '中药学专项练习卷', 2, 100, 87, 10, 8, '2025-11-02 14:15:00', '2025-11-02 14:55:00', 2400, 2, '2025-11-23 00:10:13', '2025-11-23 10:31:20', NULL, NULL);
+INSERT INTO `exam_record` VALUES (7, 1, 1, 'ew', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2025-11-23 18:27:05', '2025-11-23 18:27:05', NULL, NULL);
+INSERT INTO `exam_record` VALUES (8, 10, 1, '中医药基础知识测试卷', 1, 100, NULL, 0, 0, '2025-12-21 16:34:11', NULL, 0, 0, '2025-12-21 16:34:12', '2025-12-21 16:34:12', 3, 44760);
 
 -- ----------------------------
 -- Table structure for favorite_questions
@@ -632,7 +635,7 @@ CREATE TABLE `user_answer`  (
   INDEX `idx_exam_record_id`(`exam_record_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
   INDEX `idx_is_correct`(`is_correct` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 27 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user_answer
@@ -661,6 +664,8 @@ INSERT INTO `user_answer` VALUES (21, 2, 9, 'A', 'A', 1, 10, 10, '2025-11-23 00:
 INSERT INTO `user_answer` VALUES (22, 2, 10, 'ABCD', 'ABCD', 1, 10, 10, '2025-11-23 00:54:47', '2025-11-23 00:54:47');
 INSERT INTO `user_answer` VALUES (23, 2, 11, 'A', 'A', 1, 10, 10, '2025-11-23 00:54:47', '2025-11-23 00:54:47');
 INSERT INTO `user_answer` VALUES (24, 2, 12, 'D', 'D', 1, 10, 10, '2025-11-23 00:54:47', '2025-11-23 00:54:47');
+INSERT INTO `user_answer` VALUES (25, 8, 1, 'A', NULL, NULL, NULL, NULL, '2025-12-21 16:34:28', '2025-12-21 16:54:52');
+INSERT INTO `user_answer` VALUES (26, 8, 40, 'A', NULL, NULL, NULL, NULL, '2025-12-21 16:34:29', '2025-12-21 16:54:52');
 
 -- ----------------------------
 -- Table structure for user_info

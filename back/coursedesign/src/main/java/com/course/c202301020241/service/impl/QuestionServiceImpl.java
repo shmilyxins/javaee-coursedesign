@@ -78,4 +78,9 @@ public class QuestionServiceImpl implements QuestionService {
         List<Question> questionList = questionMapper.findAllQuestions();
         return PageInfo.of(questionList);
     }
+
+    @Override
+    public List<Question> findQuestionsByPaperId(Integer paperId) {
+        return questionMapper.findQuestionsByPaperId(paperId);
+    }
 }

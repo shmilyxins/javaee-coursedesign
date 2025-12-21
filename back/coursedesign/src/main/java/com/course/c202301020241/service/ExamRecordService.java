@@ -11,4 +11,5 @@ public interface ExamRecordService {
     List<ExamRecord> findExamRecordsByUserId(Integer userId);
     List<ExamRecord> findExamRecordsByUserIdAndType(Integer userId, Integer examType);
     List<ExamRecord> findAllExamRecords();
+    List<ExamRecord> findExamRecordsByUserIdAndExamId(Integer userId, Integer examArrangementId);
 }

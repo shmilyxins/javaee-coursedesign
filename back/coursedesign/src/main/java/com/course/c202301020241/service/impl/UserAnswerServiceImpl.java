@@ -58,4 +58,9 @@ public class UserAnswerServiceImpl implements UserAnswerService {
     public List<UserAnswer> findAllUserAnswers() {
         return userAnswerMapper.findAllUserAnswers();
     }
+
+    @Override
+    public UserAnswer findUserAnswer(Integer examRecordId, Integer questionId) {
+        return userAnswerMapper.findUserAnswer(examRecordId, questionId);
+    }
 }

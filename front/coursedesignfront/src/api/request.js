@@ -17,7 +17,7 @@ request.interceptors.request.use(
     const token = localStorage.getItem('jwtToken');
 
     if (token) {
-      // 如果存在令牌，添加到请求头
+      // 如果存在令牌，只使用标准的Authorization请求头
       config.headers.Authorization = `Bearer ${token}`;
       console.log('添加JWT令牌到请求头:', token.substring(0, 20) + '...');
     }
@@ -85,7 +85,7 @@ async function refreshToken() {
     const currentToken = localStorage.getItem('jwtToken');
     if (!currentToken) return;
 
-    const response = await request.post('http://127.0.0.1:8080/refreshToken', { token: currentToken });
+    const response = await request.post('/refreshToken', { token: currentToken });
     const newToken = response.data.token;
 
     if (newToken) {

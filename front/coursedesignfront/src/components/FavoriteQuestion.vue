@@ -135,7 +135,7 @@
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
 		axios({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
+			url: 'http://127.0.0.1:8087/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
 			params: {
 				userId: userId,
 				recordType: 2 // 收藏类型
@@ -196,7 +196,7 @@
 		}).then(() => {
 			axios({
 				method: 'get',
-				url: 'http://127.0.0.1:8080/userQuestionRecord/deleteUserQuestionRecordById',
+				url: 'http://127.0.0.1:8087/userQuestionRecord/deleteUserQuestionRecordById',
 				params: { id: row.id }
 			}).then(res => {
 				ElMessage.success('取消收藏成功')
