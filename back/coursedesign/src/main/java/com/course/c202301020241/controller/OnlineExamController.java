@@ -61,7 +61,7 @@ public class OnlineExamController {
     /**
      * 检查现有考试记录
      */
-    @RequestMapping(value = "checkExistingExam", method = RequestMethod.GET)
+    @RequestMapping("checkExistingExam")
     public Result checkExistingExam(Integer examArrangementId, HttpServletRequest request) {
         try {
             // 从JWT令牌中获取用户信息
@@ -124,7 +124,7 @@ public class OnlineExamController {
     /**
      * 开始考试
      */
-    @RequestMapping(value = "startExam", method = RequestMethod.POST)
+    @RequestMapping("startExam")
     public Result startExam(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
         Integer examArrangementId = null;
         if (requestData != null && requestData.containsKey("examArrangementId")) {
@@ -257,7 +257,7 @@ public class OnlineExamController {
     /**
      * 获取考试题目
      */
-    @RequestMapping(value = "getExamQuestions", method = RequestMethod.GET)
+    @RequestMapping("getExamQuestions")
     public Result getExamQuestions(Integer examRecordId, HttpServletRequest request) {
         try {
             // 验证用户身份
@@ -520,7 +520,7 @@ public class OnlineExamController {
     /**
      * 保存考试答案
      */
-    @RequestMapping(value = "saveAnswer", method = RequestMethod.POST)
+    @RequestMapping("saveAnswer")
     public Result saveAnswer(Integer examRecordId, Integer questionId, String answer, HttpServletRequest request) {
         try {
             // 添加调试日志
@@ -639,7 +639,7 @@ public class OnlineExamController {
     /**
      * 提交考试
      */
-    @RequestMapping(value = "submitExam", method = RequestMethod.POST)
+    @RequestMapping("submitExam")
     public Result submitExam(Integer examRecordId, HttpServletRequest request) {
         try {
             // 验证用户身份
@@ -778,7 +778,7 @@ public class OnlineExamController {
     /**
      * 获取考试状态和剩余时间
      */
-    @RequestMapping(value = "getExamStatus", method = RequestMethod.GET)
+    @RequestMapping("getExamStatus")
     public Result getExamStatus(Integer examRecordId, HttpServletRequest request) {
         try {
             // 验证用户身份
@@ -824,7 +824,7 @@ public class OnlineExamController {
     /**
      * 批量保存考试进度（用于自动保存）
      */
-    @RequestMapping(value = "saveExamProgress", method = RequestMethod.POST)
+    @RequestMapping("saveExamProgress")
     public Result saveExamProgress(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
         try {
             // 验证用户身份
@@ -975,7 +975,7 @@ public class OnlineExamController {
     /**
      * 获取考试恢复信息
      */
-    @RequestMapping(value = "getExamResumeInfo", method = RequestMethod.GET)
+    @RequestMapping("getExamResumeInfo")
     public Result getExamResumeInfo(Integer examRecordId, HttpServletRequest request) {
         try {
             // 验证用户身份

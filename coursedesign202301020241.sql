@@ -11,7 +11,7 @@
  Target Server Version : 80025 (8.0.25)
  File Encoding         : 65001
 
- Date: 21/12/2025 17:48:59
+ Date: 21/12/2025 19:53:33
 */
 
 SET NAMES utf8mb4;
@@ -170,7 +170,7 @@ CREATE TABLE `exam_arrangement`  (
 -- ----------------------------
 -- Records of exam_arrangement
 -- ----------------------------
-INSERT INTO `exam_arrangement` VALUES (1, '2025年中医药基础知识期末考试', 1, 1, '立德楼2407机房', '2025-12-21 09:00:00', '2025-12-21 11:00:00', 120, 9999, '2025-12-01 08:00:00', '2025-12-21 16:52:42');
+INSERT INTO `exam_arrangement` VALUES (1, '2025年中医药基础知识期末考试', 1, 1, '立德楼2407机房', '2025-12-21 09:00:00', '2025-12-25 11:00:00', 120, 9999, '2025-12-01 08:00:00', '2025-12-21 19:52:43');
 INSERT INTO `exam_arrangement` VALUES (2, '中药学专业水平测试', 2, 1, '实验楼302教室', '2025-12-22 14:00:00', '2025-12-22 15:30:00', 90, 9999, '2025-12-02 09:00:00', '2025-12-21 16:52:42');
 INSERT INTO `exam_arrangement` VALUES (3, '方剂学专题考试', 3, 0, '文华楼201教室', '2025-12-23 10:00:00', '2025-12-23 12:00:00', 120, 9999, '2025-12-03 10:00:00', '2025-12-21 16:52:42');
 INSERT INTO `exam_arrangement` VALUES (4, '中医基础理论摸底测试', 4, 2, '网络考试平台', '2025-11-25 09:00:00', '2025-11-25 11:00:00', 120, 9999, '2025-11-20 14:00:00', '2025-12-21 16:52:42');
@@ -218,7 +218,7 @@ CREATE TABLE `exam_record`  (
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_exam_type`(`exam_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 31 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 32 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_record
@@ -253,6 +253,7 @@ INSERT INTO `exam_record` VALUES (27, 2, 5, '中医诊断学测试卷', 3, 100, 
 INSERT INTO `exam_record` VALUES (28, 3, 6, '针灸学基础卷', 3, 100, 0, 15, 0, '2025-12-24 09:15:00', NULL, 0, 0, '2025-12-24 09:15:00', '2025-12-24 09:15:00', 6, 150);
 INSERT INTO `exam_record` VALUES (29, 4, 7, '中医内科学卷', 3, 100, 0, 15, 0, '2025-12-25 14:20:00', NULL, 0, 0, '2025-12-25 14:20:00', '2025-12-25 14:20:00', 7, 180);
 INSERT INTO `exam_record` VALUES (30, 5, 8, '中药药理学卷', 3, 100, 0, 10, 0, '2025-11-20 10:10:00', NULL, 0, 0, '2025-11-20 10:10:00', '2025-11-20 10:10:00', 8, 60);
+INSERT INTO `exam_record` VALUES (31, 10, 1, '中医药基础知识测试卷', 1, 100, NULL, 0, 0, '2025-12-21 19:52:53', NULL, 0, 0, '2025-12-21 19:52:53', '2025-12-21 19:52:53', 1, 5880);
 
 -- ----------------------------
 -- Table structure for favorite_questions
