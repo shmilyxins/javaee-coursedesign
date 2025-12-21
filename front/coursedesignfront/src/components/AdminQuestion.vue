@@ -197,7 +197,7 @@
 	
 	const questionList = ref([])
 	const total = ref(0)
-	const pageSize = ref(5)
+	const pageSize = ref(10)
 	const currentPage = ref(1)
 	const loading = ref(false)
 	

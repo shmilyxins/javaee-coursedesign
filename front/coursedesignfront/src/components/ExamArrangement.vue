@@ -186,7 +186,7 @@ const examArrangementList = ref([])
 const paperList = ref([])
 const loading = ref(false)
 const total = ref(0)
-const pageSize = ref(5)
+const pageSize = ref(10)
 const currentPage = ref(1)
 
 // 搜索相关

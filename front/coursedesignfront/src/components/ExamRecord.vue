@@ -34,7 +34,7 @@
         <el-table-column label="头像" width="100" align="center">
           <template #default="scope">
             <img 
-              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8087/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
+              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8080/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
               alt="头像"
               class="avatar-img"
               @error="handleImageError($event)"
@@ -255,7 +255,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
-import axios from 'axios'
+import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Plus } from '@element-plus/icons-vue'
 
@@ -265,7 +265,7 @@ const router = useRouter()
 const userList = ref([])
 const loading = ref(false)
 const total = ref(0)
-const pageSize = ref(5)  // 设置页面大小为5，与考试记录一致
+const pageSize = ref(10)  // 修改页面大小为10
 const currentPage = ref(1)
 
 // 搜索相关
@@ -355,9 +355,9 @@ const examRecordRules = {
 // 获取用户列表数据（包含考试记录）
 function getData() {
   loading.value = true
-  axios({
+  request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/getAllUserWithExamRecords',
+    url: 'http://127.0.0.1:8080/getAllUserWithExamRecords',
     params: {
       pageSize: pageSize.value,
       pageNum: currentPage.value
@@ -398,9 +398,9 @@ function searchExamRecord() {
   }
   
   loading.value = true
-  axios({
+  request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/user/searchUserWithExamRecords',
+    url: 'http://127.0.0.1:8080/user/searchUserWithExamRecords',
     params: { 
       keyword: searchKeyword.value
     }
@@ -631,9 +631,9 @@ function saveExamRecord() {
             status: examRecordForm.value.status
           }
 
-      axios({
+      request({
         method: 'get',
-        url: `http://127.0.0.1:8087/examRecord/${url}`,
+        url: `http://127.0.0.1:8080/examRecord/${url}`,
         params: params
       }).then(res => {
         if (res.data.code === 0) {
@@ -661,9 +661,9 @@ function getExamRecordsByUserId() {
   if (!currentUser.value || !currentUser.value.id) return
 
   examRecordLoading.value = true
-  axios({
+  request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/examRecord/findExamRecordsByUserId',
+    url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
     params: {
       userId: currentUser.value.id,
       pageSize: examRecordPageSize.value,
@@ -721,9 +721,9 @@ function deleteExamRecord(recordId) {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    axios({
+    request({
       method: 'get',
-      url: 'http://127.0.0.1:8087/examRecord/deleteExamRecordById',
+      url: 'http://127.0.0.1:8080/examRecord/deleteExamRecordById',
       params: { id: recordId }
     }).then(res => {
       if (res.data.code === 0) {

@@ -35,7 +35,7 @@
         <el-table-column label="头像" width="100" align="center">
           <template #default="scope">
             <img 
-              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8087/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
+              :src="scope.row.userInfo && scope.row.userInfo.avatar ? 'http://127.0.0.1:8080/' + scope.row.userInfo.avatar : 'https://via.placeholder.com/50'" 
               alt="头像"
               class="avatar-img"
               @error="handleImageError($event)"
@@ -226,7 +226,7 @@ import { Edit, Delete, Search, View } from '@element-plus/icons-vue'
 const scoreList = ref([])
 const loading = ref(false)
 const total = ref(0)
-const pageSize = ref(5)
+const pageSize = ref(10)
 const currentPage = ref(1)
 const examArrangements = ref([]) // 考试安排列表
 
@@ -283,7 +283,7 @@ function loadScores() {
   
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/score/getUserWithGradeByPage',
+    url: 'http://127.0.0.1:8080/score/getUserWithGradeByPage',
     params: {
       pageNum: currentPage.value,
       pageSize: pageSize.value,
@@ -326,7 +326,7 @@ function loadScores() {
 function loadExamArrangements() {
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/examArrangement/getAllExamArrangements'
+    url: 'http://127.0.0.1:8080/examArrangement/getAllExamArrangements'
   }).then(res => {
     if (res.data.code === 0) {
       examArrangements.value = res.data.examArrangements || []
@@ -422,7 +422,7 @@ function deleteScoreItem(row) {
     // 调用后端接口删除成绩
     request({
       method: 'get',
-      url: 'http://127.0.0.1:8087/score/deleteScore',
+      url: 'http://127.0.0.1:8080/score/deleteScore',
       params: { id: row.id }
     }).then(res => {
       if (res.data.code === 0) {
@@ -474,8 +474,8 @@ function saveScoreItem() {
     
     const method = isEditing.value ? 'get' : 'get'
     const url = isEditing.value 
-      ? 'http://127.0.0.1:8087/score/updateScore' 
-      : 'http://127.0.0.1:8087/score/addScore'
+      ? 'http://127.0.0.1:8080/score/updateScore' 
+      : 'http://127.0.0.1:8080/score/addScore'
     
     request({
       method: method,
@@ -515,7 +515,7 @@ function fetchUserScoreReport(userId) {
   loading.value = true
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8087/score/getUserScoresByUserId',
+    url: 'http://127.0.0.1:8080/score/getUserScoresByUserId',
     params: { userId: userId }
   }).then(res => {
     if (res.data.code === 0) {

@@ -266,7 +266,7 @@
 	const paperList = ref([])
 	const loading = ref(false)
 	const total = ref(0)
-	const pageSize = ref(5)
+	const pageSize = ref(10)
 	const currentPage = ref(1)
 
 	// 搜索相关
@@ -338,7 +338,7 @@
 		loading.value = true
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/paper/getPapersByPage',
+			url: 'http://127.0.0.1:8080/paper/getPapersByPage',
 			params: {
 				pageNum: currentPage.value,
 				pageSize: pageSize.value
@@ -368,7 +368,7 @@
 		loading.value = true
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/paper/searchPapersByPage',
+			url: 'http://127.0.0.1:8080/paper/searchPapersByPage',
 			params: {
 				name: searchKeyword.value,
 				pageNum: currentPage.value,
@@ -481,7 +481,7 @@
 
 				request({
 					method: 'get',
-					url: `http://127.0.0.1:8087/paper/${url}`,
+					url: `http://127.0.0.1:8080/paper/${url}`,
 					params: params
 				}).then(res => {
 					if (res.data.code === 0) {
@@ -509,7 +509,7 @@
 		}).then(() => {
 			request({
 				method: 'get',
-				url: 'http://127.0.0.1:8087/paper/deletePaper',
+				url: 'http://127.0.0.1:8080/paper/deletePaper',
 				params: {
 					id
 				}
@@ -550,7 +550,7 @@
 	function getAvailableQuestions() {
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/questionListByPage',
+			url: 'http://127.0.0.1:8080/questionListByPage',
 			params: {
 				pageSize: 1000, // 获取所有题目
 				pageNum: 1
@@ -571,7 +571,7 @@
 	function getPaperQuestions() {
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/paper/getPaperWithQuestionsById',
+			url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
 			params: {
 				id: currentPaperId.value
 			}
@@ -596,7 +596,7 @@
 
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/searchQuestion',
+			url: 'http://127.0.0.1:8080/searchQuestion',
 			params: {
 				keyword: questionSearchKeyword.value
 			}
@@ -633,7 +633,7 @@
 		// 更新题目分数
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/paper/updateQuestionScoreInPaper',
+			url: 'http://127.0.0.1:8080/paper/updateQuestionScoreInPaper',
 			params: {
 				paperId: currentPaperId.value,
 				questionId: question.id,
@@ -656,7 +656,7 @@
 		// 更新题目排序
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/paper/updateQuestionSortInPaper',
+			url: 'http://127.0.0.1:8080/paper/updateQuestionSortInPaper',
 			params: {
 				paperId: currentPaperId.value,
 				questionId: question.id,
@@ -701,7 +701,7 @@
 		selectedAvailableQuestions.value.forEach((question, index) => {
 			request({
 				method: 'get',
-				url: 'http://127.0.0.1:8087/paper/addQuestionToPaper',
+				url: 'http://127.0.0.1:8080/paper/addQuestionToPaper',
 				params: {
 					paperId: currentPaperId.value,
 					questionId: question.id,
@@ -758,7 +758,7 @@
 		selectedPaperQuestions.value.forEach(question => {
 			request({
 				method: 'get',
-				url: 'http://127.0.0.1:8087/paper/removeQuestionFromPaper',
+				url: 'http://127.0.0.1:8080/paper/removeQuestionFromPaper',
 				params: {
 					paperId: currentPaperId.value,
 					questionId: question.id
@@ -812,7 +812,7 @@
 		// 调用后端API保存试卷题目
 		request({
 			method: 'post',
-			url: 'http://127.0.0.1:8087/paper/savePaperQuestions',
+			url: 'http://127.0.0.1:8080/paper/savePaperQuestions',
 			data: {
 				paperId: currentPaperId.value,
 				paperQuestions: paperQuestionsData

@@ -19684,3 +19684,1109 @@ Caused by: java.lang.ClassNotFoundException: Cannot find class: ExamArrangement
 2025-12-21 17:16:25 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
 2025-12-21 17:16:25 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=考试进度保存成功, code=0, data={updatedCount=5, savedCount=5, totalCount=10, timestamp=Sun Dec 21 17:16 (truncated)...]
 2025-12-21 17:16:25 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:16:54 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - POST "/onlineExam/saveExamProgress", parameters={}
+2025-12-21 17:16:54 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.OnlineExamController#saveExamProgress(Map, HttpServletRequest)
+2025-12-21 17:16:54 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [{examRecordId=31, answers={1=A, 2=A,B, 3=1, 4=B, 5=B, 6=B,A, 7=1, 8=B, 9=1, 10=A}}]
+2025-12-21 17:16:57 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:16:57 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=考试进度保存成功, code=0, data={updatedCount=10, savedCount=0, totalCount=10, timestamp=Sun Dec 21 17:1 (truncated)...]
+2025-12-21 17:16:57 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:00 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/onlineExam/getExamQuestions?examRecordId=31", parameters={masked}
+2025-12-21 17:17:00 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.OnlineExamController#getExamQuestions(Integer, HttpServletRequest)
+2025-12-21 17:17:17 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:17 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取考试题目成功, code=0, data={examRecord=ExamRecord(id=31, userId=10, paperId=1, paperName=中医药基础知识测试卷 (truncated)...]
+2025-12-21 17:17:18 [http-nio-8080-exec-9] DEBUG o.s.w.s.handler.DisconnectedClient - Looks like the client has gone away: org.springframework.web.context.request.async.AsyncRequestNotUsableException: ServletOutputStream failed to write: java.io.IOException: 你的主机中的软件中止了一个已建立的连接。 (For a full stack trace, set the log category 'org.apache.commons.logging.LogAdapter$Slf4jLocationAwareLog@4f3eba30' to TRACE level.)
+2025-12-21 17:17:18 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:24 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - POST "/onlineExam/saveExamProgress", parameters={}
+2025-12-21 17:17:24 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.OnlineExamController#saveExamProgress(Map, HttpServletRequest)
+2025-12-21 17:17:24 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [{examRecordId=31, answers={1=A, 2=A,B, 3=1, 4=B, 5=B, 6=B,A, 7=1, 8=B, 9=1, 10=A}}]
+2025-12-21 17:17:27 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:27 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=考试进度保存成功, code=0, data={updatedCount=10, savedCount=0, totalCount=10, timestamp=Sun Dec 21 17:1 (truncated)...]
+2025-12-21 17:17:27 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:30 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - POST "/onlineExam/saveExamProgress", parameters={}
+2025-12-21 17:17:30 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.OnlineExamController#saveExamProgress(Map, HttpServletRequest)
+2025-12-21 17:17:30 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [{examRecordId=31, answers={1=A, 2=A,B, 3=1, 4=B, 5=B, 6=B,A, 7=1, 8=B, 9=1, 10=A}}]
+2025-12-21 17:17:33 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:33 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=考试进度保存成功, code=0, data={updatedCount=10, savedCount=0, totalCount=10, timestamp=Sun Dec 21 17:1 (truncated)...]
+2025-12-21 17:17:33 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:33 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:17:33 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:17:33 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:17:33 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:17:34 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:34 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:34 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:17:34 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:17:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:17:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:17:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:17:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:17:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:17:47 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:17:47 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:17:47 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:18:12 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:18:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:18:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:18:12 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:18:12 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:18:17 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:18:17 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:18:17 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:18:17 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:18:17 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:18:23 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAvailableExams?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:18:23 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAvailableExams(Integer, Integer)
+2025-12-21 17:18:23 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:18:23 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=12, pageSize=10, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, pape (truncated)...]
+2025-12-21 17:18:23 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:18:34 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=admin&password=admin123&role=0", parameters={masked}
+2025-12-21 17:18:34 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-21 17:18:35 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:18:35 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, expiresIn=3599868, code=0, tokenType=Bearer, user=User(id=9999, username=admin, password= (truncated)...]
+2025-12-21 17:18:35 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:18:35 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:18:35 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:18:35 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:19:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:19:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:19:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:19:12 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:19:12 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:19:13 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:19:13 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=50, p (truncated)...]
+2025-12-21 17:19:13 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:19:20 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:19:20 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:19:20 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:19:20 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=50, p (truncated)...]
+2025-12-21 17:19:20 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:19:48 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:19:48 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-21 17:19:48 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-21 17:19:48 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-21 17:19:49 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:19:49 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=20, pageSize=5, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, paper (truncated)...]
+2025-12-21 17:19:49 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:19:49 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:19:49 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=13, name=中医妇科学卷, description=妇科常见病如月经不调、带下病、胎产疾病等的辨证论治, type= (truncated)...]
+2025-12-21 17:19:49 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:20:24 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:20:24 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:20:24 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:39 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:21:39 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:39 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:40 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:21:40 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:21:40 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:21:40 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:21:40 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:21:40 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:21:40 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:21:41 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:21:41 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:21:41 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:21:41 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:41 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:21:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:21:41 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:21:41 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:41 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:41 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:21:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:21:41 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:22:42 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:22:42 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:22:42 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-21 17:22:47 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:22:47 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:22:47 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-21 17:24:12 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:24:12 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:24:12 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=2&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:24:12 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:24:13 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:13 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:24:13 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=3, username=wangwu, password=user123, email (truncated)...]
+2025-12-21 17:24:13 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:13 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:24:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:24:13 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:13 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:13 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:15 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:24:15 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:24:16 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:16 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=50, p (truncated)...]
+2025-12-21 17:24:16 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:22 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:24:22 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-21 17:24:24 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:24 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=20, p (truncated)...]
+2025-12-21 17:24:24 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:28 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:24:28 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-21 17:24:30 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:30 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=25, pageSize=5, list=[Paper(id=16, name=中医骨伤科学卷, description=骨折、脱位 (truncated)...]
+2025-12-21 17:24:30 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:32 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:24:32 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-21 17:24:32 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-21 17:24:32 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-21 17:24:32 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:32 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=13, name=中医妇科学卷, description=妇科常见病如月经不调、带下病、胎产疾病等的辨证论治, type= (truncated)...]
+2025-12-21 17:24:32 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:33 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:33 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=20, pageSize=5, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, paper (truncated)...]
+2025-12-21 17:24:33 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:34 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:24:34 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-21 17:24:41 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:24:41 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-21 17:24:41 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:41 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:24:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:24:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:24:41 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:41 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:41 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:41 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:24:41 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:24:41 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:41 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:41 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:41 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:24:46 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=10&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:24:46 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:24:46 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-21 17:24:53 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=3&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:24:53 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:24:53 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 401 UNAUTHORIZED
+2025-12-21 17:25:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:25:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-21 17:25:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-21 17:25:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-21 17:25:06 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:06 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=13, name=中医妇科学卷, description=妇科常见病如月经不调、带下病、胎产疾病等的辨证论治, type= (truncated)...]
+2025-12-21 17:25:06 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:06 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=20, pageSize=5, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, paper (truncated)...]
+2025-12-21 17:25:06 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:06 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:10 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:25:10 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-21 17:25:10 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:10 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=25, pageSize=5, list=[Paper(id=16, name=中医骨伤科学卷, description=骨折、脱位 (truncated)...]
+2025-12-21 17:25:10 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:22 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=1000&pageNum=1", parameters={masked}
+2025-12-21 17:25:22 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:25:22 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPaperWithQuestionsById?id=20", parameters={masked}
+2025-12-21 17:25:22 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPaperWithQuestionsById(Integer)
+2025-12-21 17:25:22 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:22 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, paperWithQuestions=PaperWithQuestions(id=20, name=医古文卷, description=古代医籍文献的阅读理 (truncated)...]
+2025-12-21 17:25:22 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:22 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:22 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=1000, size=50, startRow=1, endRow=50, total= (truncated)...]
+2025-12-21 17:25:22 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:31 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/addQuestionToPaper?paperId=20&questionId=11&score=1&sort=1", parameters={masked}
+2025-12-21 17:25:31 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/addQuestionToPaper?paperId=20&questionId=1&score=1&sort=2", parameters={masked}
+2025-12-21 17:25:31 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#addQuestionToPaper(Integer, Integer, Integer, Integer)
+2025-12-21 17:25:31 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#addQuestionToPaper(Integer, Integer, Integer, Integer)
+2025-12-21 17:25:31 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/addQuestionToPaper?paperId=20&questionId=2&score=1&sort=3", parameters={masked}
+2025-12-21 17:25:31 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#addQuestionToPaper(Integer, Integer, Integer, Integer)
+2025-12-21 17:25:32 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:32 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=添加题目成功, code=0}]
+2025-12-21 17:25:32 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:32 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:32 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=添加题目成功, code=0}]
+2025-12-21 17:25:32 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:32 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:32 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=添加题目成功, code=0}]
+2025-12-21 17:25:32 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:32 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPaperWithQuestionsById?id=20", parameters={masked}
+2025-12-21 17:25:32 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPaperWithQuestionsById(Integer)
+2025-12-21 17:25:32 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:32 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, paperWithQuestions=PaperWithQuestions(id=20, name=医古文卷, description=古代医籍文献的阅读理 (truncated)...]
+2025-12-21 17:25:32 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - POST "/paper/savePaperQuestions", parameters={}
+2025-12-21 17:25:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#savePaperQuestions(Map)
+2025-12-21 17:25:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Read "application/json;charset=UTF-8" to [{paperId=20, paperQuestions=[{questionId=11, score=1, sort=1}, {questionId=1, score=1, sort=2}, {que (truncated)...]
+2025-12-21 17:25:35 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:35 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=保存试卷题目成功, code=0}]
+2025-12-21 17:25:35 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:37 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=1000&pageNum=1", parameters={masked}
+2025-12-21 17:25:37 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPaperWithQuestionsById?id=20", parameters={masked}
+2025-12-21 17:25:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:25:37 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPaperWithQuestionsById(Integer)
+2025-12-21 17:25:37 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:37 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, paperWithQuestions=PaperWithQuestions(id=20, name=医古文卷, description=古代医籍文献的阅读理 (truncated)...]
+2025-12-21 17:25:37 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=1000, size=50, startRow=1, endRow=50, total= (truncated)...]
+2025-12-21 17:25:37 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:45 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:25:45 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:25:45 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:25:45 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:25:46 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:46 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:25:46 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:46 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:25:46 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:25:46 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:25:46 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:25:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:25:46 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:46 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:46 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:46 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:25:46 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:46 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:46 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:50 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=2&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:25:50 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:25:50 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:25:50 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:25:51 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:51 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:25:51 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:51 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:51 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=3, username=wangwu, password=user123, email (truncated)...]
+2025-12-21 17:25:51 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:51 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:25:51 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:51 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:25:51 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:51 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:51 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:25:52 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:25:52 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:25:52 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:52 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:25:52 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:52 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:25:52 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:52 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:52 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:25:52 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:52 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:25:52 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:52 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:25:57 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=10", parameters={masked}
+2025-12-21 17:25:57 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:25:57 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:25:57 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=10, username=hry, password=null, email=ad@wde, phone=15896365245, (truncated)...]
+2025-12-21 17:25:57 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:01 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:26:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:01 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:26:01 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:03 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=14", parameters={masked}
+2025-12-21 17:26:03 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:03 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:03 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=14, username=bvbn, password=null, email=996@dff, phone=1457584968 (truncated)...]
+2025-12-21 17:26:03 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=10", parameters={masked}
+2025-12-21 17:26:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=10, username=hry, password=null, email=ad@wde, phone=15896365245, (truncated)...]
+2025-12-21 17:26:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:07 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=5", parameters={masked}
+2025-12-21 17:26:07 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:07 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:07 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=5, username=retet, password=null, email=sad@adaaa, phone=12541412 (truncated)...]
+2025-12-21 17:26:07 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:10 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=1", parameters={masked}
+2025-12-21 17:26:10 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:10 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:10 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=1, username=zhangsan, password=null, email=zhangsan@example.com,  (truncated)...]
+2025-12-21 17:26:10 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:12 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:26:12 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:12 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:12 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:26:12 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:15 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=2&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:26:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:26:15 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:26:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:26:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:26:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:15 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:15 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=3, username=wangwu, password=user123, email (truncated)...]
+2025-12-21 17:26:15 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:26:16 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:16 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:26:16 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:16 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:17 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=3", parameters={masked}
+2025-12-21 17:26:17 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:17 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:17 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=3, username=wangwu, password=null, email=wangwu@example.com, phon (truncated)...]
+2025-12-21 17:26:17 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:19 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=4", parameters={masked}
+2025-12-21 17:26:19 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:26:19 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:19 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=4, username=zhaoliu, password=null, email=zhaoliu@example.com, ph (truncated)...]
+2025-12-21 17:26:19 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:44 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:26:44 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:26:45 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:26:45 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:26:45 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:45 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:26:45 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:26:45 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:26:45 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:26:45 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:26:45 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:26:45 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:33 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:28:33 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:33 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:33 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:28:33 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:28:33 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:28:33 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:28:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:28:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:28:34 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:28:34 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:28:34 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:28:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:28:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:34 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:28:34 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:34 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:28:34 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:28:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:28:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:28:43 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:28:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:28:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:28:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:28:43 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:28:43 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:28:43 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:28:43 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:28:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:42 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:30:42 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:42 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:42 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:30:42 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:30:42 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:30:42 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:30:43 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:30:43 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:30:43 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:30:43 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:30:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:30:43 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:30:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:30:43 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:30:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:43 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:30:43 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:43 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:52 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:30:52 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-21 17:30:53 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:30:53 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=7, pa (truncated)...]
+2025-12-21 17:30:53 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:53 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:30:53 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:53 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:30:53 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:53 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:30:53 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:53 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:30:53 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:53 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:30:53 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:30:53 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:53 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:53 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:53 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:53 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:55 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:30:55 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:30:55 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:30:55 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=50, p (truncated)...]
+2025-12-21 17:30:55 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:30:57 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:30:57 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-21 17:30:57 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:30:57 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=20, p (truncated)...]
+2025-12-21 17:30:57 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:31:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-21 17:31:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=25, pageSize=5, list=[Paper(id=16, name=中医骨伤科学卷, description=骨折、脱位 (truncated)...]
+2025-12-21 17:31:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:03 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:31:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-21 17:31:03 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-21 17:31:03 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-21 17:31:03 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:03 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=13, name=中医妇科学卷, description=妇科常见病如月经不调、带下病、胎产疾病等的辨证论治, type= (truncated)...]
+2025-12-21 17:31:03 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:03 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=20, pageSize=5, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, paper (truncated)...]
+2025-12-21 17:31:03 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:06 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:06 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-21 17:31:07 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:07 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-21 17:31:07 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:07 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:31:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:31:07 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:07 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:31:07 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:07 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:07 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:31:07 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:07 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:07 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:07 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:07 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:10 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=10&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:10 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:31:10 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:10 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=1, list=[ExamRecord(id=31, userId=10, paperId=1, paperName=中医药基础知识 (truncated)...]
+2025-12-21 17:31:10 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:15 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=3&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:15 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:31:15 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:15 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=6, list=[ExamRecord(id=23, userId=3, paperId=20, paperName=医古文卷, e (truncated)...]
+2025-12-21 17:31:15 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:29 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=2&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:29 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:31:29 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:29 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=6, list=[ExamRecord(id=22, userId=2, paperId=19, paperName=中药化学卷,  (truncated)...]
+2025-12-21 17:31:29 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:32 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=3&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:31:33 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:33 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=6, list=[ExamRecord(id=23, userId=3, paperId=20, paperName=医古文卷, e (truncated)...]
+2025-12-21 17:31:33 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:38 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=5&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:31:38 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:31:38 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:38 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=6, list=[ExamRecord(id=20, userId=5, paperId=17, paperName=中医眼科学卷, (truncated)...]
+2025-12-21 17:31:38 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:45 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=2", parameters={masked}
+2025-12-21 17:31:45 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-21 17:31:46 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:46 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=1, username=zhangsan, password=user123, email=zh (truncated)...]
+2025-12-21 17:31:46 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:46 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:31:46 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:31:46 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:46 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:46 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:46 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:31:48 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:31:48 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:31:48 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:48 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:31:48 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:48 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:31:48 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:48 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:48 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:48 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:31:48 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:48 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:31:48 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:48 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:51 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=14", parameters={masked}
+2025-12-21 17:31:51 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:31:51 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:51 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=14, username=bvbn, password=null, email=996@dff, phone=1457584968 (truncated)...]
+2025-12-21 17:31:51 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:31:55 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:31:55 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:31:55 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:31:55 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:31:55 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:32:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-21 17:32:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:32:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-21 17:32:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:05 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:32:05 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:32:05 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:32:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:05 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:32:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:05 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:05 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:32:20 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:32:20 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:32:20 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:32:20 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:32:20 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:32:20 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:32:20 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:20 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:20 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:20 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:20 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:32:20 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:32:20 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:20 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:32:23 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=10", parameters={masked}
+2025-12-21 17:32:23 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:32:24 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:32:24 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=10, username=hry, password=null, email=ad@wde, phone=15896365245, (truncated)...]
+2025-12-21 17:32:24 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:36 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:41:36 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:41:36 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:36 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:41:36 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:42 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:41:42 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:42 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:42 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:41:42 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:41:42 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:41:42 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:41:43 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:43 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:41:43 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:43 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:41:43 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:41:43 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:43 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:41:43 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:41:43 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:41:43 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:43 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:41:43 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:41:43 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:43 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=10", parameters={masked}
+2025-12-21 17:41:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:41:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:46 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=10, username=hry, password=null, email=ad@wde, phone=15896365245, (truncated)...]
+2025-12-21 17:41:46 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:49 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=5", parameters={masked}
+2025-12-21 17:41:49 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:41:49 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:49 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=5, username=retet, password=null, email=sad@adaaa, phone=12541412 (truncated)...]
+2025-12-21 17:41:49 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:41:56 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:41:56 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:41:57 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:41:57 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:41:57 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:42:02 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=1", parameters={masked}
+2025-12-21 17:42:02 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:42:02 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:42:02 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=1, username=zhangsan, password=null, email=zhangsan@example.com,  (truncated)...]
+2025-12-21 17:42:02 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:33 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=admin&password=admin123&role=0", parameters={masked}
+2025-12-21 17:49:33 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-21 17:49:34 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:34 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, expiresIn=3599685, code=0, tokenType=Bearer, user=User(id=9999, username=admin, password= (truncated)...]
+2025-12-21 17:49:34 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:35 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:49:35 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:35 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:37 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:49:37 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-21 17:49:38 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:38 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=7, pa (truncated)...]
+2025-12-21 17:49:38 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:38 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:49:38 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:38 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:49:38 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:38 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:49:38 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:38 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:49:38 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:38 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:49:38 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:38 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:38 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:38 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:38 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:38 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:40 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:49:40 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:49:40 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:40 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=50, p (truncated)...]
+2025-12-21 17:49:40 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:41 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/category/categoryListByPage?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:49:41 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionCategoryController#categoryListByPage(int, int)
+2025-12-21 17:49:41 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:41 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=5, size=5, startRow=1, endRow=5, total=20, p (truncated)...]
+2025-12-21 17:49:41 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:49:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-21 17:49:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:43 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=25, pageSize=5, list=[Paper(id=16, name=中医骨伤科学卷, description=骨折、脱位 (truncated)...]
+2025-12-21 17:49:43 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:45 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getAllPapers", parameters={}
+2025-12-21 17:49:45 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getAllPapers()
+2025-12-21 17:49:45 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getExamArrangementsByPage?pageNum=1&pageSize=5", parameters={masked}
+2025-12-21 17:49:45 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getExamArrangementsByPage(Integer, Integer)
+2025-12-21 17:49:46 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:46 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, papers=[Paper(id=13, name=中医妇科学卷, description=妇科常见病如月经不调、带下病、胎产疾病等的辨证论治, type= (truncated)...]
+2025-12-21 17:49:46 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:46 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:46 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=20, pageSize=5, list=[ExamArrangement(id=20, name=古医籍阅读理解考试, paper (truncated)...]
+2025-12-21 17:49:46 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:47 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getAllUserWithExamRecords?pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:49:47 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getAllUserWithExamRecords(Integer, Integer)
+2025-12-21 17:49:47 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:47 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, users={total=7, list=[User(id=14, username=bvbn, password=123456, email=996@df (truncated)...]
+2025-12-21 17:49:47 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:47 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:49:47 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:47 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:49:47 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:49:47 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:47 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:49:47 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:47 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:47 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:47 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:54 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examRecord/findExamRecordsByUserId?userId=5&pageSize=5&pageNum=1", parameters={masked}
+2025-12-21 17:49:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamRecordController#findExamRecordsByUserId(Integer, Integer, Integer)
+2025-12-21 17:49:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:54 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=6, list=[ExamRecord(id=20, userId=5, paperId=17, paperName=中医眼科学卷, (truncated)...]
+2025-12-21 17:49:54 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:49:57 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:49:57 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:49:57 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:57 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:49:57 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:49:57 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:49:57 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:57 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:57 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:57 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:57 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:49:57 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:49:57 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:49:57 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:50:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=10", parameters={masked}
+2025-12-21 17:50:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:50:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:50:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=10, username=hry, password=null, email=ad@wde, phone=15896365245, (truncated)...]
+2025-12-21 17:50:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:50:04 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=2", parameters={masked}
+2025-12-21 17:50:04 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:50:04 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:50:04 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=2, username=lisi, password=null, email=lisi@example.com, phone=13 (truncated)...]
+2025-12-21 17:50:04 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:50:08 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserScoresByUserId?userId=5", parameters={masked}
+2025-12-21 17:50:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserScoresByUserId(Integer)
+2025-12-21 17:50:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:50:08 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=User(id=5, username=retet, password=null, email=sad@adaaa, phone=12541412 (truncated)...]
+2025-12-21 17:50:08 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:22 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:22 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:22 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:22 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:51:22 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:51:22 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:51:22 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:51:22 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:22 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:51:22 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:22 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:22 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:51:22 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:22 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:51:22 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:22 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:51:22 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:22 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:51:22 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:22 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:51:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:23 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:23 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:23 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:23 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:23 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:23 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:23 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:34 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:51:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:51:34 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:51:34 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:51:35 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:35 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:51:35 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:35 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:51:35 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:51:35 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:35 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:51:35 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:35 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:35 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:35 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:51:35 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:35 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:51:35 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:35 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:35 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:46 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:46 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:47 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:51:47 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=5&username=&examName=", parameters={masked}
+2025-12-21 17:51:47 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:51:47 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:47 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:51:47 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:47 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:51:47 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=5, list=[User(id=14, username=bvbn, password=123456, email=9 (truncated)...]
+2025-12-21 17:51:47 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:47 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:47 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:47 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:47 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:47 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:51:47 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:48 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:48 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:48 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:48 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:48 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:51:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:51:59 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:51:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:52:00 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=10&username=&examName=", parameters={masked}
+2025-12-21 17:52:00 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:52:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:00 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:52:00 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:00 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=10, list=[User(id=14, username=bvbn, password=123456, email= (truncated)...]
+2025-12-21 17:52:00 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:52:00 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:00 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:00 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:12 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:12 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:12 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:52:13 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=10&username=&examName=", parameters={masked}
+2025-12-21 17:52:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:52:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:13 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:52:13 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:13 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=10, list=[User(id=14, username=bvbn, password=123456, email= (truncated)...]
+2025-12-21 17:52:13 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:52:13 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:13 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:13 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:26 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:26 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:26 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:26 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:52:26 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:52:26 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=10&username=&examName=", parameters={masked}
+2025-12-21 17:52:26 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:52:26 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:26 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:52:26 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:27 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=10, list=[User(id=14, username=bvbn, password=123456, email= (truncated)...]
+2025-12-21 17:52:27 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:52:27 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:27 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:27 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:39 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/1dac02b0-0a97-4f35-823d-ac0d755c3d4f289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:39 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:39 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:39 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:52:39 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:52:39 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=10&username=&examName=", parameters={masked}
+2025-12-21 17:52:39 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:52:39 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:39 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:52:39 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:52:40 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=10, list=[User(id=14, username=bvbn, password=123456, email= (truncated)...]
+2025-12-21 17:52:40 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:52:40 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:52:40 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:52:40 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/userListByPage?pageSize=10&pageNum=1", parameters={masked}
+2025-12-21 17:54:04 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#personListByPage(int, int)
+2025-12-21 17:54:04 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:54:04 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=10, size=7, startRow=1, endRow=7, total=7, p (truncated)...]
+2025-12-21 17:54:04 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:54:04 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:04 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:04 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:09 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/questionListByPage?pageSize=10&pageNum=1", parameters={masked}
+2025-12-21 17:54:09 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.QuestionController#questionListByPage(int, int)
+2025-12-21 17:54:09 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:54:09 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data=PageInfo{pageNum=1, pageSize=10, size=10, startRow=1, endRow=10, total=50 (truncated)...]
+2025-12-21 17:54:09 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:12 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/paper/getPapersByPage?pageNum=1&pageSize=10", parameters={masked}
+2025-12-21 17:54:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.PaperController#getPapersByPage(Integer, Integer)
+2025-12-21 17:54:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:54:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, code=0, data={total=25, pageSize=10, list=[Paper(id=20, name=医古文卷, description=古代医籍文献的 (truncated)...]
+2025-12-21 17:54:12 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:14 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/examArrangement/getAllExamArrangements", parameters={}
+2025-12-21 17:54:14 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ExamArrangementController#getAllExamArrangements()
+2025-12-21 17:54:14 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/score/getUserWithGradeByPage?pageNum=1&pageSize=10&username=&examName=", parameters={masked}
+2025-12-21 17:54:14 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.ScoreController#getUserWithGradeByPage(Integer, Integer, String, String)
+2025-12-21 17:54:14 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:54:15 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, examArrangements=[ExamArrangement(id=20, name=古医籍阅读理解考试, paperId=20, status=1, examPla (truncated)...]
+2025-12-21 17:54:15 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-21 17:54:15 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=success, total=7, code=0, pageSize=10, list=[User(id=14, username=bvbn, password=123456, email= (truncated)...]
+2025-12-21 17:54:15 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/e7799698-734a-4842-a1dd-ab771d68b3a8e5f1eb86-dac1-487b-bbad-850b5b5eb7a9_AI%E7%9C%8B%E5%9B%BE.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/abf830fa-6ee7-446e-8869-a1c4af1bffb1289a8c7092e333c5f2bc99822cbc14fe.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/2f70957d-6351-4834-8915-3932a29e212200be283988b9686a4ec359c833d26d9e.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/84bb2781-fd84-48bd-8180-b3a9bb1f00df%E5%BE%AE%E4%BF%A1%E5%9B%BE%E7%89%87_20250924190304_3836_16.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/9c2351e3-6b8d-4ae1-b37f-44047e06105d404312a26de5af6713e779843022267b.jpg", parameters={}
+2025-12-21 17:54:15 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-21 17:54:15 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-21 17:54:15 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK

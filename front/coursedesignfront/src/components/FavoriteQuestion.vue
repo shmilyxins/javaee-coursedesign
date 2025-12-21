@@ -114,7 +114,7 @@
 
 <script setup>
 	import { ref, onMounted } from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
 	onMounted(() => {
@@ -133,9 +133,9 @@
 	// 获取收藏题目列表
 	function getFavoriteQuestions() {
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
-		axios({
+		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
+			url: 'http://127.0.0.1:8080/userQuestionRecord/findUserQuestionRecordsByUserIdAndType',
 			params: {
 				userId: userId,
 				recordType: 2 // 收藏类型
@@ -194,9 +194,9 @@
 			cancelButtonText: '取消',
 			type: 'warning',
 		}).then(() => {
-			axios({
+			request({
 				method: 'get',
-				url: 'http://127.0.0.1:8087/userQuestionRecord/deleteUserQuestionRecordById',
+				url: 'http://127.0.0.1:8080/userQuestionRecord/deleteUserQuestionRecordById',
 				params: { id: row.id }
 			}).then(res => {
 				ElMessage.success('取消收藏成功')

@@ -109,7 +109,7 @@
 <script setup>
 import { ref, onMounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import axios from 'axios'
+import request from '../api/request.js'
 import { ElMessage } from 'element-plus'
 
 const route = useRoute()
@@ -157,7 +157,7 @@ function getExamRecordDetail() {
   }
   
   loading.value = true
-  axios({
+  request({
     method: 'get',
     url: `http://127.0.0.1:8080/examRecord/findExamRecordById?id=${recordId}`
   }).then(res => {
@@ -208,7 +208,7 @@ function preloadQuestionContents() {
   }
   
   // 批量获取题目内容
-  axios({
+  request({
     method: 'get',
     url: 'http://127.0.0.1:8080/findQuestionsByIds',
     params: { ids: validQuestionIds.join(',') }
@@ -243,7 +243,7 @@ function getQuestionContent(questionId) {
   }
   
   // 如果缓存中没有，从后端获取
-  axios({
+  request({
     method: 'get',
     url: `http://127.0.0.1:8080/findQuestionById?id=${questionId}`
   }).then(res => {

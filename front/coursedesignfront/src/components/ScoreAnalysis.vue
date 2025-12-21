@@ -74,7 +74,7 @@
 
 <script setup>
 	import { ref, onMounted, nextTick } from 'vue'
-	import axios from 'axios'
+	import request from '../api/request.js'
 	import { ElMessage } from 'element-plus'
 	import * as echarts from 'echarts'
 	
@@ -93,9 +93,9 @@
 	// 获取考试记录
 	function getExamRecords() {
 		const userId = localStorage.getItem('userId') || 1 // 默认用户ID为1
-		axios({
+		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8087/examRecord/findExamRecordsByUserId',
+			url: 'http://127.0.0.1:8080/examRecord/findExamRecordsByUserId',
 			params: {
 				userId: userId
 			}

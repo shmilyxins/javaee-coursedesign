@@ -91,8 +91,7 @@
 
 <script setup>
 	import { ref, onMounted, nextTick } from 'vue'
-	import axios from 'axios'
-	import { ElMessage } from 'element-plus'
+		import { ElMessage } from 'element-plus'
 	import { User, Document, Tickets, TrendCharts } from '@element-plus/icons-vue'
 	import * as echarts from 'echarts'
 	

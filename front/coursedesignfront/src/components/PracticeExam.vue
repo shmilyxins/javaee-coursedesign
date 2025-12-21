@@ -144,8 +144,7 @@
 
 <script setup>
 	import { ref, reactive } from 'vue'
-	import axios from 'axios'
-	import { ElMessage } from 'element-plus'
+		import { ElMessage } from 'element-plus'
 	import { Document, Collection } from '@element-plus/icons-vue'
 	
 	const selectedMode = ref('')
