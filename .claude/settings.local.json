@@ -16,7 +16,9 @@
       "Bash(powershell:*)",
       "Bash(mvn clean compile:*)",
       "Bash(mysql:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(timeout:*)",
+      "Bash(time:*)"
     ]
   }
 }

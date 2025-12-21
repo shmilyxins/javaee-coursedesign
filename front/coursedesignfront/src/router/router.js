@@ -15,6 +15,7 @@ import AdminPaper from '../components/AdminPaper.vue';
 import Login from '../components/Login.vue';
 import UserDashboard from '../components/UserDashboard.vue';
 import WrongQuestion from '../components/WrongQuestion.vue';
+import WrongQuestionPractice from '../components/WrongQuestionPractice.vue';
 import FavoriteQuestion from '../components/FavoriteQuestion.vue';
 import PracticeExam from '../components/PracticeExam.vue';
 import ExamList from '../components/ExamList.vue';
@@ -84,6 +85,10 @@ const routes = [{
 			{
 				path: 'wrongQuestion',
 				component: WrongQuestion
+			},
+			{
+				path: 'wrongQuestionPractice',
+				component: WrongQuestionPractice
 			},
 			{
 				path: 'favoriteQuestion',

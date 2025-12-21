@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.WrongQuestionMapper">
+
+    <resultMap id="wrongQuestionMap" type="WrongQuestion">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="firstWrongTime" column="first_wrong_time"/>
+        <result property="lastWrongTime" column="last_wrong_time"/>
+        <result property="wrongCount" column="wrong_count"/>
+        <result property="correctedCount" column="corrected_count"/>
+        <result property="status" column="status"/>
+        <result property="note" column="note"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+        <association property="question" javaType="Question">
+            <id property="id" column="q_id"/>
+            <result property="content" column="q_content"/>
+            <result property="type" column="q_type"/>
+            <result property="subject" column="q_subject"/>
+            <result property="difficulty" column="q_difficulty"/>
+            <result property="answer" column="q_answer"/>
+            <result property="options" column="q_options"/>
+            <association property="questionInfo" javaType="QuestionInfo">
+                <id property="id" column="qi_id"/>
+                <result property="questionId" column="qi_question_id"/>
+                <result property="optionA" column="qi_option_a"/>
+                <result property="optionB" column="qi_option_b"/>
+                <result property="optionC" column="qi_option_c"/>
+                <result property="optionD" column="qi_option_d"/>
+                <result property="optionE" column="qi_option_e"/>
+                <result property="optionF" column="qi_option_f"/>
+                <result property="answer" column="qi_answer"/>
+                <result property="analysis" column="qi_analysis"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <!-- 根据用户ID查询错题列表（包含题目信息） -->
+    <select id="findWrongQuestionsByUserId" parameterType="integer" resultMap="wrongQuestionMap">
+        SELECT
+            wq.id,
+            wq.user_id,
+            wq.question_id,
+            wq.first_wrong_time,
+            wq.last_wrong_time,
+            wq.wrong_count,
+            wq.corrected_count,
+            wq.status,
+            wq.note,
+            wq.create_time,
+            wq.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            qi.answer AS q_answer,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS q_options,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM wrong_questions wq
+        LEFT JOIN question q ON wq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE wq.user_id = #{userId} AND wq.status != 0
+        ORDER BY wq.last_wrong_time DESC
+    </select>
+
+    <!-- 根据用户ID和题目ID查询错题记录 -->
+    <select id="findWrongQuestionByUserIdAndQuestionId" resultMap="wrongQuestionMap">
+        SELECT * FROM wrong_questions
+        WHERE user_id = #{userId} AND question_id = #{questionId}
+    </select>
+
+    <!-- 添加错题记录 -->
+    <insert id="addWrongQuestion" parameterType="WrongQuestion" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO wrong_questions (
+            user_id, question_id, first_wrong_time, last_wrong_time,
+            wrong_count, corrected_count, status, note, create_time, update_time
+        ) VALUES (
+            #{userId}, #{questionId}, #{firstWrongTime}, #{lastWrongTime},
+            #{wrongCount}, #{correctedCount}, #{status}, #{note}, NOW(), NOW()
+        )
+    </insert>
+
+    <!-- 更新错题记录 -->
+    <update id="updateWrongQuestion" parameterType="WrongQuestion">
+        UPDATE wrong_questions SET
+            last_wrong_time = #{lastWrongTime},
+            wrong_count = #{wrongCount},
+            corrected_count = #{correctedCount},
+            status = #{status},
+            note = #{note},
+            update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除错题记录 -->
+    <delete id="deleteWrongQuestion" parameterType="integer">
+        DELETE FROM wrong_questions WHERE id = #{id}
+    </delete>
+
+    <!-- 根据用户ID和状态查询错题数量 -->
+    <select id="countWrongQuestionsByUserIdAndStatus" resultType="integer">
+        SELECT COUNT(*) FROM wrong_questions
+        WHERE user_id = #{userId} AND status = #{status}
+    </select>
+
+    <!-- 根据用户ID和学科查询错题 -->
+    <select id="findWrongQuestionsByUserIdAndSubject" resultMap="wrongQuestionMap">
+        SELECT
+            wq.id,
+            wq.user_id,
+            wq.question_id,
+            wq.first_wrong_time,
+            wq.last_wrong_time,
+            wq.wrong_count,
+            wq.corrected_count,
+            wq.status,
+            wq.note,
+            wq.create_time,
+            wq.update_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            qi.answer AS q_answer,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS q_options,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM wrong_questions wq
+        LEFT JOIN question q ON wq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE wq.user_id = #{userId} AND wq.status != 0 AND q.subject = #{subject}
+        ORDER BY wq.last_wrong_time DESC
+    </select>
+
+    <!-- 标记错题为已掌握 -->
+    <update id="markAsMastered" parameterType="integer">
+        UPDATE wrong_questions SET status = 2, update_time = NOW() WHERE id = #{id}
+    </update>
+
+    <!-- 批量删除错题记录 -->
+    <delete id="deleteWrongQuestionsByUserIdAndQuestionIds">
+        DELETE FROM wrong_questions
+        WHERE user_id = #{userId} AND question_id IN
+        <foreach item="questionId" collection="questionIds" open="(" separator="," close=")">
+            #{questionId}
+        </foreach>
+    </delete>
+
+</mapper>

@@ -5,6 +5,7 @@ import com.course.c202301020241.model.ExamRecord;
 import com.course.c202301020241.model.Paper;
 import com.course.c202301020241.model.Question;
 import com.course.c202301020241.model.UserAnswer;
+import com.course.c202301020241.model.WrongQuestion;
 import com.course.c202301020241.service.*;
 import com.course.c202301020241.utils.Result;
 import com.course.c202301020241.utils.JwtUtils;
@@ -42,6 +43,9 @@ public class OnlineExamController {
 
     @Autowired
     private UserAnswerService userAnswerService;
+
+    @Autowired
+    private WrongQuestionService wrongQuestionService;
 
     @Autowired
     private JwtUtils jwtUtils;
@@ -705,7 +709,7 @@ public class OnlineExamController {
             List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
 
             // 计算得分
-            int totalScore = calculateExamScore(questions, userAnswers);
+            int totalScore = calculateExamScore(questions, userAnswers, userId);
 
             // 计算实际用时和题目数量
             Date currentTime = new Date();
@@ -805,7 +809,7 @@ public class OnlineExamController {
     /**
      * 计算考试得分
      */
-    private int calculateExamScore(List<Question> questions, List<UserAnswer> userAnswers) {
+    private int calculateExamScore(List<Question> questions, List<UserAnswer> userAnswers, Integer userId) {
         int totalScore = 0;
         int correctCount = 0;
         int answeredCount = 0;
@@ -862,6 +866,9 @@ public class OnlineExamController {
                     } else {
                         System.out.println("警告: 题目分值为null!");
                     }
+                } else {
+                    // 答错题目，自动添加到错题本
+                    addToWrongBook(userId, questionId);
                 }
             } else {
                 System.out.println("未答题");
@@ -1516,6 +1523,41 @@ public class OnlineExamController {
         } catch (Exception e) {
             e.printStackTrace();
             return Result.error("获取考试恢复信息失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 添加错题到错题本
+     */
+    private void addToWrongBook(Integer userId, Integer questionId) {
+        try {
+            System.out.println("=== 添加错题到错题本 ===");
+            System.out.println("用户ID: " + userId + ", 题目ID: " + questionId);
+
+            // 检查是否已经存在该错题记录
+            WrongQuestion existingWrongQuestion = wrongQuestionService.findWrongQuestionByUserIdAndQuestionId(userId, questionId);
+
+            if (existingWrongQuestion != null) {
+                // 如果已存在，增加错误次数
+                wrongQuestionService.incrementWrongCount(userId, questionId);
+                System.out.println("错题记录已存在，增加错误次数");
+            } else {
+                // 如果不存在，创建新的错题记录
+                WrongQuestion wrongQuestion = new WrongQuestion();
+                wrongQuestion.setUserId(userId);
+                wrongQuestion.setQuestionId(questionId);
+                wrongQuestion.setNote("考试中答错，已自动加入错题本");
+
+                int result = wrongQuestionService.addWrongQuestion(wrongQuestion);
+                if (result > 0) {
+                    System.out.println("成功添加错题到错题本");
+                } else {
+                    System.out.println("添加错题到错题本失败");
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("添加错题到错题本失败: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 }
