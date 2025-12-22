@@ -6,7 +6,7 @@
         <div class="left">
           <h3>错题练习</h3>
           <div class="progress-info">
-            <span>进度：{{ currentIndex + 1 }} / {{ totalQuestions }}</span>
+            <span>进度：{{ answeredQuestions }} / {{ totalQuestions }}</span>
             <el-progress
               :percentage="progressPercentage"
               :color="'#67C23A'"
@@ -192,6 +192,8 @@ const practiceComplete = ref(false)
 const correctCount = ref(0)
 const wrongCount = ref(0)
 const hasShownStartMessage = ref(false) // 防止重复显示开始练习消息
+const answeredQuestions = ref(0) // 已回答的题目数量
+const answeredQuestionsInSession = ref([]) // 本次练习中已答错的题目ID列表
 
 // 计算属性
 const currentQuestion = computed(() => {
@@ -203,7 +205,7 @@ const totalQuestions = computed(() => {
 })
 
 const progressPercentage = computed(() => {
-  return totalQuestions.value > 0 ? Math.round((currentIndex.value / totalQuestions.value) * 100) : 0
+  return totalQuestions.value > 0 ? Math.round((answeredQuestions.value / totalQuestions.value) * 100) : 0
 })
 
 const isSingleChoiceQuestion = computed(() => {
@@ -236,7 +238,9 @@ const resultDescription = computed(() => {
   if (isCorrect.value) {
     return '恭喜你答对了！这道题已经掌握了。'
   } else {
-    return `这道题你已经答错了${(currentQuestion.value?.wrongCount || 0) + 1}次，需要加强练习。`
+    // 显示实际的错误次数，答错时会在updateWrongCount中更新到后端
+    const currentWrongCount = currentQuestion.value?.wrongCount || 0
+    return `这道题你已经答错了${currentWrongCount}次，需要加强练习。`
   }
 })
 
@@ -244,22 +248,11 @@ const resultDescription = computed(() => {
 const hasAnalysisContent = computed(() => {
   if (!currentQuestion.value?.question) return false
 
-  // 直接检查 explanation 字段，与 getQuestionAnalysis 逻辑保持一致
-  if (currentQuestion.value.question.explanation) {
-    const content = currentQuestion.value.question.explanation.toString().trim()
+  // 只检查 questionInfo.analysis 字段
+  if (currentQuestion.value.question.questionInfo && currentQuestion.value.question.questionInfo.analysis) {
+    const content = currentQuestion.value.question.questionInfo.analysis.toString().trim()
     if (content && content !== '') {
       return true
-    }
-  }
-
-  // 检查其他可能的字段
-  const otherFields = ['analysis', '解析', 'explain', 'solution', 'reasoning', 'answerExplain', 'answerExplanation', 'analysisContent', 'detailAnalysis']
-  for (const field of otherFields) {
-    if (currentQuestion.value.question[field]) {
-      const content = currentQuestion.value.question[field].toString().trim()
-      if (content && content !== '') {
-        return true
-      }
     }
   }
 
@@ -284,6 +277,7 @@ const loadWrongQuestions = async () => {
       try {
         const questions = JSON.parse(practiceQuestions)
         wrongQuestions.value = questions.filter(q => q.question)
+        answeredQuestions.value = 0 // 重置已回答题目计数
 
         if (wrongQuestions.value.length > 0) {
           return
@@ -314,6 +308,7 @@ const loadWrongQuestions = async () => {
       wrongQuestions.value = response.data.data.list.filter(q =>
         q.question && q.status !== 2 // 过滤掉已掌握的题目
       )
+      answeredQuestions.value = 0 // 重置已回答题目计数
 
       if (wrongQuestions.value.length === 0) {
         ElMessage.info('没有需要练习的错题')
@@ -335,7 +330,7 @@ const handleAnswerChange = () => {
   showResult.value = false
 }
 
-const submitAnswer = () => {
+const submitAnswer = async () => {
   if (!currentQuestion.value) return
 
   const correctAnswer = currentQuestion.value.question.answer
@@ -364,14 +359,27 @@ const submitAnswer = () => {
   }
 
   isCorrect.value = compareAnswers(correctAnswer, userAnswerStr, currentQuestion.value.question.type)
-  showResult.value = true
+
+  // 增加已回答题目计数
+  if (!currentQuestion.value.hasBeenAnswered) {
+    answeredQuestions.value++
+    currentQuestion.value.hasBeenAnswered = true
+  }
 
   console.log('答案比较结果:', {
     正确: correctAnswer,
     用户: userAnswerStr,
     题目类型: currentQuestion.value.question.type,
-    是否正确: isCorrect.value
+    是否正确: isCorrect.value,
+    已回答题目数: answeredQuestions.value
   })
+
+  // 调试当前题目数据
+  console.log('=== 当前题目数据调试 ===')
+  console.log('currentQuestion.value:', currentQuestion.value)
+  console.log('currentQuestion.value.userId:', currentQuestion.value.userId)
+  console.log('currentQuestion.value.questionId:', currentQuestion.value.questionId)
+  console.log('=== 题目数据调试结束 ===')
 
   // 调试解析内容
   const analysisContent = getQuestionAnalysis(currentQuestion.value.question)
@@ -386,12 +394,21 @@ const submitAnswer = () => {
   if (isCorrect.value) {
     correctCount.value++
     // 更新改正次数
-    updateCorrectedCount(currentQuestion.value.id)
+    await updateCorrectedCount(currentQuestion.value.id)
   } else {
     wrongCount.value++
-    // 增加错误次数
-    updateWrongCount(currentQuestion.value.id)
+    // 先在本地更新错误次数，确保显示正确
+    if (!answeredQuestionsInSession.value.includes(currentQuestion.value.id)) {
+      answeredQuestionsInSession.value.push(currentQuestion.value.id)
+    }
+    // 立即更新本地显示的错误次数
+    currentQuestion.value.wrongCount = (currentQuestion.value.wrongCount || 0) + 1
+    // 异步更新到后端
+    await updateWrongCount(currentQuestion.value.id)
   }
+
+  // 最后显示结果，确保错误次数已经更新
+  showResult.value = true
 }
 
 const compareAnswers = (correct, user, questionType) => {
@@ -506,25 +523,48 @@ const removeFromWrongBook = async () => {
 
 const updateCorrectedCount = async (wrongQuestionId) => {
   try {
-    const wrongQ = wrongQuestions.value.find(q => q.id === wrongQuestionId)
-    if (wrongQ) {
-      await request({
-        method: 'post',
-        url: 'http://127.0.0.1:8080/wrongQuestion/incrementCorrectedCount',
-        data: {
-          userId: wrongQ.userId,
-          questionId: wrongQ.questionId
-        }
-      }).then(res => {
-        if (res.data.code === 0) {
-          console.log('更新改正次数成功')
-        } else {
-          console.error('更新改正次数失败:', res.data.msg)
-        }
-      }).catch(err => {
-        console.error('更新改正次数请求失败:', err)
-      })
+    // 根据错题记录ID找到对应的错题记录
+    const wrongQuestion = wrongQuestions.value.find(wq => wq.id === wrongQuestionId)
+
+    if (!wrongQuestion) {
+      console.error('未找到对应的错题记录')
+      return
     }
+
+    console.log('更新改正次数 - 数据检查:', {
+      wrongQuestionId: wrongQuestionId,
+      wrongQuestionData: {
+        id: wrongQuestion.id,
+        userId: wrongQuestion.userId,
+        questionId: wrongQuestion.questionId,
+        correctedCount: wrongQuestion.correctedCount
+      }
+    })
+
+    if (!wrongQuestion.userId || !wrongQuestion.questionId) {
+      console.error('userId或questionId为空，无法更新改正次数')
+      return
+    }
+
+    await request({
+      method: 'post',
+      url: 'http://127.0.0.1:8080/wrongQuestion/incrementCorrectedCount',
+      params: {
+        userId: wrongQuestion.userId,
+        questionId: wrongQuestion.questionId
+      }
+    }).then(res => {
+      if (res.data.code === 0) {
+        // 更新本地数据
+        wrongQuestion.correctedCount = (wrongQuestion.correctedCount || 0) + 1
+        wrongQuestion.updateTime = new Date().toISOString()
+        console.log('更新改正次数成功')
+      } else {
+        console.error('更新改正次数失败:', res.data.msg)
+      }
+    }).catch(err => {
+      console.error('更新改正次数请求失败:', err)
+    })
   } catch (error) {
     console.error('更新改正次数失败:', error)
   }
@@ -532,25 +572,51 @@ const updateCorrectedCount = async (wrongQuestionId) => {
 
 const updateWrongCount = async (wrongQuestionId) => {
   try {
-    const wrongQ = wrongQuestions.value.find(q => q.id === wrongQuestionId)
-    if (wrongQ) {
-      await request({
-        method: 'post',
-        url: 'http://127.0.0.1:8080/wrongQuestion/incrementWrongCount',
-        data: {
-          userId: wrongQ.userId,
-          questionId: wrongQ.questionId
-        }
-      }).then(res => {
-        if (res.data.code === 0) {
-          console.log('更新错误次数成功')
-        } else {
-          console.error('更新错误次数失败:', res.data.msg)
-        }
-      }).catch(err => {
-        console.error('更新错误次数请求失败:', err)
-      })
+    // 根据错题记录ID找到对应的错题记录
+    const wrongQuestion = wrongQuestions.value.find(wq => wq.id === wrongQuestionId)
+
+    if (!wrongQuestion) {
+      console.error('未找到对应的错题记录')
+      return
     }
+
+    console.log('更新错误次数 - 数据检查:', {
+      wrongQuestionId: wrongQuestionId,
+      wrongQuestionData: {
+        id: wrongQuestion.id,
+        userId: wrongQuestion.userId,
+        questionId: wrongQuestion.questionId,
+        wrongCount: wrongQuestion.wrongCount
+      }
+    })
+
+    if (!wrongQuestion.userId || !wrongQuestion.questionId) {
+      console.error('userId或questionId为空，无法更新错误次数')
+      return
+    }
+
+    await request({
+      method: 'post',
+      url: 'http://127.0.0.1:8080/wrongQuestion/incrementWrongCount',
+      params: {
+        userId: wrongQuestion.userId,
+        questionId: wrongQuestion.questionId
+      }
+    }).then(res => {
+      if (res.data.code === 0) {
+        // 本地数据已经在submitAnswer中更新了，这里只需要更新时间戳
+        wrongQuestion.lastWrongTime = new Date().toISOString()
+        console.log('更新错误次数成功')
+      } else {
+        console.error('更新错误次数失败:', res.data.msg)
+        // 如果后端更新失败，回滚本地数据
+        wrongQuestion.wrongCount = (wrongQuestion.wrongCount || 0) - 1
+      }
+    }).catch(err => {
+      console.error('更新错误次数请求失败:', err)
+      // 如果请求失败，回滚本地数据
+      wrongQuestion.wrongCount = (wrongQuestion.wrongCount || 0) - 1
+    })
   } catch (error) {
     console.error('更新错误次数失败:', error)
   }
@@ -592,6 +658,8 @@ const reviewWrongQuestions = () => {
       practiceComplete.value = false
       correctCount.value = 0
       wrongCount.value = 0
+      answeredQuestions.value = 0 // 重置已回答题目计数
+      answeredQuestionsInSession.value = [] // 重置本次练习已答错题目列表
       resetQuestion()
 
       // 重置消息标记，允许显示新的开始消息
@@ -736,37 +804,15 @@ const getQuestionTypeTagType = (type) => {
   }
 }
 
-// 获取题目解析内容（参考考试结果页面的实现）
+// 获取题目解析内容
 const getQuestionAnalysis = (question) => {
   if (!question) return ''
 
-  // 直接使用 explanation 字段，与考试结果页面保持一致
-  if (question.explanation) {
-    const content = question.explanation.toString().trim()
+  // 只使用 questionInfo.analysis 字段
+  if (question.questionInfo && question.questionInfo.analysis) {
+    const content = question.questionInfo.analysis.toString().trim()
     if (content && content !== '') {
       return content
-    }
-  }
-
-  // 如果 explanation 字段不存在，尝试其他常见字段名
-  const analysisFields = [
-    'analysis',           // 最常见的字段名
-    '解析',              // 中文常用字段名
-    'explain',           // 英文字段名
-    'solution',          // 解题方案
-    'reasoning',         // 推理过程
-    'answerExplain',     // 答案解释
-    'answerExplanation',  // 答案详解
-    'analysisContent',   // 解析内容
-    'detailAnalysis'      // 详细解析
-  ]
-
-  for (const field of analysisFields) {
-    if (question[field]) {
-      const content = question[field].toString().trim()
-      if (content && content !== '') {
-        return content
-      }
     }
   }
 

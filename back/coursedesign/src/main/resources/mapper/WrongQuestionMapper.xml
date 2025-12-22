@@ -83,8 +83,11 @@
     </select>
 
     <!-- 根据用户ID和题目ID查询错题记录 -->
-    <select id="findWrongQuestionByUserIdAndQuestionId" resultMap="wrongQuestionMap">
-        SELECT * FROM wrong_questions
+    <select id="findWrongQuestionByUserIdAndQuestionId" resultType="WrongQuestion">
+        SELECT
+            id, user_id, question_id, first_wrong_time, last_wrong_time,
+            wrong_count, corrected_count, status, note, create_time, update_time
+        FROM wrong_questions
         WHERE user_id = #{userId} AND question_id = #{questionId}
     </select>
 
