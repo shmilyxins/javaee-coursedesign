@@ -86,7 +86,91 @@
 					</div>
 				</template>
 			</el-dialog>
-			
+
+			<!-- 用户详情弹窗 -->
+			<el-dialog
+				v-model="detailDialogVisible"
+				title="用户详情"
+				width="700px"
+				:before-close="handleDetailClose"
+				:destroy-on-close="true"
+			>
+				<div class="user-detail-container" v-if="selectedUser">
+					<!-- 基本信息 -->
+					<div class="detail-section">
+						<h3 class="section-title">
+							<el-icon><User /></el-icon> 基本信息
+						</h3>
+						<div class="info-grid">
+							<div class="info-item">
+								<span class="label">用户ID：</span>
+								<span class="value">{{ selectedUser.id }}</span>
+							</div>
+							<div class="info-item">
+								<span class="label">用户名：</span>
+								<span class="value">{{ selectedUser.username }}</span>
+							</div>
+							<div class="info-item">
+								<span class="label">真实姓名：</span>
+								<span class="value">{{ selectedUser.userInfo?.realName || '未设置' }}</span>
+							</div>
+							<div class="info-item">
+								<span class="label">性别：</span>
+								<span class="value">
+									{{ selectedUser.userInfo?.gender == 1 ? '男' : selectedUser.userInfo?.gender == 0 ? '女' : '其他' }}
+								</span>
+							</div>
+							<div class="info-item">
+								<span class="label">邮箱：</span>
+								<span class="value">{{ selectedUser.email || '未设置' }}</span>
+							</div>
+							<div class="info-item">
+								<span class="label">手机号：</span>
+								<span class="value">{{ selectedUser.phone || '未设置' }}</span>
+							</div>
+						</div>
+					</div>
+
+					<!-- 头像信息 -->
+					<div class="detail-section">
+						<h3 class="section-title">
+							<el-icon><Picture /></el-icon> 头像
+						</h3>
+						<div class="avatar-section">
+							<img
+								:src="'http://127.0.0.1:8080/' + selectedUser.userInfo?.avatar"
+								alt="用户头像"
+								class="detail-avatar"
+								:onerror="`this.src='https://picsum.photos/100/100?random=${selectedUser.id}'`"
+							>
+						</div>
+					</div>
+
+					<!-- 账户信息 -->
+					<div class="detail-section">
+						<h3 class="section-title">
+							<el-icon><Setting /></el-icon> 账户信息
+						</h3>
+						<div class="info-grid">
+							<div class="info-item">
+								<span class="label">注册时间：</span>
+								<span class="value">{{ new Date(selectedUser.createTime).toLocaleString('zh-CN') }}</span>
+							</div>
+							<div class="info-item">
+								<span class="label">最后更新：</span>
+								<span class="value">{{ new Date(selectedUser.updateTime).toLocaleString('zh-CN') }}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<template #footer>
+					<div class="dialog-footer">
+						<el-button @click="handleDetailClose">关闭</el-button>
+					</div>
+				</template>
+			</el-dialog>
+
 			<el-table 
 				:data="userInfoList" 
 				border 
@@ -115,7 +199,7 @@
 					</template>
 				</el-table-column>
 				<el-table-column label="邮箱" prop="email" align="center" />
-				<el-table-column label="手机号" prop="phone" align="center" />
+				<el-table-column label="手机号" prop="phone" align="center" width="140"/>
 				<el-table-column label="注册时间" align="center">
 					<template #default="scope">
 						{{new Date(scope.row.createTime).toLocaleString('zh-CN')}}
@@ -127,19 +211,26 @@
 					</template>
 				</el-table-column>
 				<!-- 优化后的操作栏 -->
-				<el-table-column label="操作" align="center" width="180">
+				<el-table-column label="操作" align="center" width="300">
 					<template #default="scope">
 						<div class="operation-btn-group">
-							<el-button 
-								size="small" 
+							<el-button
+								size="small"
+								@click="handleDetail(scope.row)"
+								class="detail-btn"
+							>
+								<el-icon><View /></el-icon> 详情
+							</el-button>
+							<el-button
+								size="small"
 								@click="handleEdit(scope.row)"
 								class="edit-btn"
 							>
 								<el-icon><Edit /></el-icon> 编辑
 							</el-button>
-							<el-button 
-								size="small" 
-								type="danger" 
+							<el-button
+								size="small"
+								type="danger"
 								@click="handleDelete(scope.row.id)"
 								class="delete-btn"
 							>
@@ -176,7 +267,11 @@
 		Delete,
 		UploadFilled,
 		Search,
-		Plus
+		Plus,
+		View,
+		User,
+		Picture,
+		Setting
 	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
@@ -259,6 +354,11 @@
 		gender: ''
 	})
 	const isAdd = ref(false)
+
+	// 详情弹窗相关
+	const detailDialogVisible = ref(false)
+	const selectedUser = ref(null)
+	const detailLoading = ref(false)
 
 	function addUser() {
 		isAdd.value = true
@@ -351,6 +451,40 @@
 		searchKeyword.value = ''
 		getData()
 	}
+
+	// 查看用户详情
+	function handleDetail(row) {
+		selectedUser.value = null
+		detailDialogVisible.value = true
+		detailLoading.value = true
+
+		// 获取完整的用户信息，包括userInfo关联数据
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/getUserDetail',
+			params: { userId: row.id }
+		}).then(res => {
+			if (res.data && res.data.data) {
+				selectedUser.value = res.data.data
+			} else {
+				// 如果没有单独的详情接口，直接使用列表中的数据
+				selectedUser.value = row
+			}
+		}).catch(err => {
+			console.error('获取用户详情失败:', err)
+			ElMessage.warning('获取详细信息失败，显示基本信息')
+			// 如果获取详情失败，仍然显示基本信息
+			selectedUser.value = row
+		}).finally(() => {
+			detailLoading.value = false
+		})
+	}
+
+	// 关闭详情弹窗
+	function handleDetailClose() {
+		detailDialogVisible.value = false
+		selectedUser.value = null
+	}
 </script>
 
 <style scoped>
@@ -432,7 +566,8 @@
   gap: 12px; /* 按钮间距，视觉舒适 */
 }
 
-.edit-btn, .delete-btn {
+/* 统一所有操作按钮的基础样式 */
+.edit-btn, .delete-btn, .detail-btn {
   padding: 6px 14px;
   font-size: 13px;
   height: 32px;
@@ -441,6 +576,12 @@
   align-items: center;
   justify-content: center;
   gap: 4px; /* 图标与文字间距 */
+  box-sizing: border-box; /* 确保padding不会影响总尺寸 */
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap; /* 防止文字换行 */
 }
 
 .edit-btn {
@@ -454,17 +595,41 @@
   background-color: #409eff;
   color: #fff;
   border-color: #409eff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
 }
 
 .delete-btn {
+  color: #fff;
   background-color: #fe8b82;
-  border-color: #fecaca;
-  transition: all 0.2s ease;
+  border-color: #fe8b82;
 }
 
 .delete-btn:hover {
   background-color: #ef4444;
   border-color: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+}
+
+.detail-btn {
+  color: #606266;
+  background-color: #f4f4f5;
+  border-color: #e9e9eb;
+}
+
+.detail-btn:hover {
+  background-color: #909399;
+  color: #fff;
+  border-color: #909399;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+}
+
+/* 按钮激活状态（点击时） */
+.edit-btn:active, .delete-btn:active, .detail-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .upload-demo {
@@ -474,20 +639,124 @@
   padding: 20px;
 }
 
+/* 用户详情弹窗样式 */
+.user-detail-container {
+	padding: 0;
+}
+
+.detail-section {
+	margin-bottom: 24px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-section:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+}
+
+.section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #303133;
+}
+
+.section-title .el-icon {
+	color: #409eff;
+	font-size: 18px;
+}
+
+.info-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+}
+
+.info-item {
+	display: flex;
+	align-items: flex-start;
+	padding: 8px 0;
+	min-height: 20px;
+}
+
+.info-item .label {
+	flex-shrink: 0;
+	width: 90px;
+	font-weight: 500;
+	color: #606266;
+	font-size: 14px;
+}
+
+.info-item .value {
+	flex: 1;
+	color: #303133;
+	font-size: 14px;
+	word-break: break-all;
+}
+
+.avatar-section {
+	display: flex;
+	justify-content: center;
+	padding: 20px 0;
+}
+
+.detail-avatar {
+	width: 100px;
+	height: 100px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid #f0f0f0;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
 /* 响应式调整 */
 @media (max-width: 768px) {
   .search-bar {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .add-btn {
     margin-left: 0;
     width: 100%;
   }
-  
+
   .el-input {
     width: 100% !important;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .info-item .label {
+    width: auto;
+    margin-bottom: 4px;
+  }
+
+  .operation-btn-group {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .edit-btn, .delete-btn, .detail-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 8px 12px; /* 移动端增加内边距，便于触摸 */
+    font-size: 12px; /* 稍微减小字体大小 */
+    height: 36px; /* 稍微增加高度，便于触摸 */
   }
 }
 </style>

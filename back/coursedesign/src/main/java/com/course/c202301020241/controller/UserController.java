@@ -126,4 +126,22 @@ public class UserController {
         List<User> userList = userService.searchUserByKey(keyword);
         return Result.ok().put("data", userList);
     }
+
+    /**
+     * 获取用户详细信息，包含完整的userInfo关联数据
+     */
+    @RequestMapping("/getUserDetail")
+    public Result getUserDetail(Integer userId){
+        try {
+            User user = userService.findUserWithCompleteInfo(userId);
+            if (user != null) {
+                return Result.ok("获取用户详情成功").put("data", user);
+            } else {
+                return Result.error("用户不存在");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取用户详情失败");
+        }
+    }
 }

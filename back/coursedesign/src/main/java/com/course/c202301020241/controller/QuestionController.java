@@ -140,4 +140,25 @@ public class QuestionController {
         List<Question> questionList = questionService.findQuestionsBySubject(keyword);
         return Result.ok().put("data", questionList);
     }
+
+    @RequestMapping("/updateQuestionStatus")
+    public Result updateQuestionStatus(int id, int status) {
+        try {
+            Question question = questionService.findQuestionById(id);
+            if (question == null) {
+                return Result.error("题目不存在");
+            }
+
+            question.setStatus(status);
+            int result = questionService.updateQuestion(question);
+
+            if (result > 0) {
+                return Result.ok("状态修改成功");
+            } else {
+                return Result.error("状态修改失败");
+            }
+        } catch (Exception e) {
+            return Result.error("状态修改失败：" + e.getMessage());
+        }
+    }
 }

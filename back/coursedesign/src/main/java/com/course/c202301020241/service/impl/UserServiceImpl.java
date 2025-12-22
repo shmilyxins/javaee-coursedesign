@@ -114,4 +114,9 @@ public class UserServiceImpl implements UserService {
         List<User> userList = userMapper.findAllUserWithInfo();
         return new PageInfo<>(userList);
     }
+
+    @Override
+    public User findUserWithCompleteInfo(int userId) {
+        return userMapper.findUserWithCompleteInfo(userId);
+    }
 }

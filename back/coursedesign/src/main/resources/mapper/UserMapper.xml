@@ -252,5 +252,18 @@
             </if>
         </where>
     </select>
-    
+
+    <!-- 根据用户ID获取完整的用户信息，包含userInfo关联数据 -->
+    <select id="findUserWithCompleteInfo" parameterType="integer" resultMap="userInfoMap">
+        SELECT user.*,
+               user_info.id AS uiid,
+               user_info.user_id,
+               user_info.real_name,
+               user_info.gender,
+               user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        WHERE user.id = #{userId}
+    </select>
+
 </mapper>

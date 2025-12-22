@@ -31,7 +31,7 @@
         empty-text="暂无数据"
         v-loading="loading"
       >
-	    <el-table-column prop="id" label="用户ID" width="80" align="center"></el-table-column>
+	    <el-table-column prop="id" label="用户ID" width="100" align="center"></el-table-column>
         <el-table-column label="头像" width="100" align="center">
           <template #default="scope">
             <img 
@@ -43,7 +43,7 @@
           </template>
         </el-table-column>
         <el-table-column prop="username" label="用户名" width="120" align="center"></el-table-column>
-        <el-table-column prop="userInfo.realName" label="真实姓名" width="120" align="center"></el-table-column>
+        <el-table-column prop="userInfo.realName" label="真实姓名" width="140" align="center"></el-table-column>
         <el-table-column label="注册时间" width="180" align="center">
           <template #default="scope">
             <span v-if="scope.row.createTime">

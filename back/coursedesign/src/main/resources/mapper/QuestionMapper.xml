@@ -56,7 +56,7 @@
             qi.option_d,
             qi.option_e,
             qi.option_f,
-            qi.answer,
+            qi.answer AS qi_answer,
             qi.analysis
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id
@@ -82,7 +82,7 @@
             qi.option_d,
             qi.option_e,
             qi.option_f,
-            qi.answer,
+            qi.answer AS qi_answer,
             qi.analysis
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id
@@ -109,7 +109,7 @@
             qi.option_d,
             qi.option_e,
             qi.option_f,
-            qi.answer,
+            qi.answer AS qi_answer,
             qi.analysis
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id
@@ -136,7 +136,7 @@
             qi.option_d,
             qi.option_e,
             qi.option_f,
-            qi.answer,
+            qi.answer AS qi_answer,
             qi.analysis
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id

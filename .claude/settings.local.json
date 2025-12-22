@@ -18,7 +18,8 @@
       "Bash(mysql:*)",
       "Bash(cat:*)",
       "Bash(timeout:*)",
-      "Bash(time:*)"
+      "Bash(time:*)",
+      "Bash(npm run build:*)"
     ]
   }
 }

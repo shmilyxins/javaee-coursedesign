@@ -22,4 +22,5 @@ public interface UserMapper {
     public int updateUserInfo(UserInfo userInfo);
     public User findUserById(int id);
     public List<User> searchUserByKey(String key);
+    public User findUserWithCompleteInfo(int userId);
 }

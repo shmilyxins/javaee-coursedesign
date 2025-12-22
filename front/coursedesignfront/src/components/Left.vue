@@ -17,13 +17,10 @@
 						<el-icon>
 							<User />
 						</el-icon>
-						<span>用户管理</span>
+						<span>用户中心</span>
 					</template>
 					<el-menu-item-group>
 						<el-menu-item index="/admin/adminUser">用户管理</el-menu-item>
-					</el-menu-item-group>
-					<el-menu-item-group>
-						<el-menu-item index="/admin/importUser">批量导入</el-menu-item>
 					</el-menu-item-group>
 				</el-sub-menu>
 				<el-sub-menu index="/admin/adminQuestion">
@@ -38,9 +35,6 @@
 					</el-menu-item-group>
 					<el-menu-item-group>
 						<el-menu-item index="/admin/adminCategory">分类管理</el-menu-item>
-					</el-menu-item-group>
-					<el-menu-item-group>
-						<el-menu-item index="/admin/importQuestion">批量导入</el-menu-item>
 					</el-menu-item-group>
 				</el-sub-menu>
 				<el-sub-menu index="/admin/adminPaper">

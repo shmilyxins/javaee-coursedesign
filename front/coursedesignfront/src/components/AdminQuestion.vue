@@ -3,10 +3,10 @@
 		<h1 class="page-title">题目管理</h1>
 		<el-card class="main-card">
 			<div class="search-bar">
-				<el-input 
-					v-model="searchKeyword" 
+				<el-input
+					v-model="searchKeyword"
 					placeholder="请输入学科名称"
-					style="width: 300px;" 
+					style="width: 300px;"
 					@keyup.enter="searchQuestion"
 					clearable
 				>
@@ -21,6 +21,25 @@
 				<el-button type="primary" @click="addQuestion" class="add-btn">
 					<el-icon><Plus /></el-icon> 增加题目
 				</el-button>
+			</div>
+
+			<!-- 批量操作按钮组 -->
+			<div class="batch-operations" v-if="selectedQuestions.length > 0">
+				<div class="batch-info">
+					<el-icon><Select /></el-icon>
+					<span class="selected-count">已选择 {{ selectedQuestions.length }} 道题目</span>
+				</div>
+				<div class="batch-buttons">
+					<el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+						<el-icon><Delete /></el-icon> 批量删除
+					</el-button>
+					<el-button type="warning" @click="batchChangeStatus" size="small" class="batch-btn">
+						<el-icon><Setting /></el-icon> 批量修改状态
+					</el-button>
+					<el-button @click="clearSelection" size="small" class="batch-btn">
+						<el-icon><CloseBold /></el-icon> 清空选择
+					</el-button>
+				</div>
 			</div>
 			
 			<el-dialog 
@@ -108,23 +127,162 @@
 					</div>
 				</template>
 			</el-dialog>
-			
-			<el-table 
-				:data="questionList" 
-				border 
-				:cell-style="{ padding: '12px' }" 
+
+		<!-- 题目详情弹窗 -->
+		<el-dialog
+			v-model="detailDialogVisible"
+			title="题目详情"
+			width="800px"
+			:before-close="handleDetailClose"
+			:destroy-on-close="true"
+		>
+			<div class="question-detail-container" v-if="selectedQuestion">
+				<!-- 基本信息 -->
+				<div class="detail-section">
+					<h3 class="section-title">
+						<el-icon><Document /></el-icon> 基本信息
+					</h3>
+					<div class="info-grid">
+						<div class="info-item">
+							<span class="label">题目ID：</span>
+							<span class="value">{{ selectedQuestion.id }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">题目类型：</span>
+							<span class="value">
+								<el-tag :type="getQuestionTypeTagType(selectedQuestion.type)" class="question-type-tag">
+									{{ getQuestionTypeText(selectedQuestion.type) }}
+								</el-tag>
+							</span>
+						</div>
+						<div class="info-item">
+							<span class="label">学科：</span>
+							<span class="value">{{ selectedQuestion.subject || '未设置' }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">难度：</span>
+							<span class="value">
+								<el-rate v-model="selectedQuestion.difficulty" disabled :max="5" />
+							</span>
+						</div>
+						<div class="info-item">
+							<span class="label">状态：</span>
+							<span class="value">
+								<el-tag :type="selectedQuestion.status === 1 ? 'success' : 'danger'">
+									{{ selectedQuestion.status === 1 ? '启用' : '禁用' }}
+								</el-tag>
+							</span>
+						</div>
+						<div class="info-item">
+							<span class="label">创建人ID：</span>
+							<span class="value">{{ selectedQuestion.creatorId || '未设置' }}</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- 题目内容 -->
+				<div class="detail-section">
+					<h3 class="section-title">
+						<el-icon><Reading /></el-icon> 题目内容
+					</h3>
+					<div class="question-content">
+						{{ selectedQuestion.content }}
+					</div>
+				</div>
+
+				<!-- 题目选项 -->
+				<div class="detail-section" v-if="hasOptions(selectedQuestion)">
+					<h3 class="section-title">
+						<el-icon><List /></el-icon> 题目选项
+					</h3>
+					<div class="options-container">
+						<div v-for="(option, index) in getQuestionOptions(selectedQuestion)"
+								 :key="index"
+								 class="option-item"
+								 :class="{ 'correct-option': isCorrectOption(option.label, selectedQuestion) }">
+							<span class="option-label">{{ option.label }}.</span>
+							<span class="option-text">{{ option.text }}</span>
+							<span v-if="isCorrectOption(option.label, selectedQuestion)" class="correct-badge">
+								<el-icon><Check /></el-icon> 正确答案
+							</span>
+						</div>
+					</div>
+
+					<!-- 正确答案显示区域 -->
+					<div class="correct-answer-section" v-if="selectedQuestion && (selectedQuestion.answer || selectedQuestion.questionInfo?.answer)">
+						<h4 class="section-subtitle">
+							<el-icon><CircleCheckFilled /></el-icon> 正确答案
+						</h4>
+						<div class="correct-answer-content">
+							<span class="answer-highlight">
+								{{ formatAnswer(selectedQuestion.answer || selectedQuestion.questionInfo?.answer, selectedQuestion.type) }}
+							</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- 答案解析 -->
+				<div class="detail-section" v-if="selectedQuestion.questionInfo?.analysis">
+					<h3 class="section-title">
+						<el-icon><ChatLineSquare /></el-icon> 答案解析
+					</h3>
+					<div class="analysis-content">
+						{{ selectedQuestion.questionInfo.analysis }}
+					</div>
+				</div>
+
+				<!-- 时间信息 -->
+				<div class="detail-section">
+					<h3 class="section-title">
+						<el-icon><Clock /></el-icon> 时间信息
+					</h3>
+					<div class="info-grid">
+						<div class="info-item">
+							<span class="label">创建时间：</span>
+							<span class="value">{{ new Date(selectedQuestion.createTime).toLocaleString('zh-CN') }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">最后更新：</span>
+							<span class="value">{{ new Date(selectedQuestion.updateTime).toLocaleString('zh-CN') }}</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="handleDetailClose">关闭</el-button>
+				</div>
+			</template>
+		</el-dialog>
+
+		<el-table
+				:data="questionList"
+				border
+				:cell-style="{ padding: '12px' }"
 				style="width: 100%"
 				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
 				empty-text="暂无题目数据"
 				:row-class-name="tableRowClassName"
 				v-loading="loading"
+				:scrollbar-always-on="true"
+				@selection-change="handleSelectionChange"
+				ref="questionTable"
 			>
+				<el-table-column type="selection" width="55" align="center" />
 				<el-table-column label="ID" prop="id" align="center" width="80" />
 				<el-table-column label="题目内容" prop="content" align="center" show-overflow-tooltip width="200" />
-				<el-table-column label="答案" prop="questionInfo.answer" align="center" width="60" show-overflow-tooltip />
-				<el-table-column label="解析" prop="questionInfo.analysis" align="center" show-overflow-tooltip width="180" />
-				<el-table-column label="创建人ID" prop="creatorId" align="center" width="80" />
-				
+				<el-table-column label="答案" align="center" width="80" show-overflow-tooltip>
+					<template #default="scope">
+						{{ scope.row.answer || scope.row.questionInfo?.answer || '-' }}
+					</template>
+				</el-table-column>
+				<el-table-column label="解析" align="center" show-overflow-tooltip width="180">
+					<template #default="scope">
+						{{ scope.row.questionInfo?.analysis || '无' }}
+					</template>
+				</el-table-column>
+								
 				<el-table-column label="类型" align="center" width="120">
 					<template #default="scope">
 						<span v-if="scope.row.type === 1" class="type-tag single-choice">单选题</span>
@@ -148,19 +306,27 @@
 						{{new Date(scope.row.createTime).toLocaleString('zh-CN')}}
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" align="center" width="180">
+				<el-table-column label="创建人ID" prop="creatorId" align="center" width="80" />
+				<el-table-column label="操作" align="center" width="320" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
-							<el-button 
-								size="small" 
+							<el-button
+								size="small"
+								@click="handleDetail(scope.row)"
+								class="detail-btn"
+							>
+								<el-icon><View /></el-icon> 详情
+							</el-button>
+							<el-button
+								size="small"
 								@click="handleEdit(scope.row)"
 								class="edit-btn"
 							>
 								<el-icon><Edit /></el-icon> 编辑
 							</el-button>
-							<el-button 
-								size="small" 
-								type="danger" 
+							<el-button
+								size="small"
+								type="danger"
 								@click="handleDelete(scope.row.id)"
 								class="delete-btn"
 							>
@@ -188,7 +354,23 @@
 <script setup>
 	import { ref, onMounted, reactive } from 'vue'
 	import request from '../api/request.js'
-	import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
+	import {
+		Edit,
+		Delete,
+		Search,
+		Plus,
+		View,
+		Document,
+		Reading,
+		List,
+		ChatLineSquare,
+		Clock,
+		Check,
+		CircleCheckFilled,
+		Select,
+		Setting,
+		CloseBold
+	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
 	onMounted(() => {
@@ -200,6 +382,14 @@
 	const pageSize = ref(10)
 	const currentPage = ref(1)
 	const loading = ref(false)
+
+	// 详情弹窗相关
+	const detailDialogVisible = ref(false)
+	const selectedQuestion = ref(null)
+
+	// 批量操作相关
+	const selectedQuestions = ref([])
+	const questionTable = ref(null)
 	
 	// 获取题目列表数据
 	function getData() {
@@ -421,6 +611,248 @@
 	function tableRowClassName({ row, rowIndex }) {
 		return rowIndex % 2 === 0 ? 'even-row' : 'odd-row'
 	}
+
+	// 查看题目详情
+	function handleDetail(row) {
+		selectedQuestion.value = null
+		detailDialogVisible.value = true
+
+		// 获取完整的题目信息
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/findQuestionById',
+			params: { id: row.id }
+		}).then(res => {
+			if (res.data && res.data.data) {
+				selectedQuestion.value = res.data.data
+			} else {
+				// 如果没有单独的详情接口，直接使用列表中的数据
+				selectedQuestion.value = row
+			}
+		}).catch(err => {
+			console.error('获取题目详情失败:', err)
+			ElMessage.warning('获取详细信息失败，显示基本信息')
+			// 如果获取详情失败，仍然显示基本信息
+			selectedQuestion.value = row
+		})
+	}
+
+	// 关闭详情弹窗
+	function handleDetailClose() {
+		detailDialogVisible.value = false
+		selectedQuestion.value = null
+	}
+
+	// 获取题目类型文本
+	function getQuestionTypeText(type) {
+		const typeMap = {
+			1: '单选题',
+			2: '多选题',
+			3: '判断题'
+		}
+		return typeMap[type] || '未知'
+	}
+
+	// 获取题目类型标签类型
+	function getQuestionTypeTagType(type) {
+		const typeMap = {
+			1: 'success',
+			2: 'warning',
+			3: 'info'
+		}
+		return typeMap[type] || 'default'
+	}
+
+	// 判断题目是否有选项
+	function hasOptions(question) {
+		if (!question) return false
+		return question.type === 1 || question.type === 2 // 单选题或多选题才有选项
+	}
+
+	// 获取题目选项
+	function getQuestionOptions(question) {
+		if (!question || !hasOptions(question)) {
+			return []
+		}
+
+		// 尝试多种方式获取选项数据
+		let options = null
+		if (question.options) {
+			options = question.options
+		} else if (question.questionInfo) {
+			// 从questionInfo中获取选项
+			const qi = question.questionInfo
+			const optionFields = ['optionA', 'optionB', 'optionC', 'optionD', 'optionE', 'optionF']
+			const optionArray = optionFields.map(field => qi[field]).filter(opt => opt && opt.trim())
+			if (optionArray.length > 0) {
+				options = optionArray.join(',')
+			}
+		}
+
+		if (!options) {
+			return []
+		}
+
+		// 解析选项字符串，支持多种格式
+		let optionList = []
+
+		// 尝试按逗号分割
+		if (options.includes(',')) {
+			optionList = options.split(',').filter(opt => opt.trim())
+		} else {
+			// 如果没有逗号，尝试其他分隔符或直接处理
+			optionList = [options]
+		}
+
+		return optionList.map((opt, index) => {
+			const optionText = opt.trim()
+			const label = String.fromCharCode(65 + index) // A, B, C, D...
+			return {
+				label: label,
+				text: optionText
+			}
+		})
+	}
+
+	// 判断选项是否为正确答案
+	function isCorrectOption(optionLabel, question) {
+		if (!question) return false
+
+		const answer = question.answer || question.questionInfo?.answer || ''
+		if (!answer) return false
+
+		// 支持多种答案格式
+		const correctOptions = answer.split(',').map(opt => opt.trim())
+		return correctOptions.includes(optionLabel)
+	}
+
+	// 格式化答案显示
+	function formatAnswer(answer, questionType) {
+		if (!answer) return '无答案'
+
+		switch (questionType) {
+			case 1: // 单选题
+				return `${answer}`
+			case 2: // 多选题
+				const options = answer.split(',').filter(opt => opt.trim())
+				return options.join('、')
+			case 3: // 判断题
+				return answer === '1' || answer === 'true' || answer === 'T' ? '正确' : '错误'
+			default:
+				return answer
+		}
+	}
+
+	// 批量操作相关函数
+
+	// 处理表格选择变化
+	function handleSelectionChange(selection) {
+		selectedQuestions.value = selection
+	}
+
+	// 清空选择
+	function clearSelection() {
+		questionTable.value.clearSelection()
+		selectedQuestions.value = []
+	}
+
+	// 批量删除
+	function batchDelete() {
+		if (selectedQuestions.value.length === 0) {
+			ElMessage.warning('请选择要删除的题目')
+			return
+		}
+
+		const questionIds = selectedQuestions.value.map(q => q.id)
+		const questionContents = selectedQuestions.value.map(q => `题目ID: ${q.id}`)
+
+		ElMessageBox.confirm(
+			`确定要删除选中的 ${selectedQuestions.value.length} 道题目吗？\n\n${questionContents.slice(0, 5).join('\n')}${questionContents.length > 5 ? '\n...' : ''}`,
+			'批量删除确认',
+			{
+				confirmButtonText: '确定删除',
+				cancelButtonText: '取消',
+				type: 'warning',
+				dangerouslyUseHTMLString: true
+			}
+		).then(() => {
+			// 逐个删除题目
+			const deletePromises = questionIds.map(id =>
+				request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/deleteQuestionById',
+					params: { id }
+				})
+			)
+
+			Promise.all(deletePromises)
+				.then(() => {
+					ElMessage.success(`成功删除 ${selectedQuestions.value.length} 道题目`)
+					clearSelection()
+					getData()
+				})
+				.catch((error) => {
+					ElMessage.error('批量删除失败，请重试')
+					console.error('批量删除失败:', error)
+				})
+		}).catch(() => {
+			// 用户取消操作
+		})
+	}
+
+	// 批量修改状态
+	function batchChangeStatus() {
+		if (selectedQuestions.value.length === 0) {
+			ElMessage.warning('请选择要修改状态的题目')
+			return
+		}
+
+		// 创建状态选择对话框
+		const statusOptions = [
+			{ label: '启用', value: 1 },
+			{ label: '禁用', value: 0 }
+		]
+
+		ElMessageBox.prompt(
+			`请选择要为 ${selectedQuestions.value.length} 道题目设置的状态：`,
+			'批量修改状态',
+			{
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				inputType: 'select',
+				inputOptions: statusOptions,
+				inputValue: '1'
+			}
+		).then(({ value }) => {
+			const status = parseInt(value)
+			const questionIds = selectedQuestions.value.map(q => q.id)
+
+			// 逐个更新状态
+			const updatePromises = selectedQuestions.value.map(question =>
+				request({
+					method: 'post',
+					url: 'http://127.0.0.1:8080/updateQuestionStatus',
+					params: {
+						id: question.id,
+						status: status
+					}
+				})
+			)
+
+			Promise.all(updatePromises)
+				.then(() => {
+					ElMessage.success(`成功将 ${selectedQuestions.value.length} 道题目状态设置为${status === 1 ? '启用' : '禁用'}`)
+					clearSelection()
+					getData()
+				})
+				.catch((error) => {
+					ElMessage.error('批量修改状态失败，请重试')
+					console.error('批量修改状态失败:', error)
+				})
+		}).catch(() => {
+			// 用户取消操作
+		})
+	}
 </script>
 
 <style scoped>
@@ -509,7 +941,7 @@
   gap: 12px;
 }
 
-.edit-btn, .delete-btn {
+.edit-btn, .delete-btn, .detail-btn {
   padding: 6px 14px;
   font-size: 13px;
   height: 32px;
@@ -544,6 +976,21 @@
   border-color: #ef4444;
 }
 
+.detail-btn {
+  color: #606266;
+  background-color: #f4f4f5;
+  border-color: #e9e9eb;
+  transition: all 0.2s ease;
+}
+
+.detail-btn:hover {
+  background-color: #909399;
+  color: #fff;
+  border-color: #909399;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+}
+
 /* 对话框表单样式 */
 .question-form {
   margin-top: 15px;
@@ -564,24 +1011,364 @@
   padding: 10px 0;
 }
 
+/* 表格固定列样式 */
+.el-table {
+  --el-table-border-color: #ebeef5;
+}
+
+/* 确保固定列的阴影效果 */
+.el-table__fixed-right {
+  height: 100% !important;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 操作按钮样式 */
+.operation-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.edit-btn, .delete-btn {
+  padding: 5px 12px;
+  font-size: 12px;
+  height: 28px;
+  min-width: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
 /* 响应式调整 */
 @media (max-width: 768px) {
   .search-bar {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .add-btn {
     margin-left: 0;
     width: 100%;
   }
-  
+
   .el-input {
     width: 100% !important;
   }
-  
+
   .el-table-column {
     width: auto !important;
   }
+
+  /* 移动端确保操作栏可见 */
+  .el-table__fixed-right {
+    position: sticky !important;
+    right: 0;
+    z-index: 10;
+  }
+
+  .edit-btn, .delete-btn, .detail-btn {
+    flex: 1;
+    min-width: 60px;
+  }
+}
+
+/* 题目详情弹窗样式 */
+.question-detail-container {
+	padding: 0;
+}
+
+.detail-section {
+	margin-bottom: 24px;
+	padding-bottom: 20px;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-section:last-child {
+	border-bottom: none;
+	margin-bottom: 0;
+}
+
+.section-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px 0;
+	font-size: 16px;
+	font-weight: 600;
+	color: #303133;
+}
+
+.section-title .el-icon {
+	color: #409eff;
+	font-size: 18px;
+}
+
+.info-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 16px;
+}
+
+.info-item {
+	display: flex;
+	align-items: flex-start;
+	padding: 8px 0;
+	min-height: 20px;
+}
+
+.info-item .label {
+	flex-shrink: 0;
+	width: 90px;
+	font-weight: 500;
+	color: #606266;
+	font-size: 14px;
+}
+
+.info-item .value {
+	flex: 1;
+	color: #303133;
+	font-size: 14px;
+	word-break: break-all;
+}
+
+.question-content {
+	background-color: #f8f9fa;
+	padding: 16px;
+	border-radius: 6px;
+	border-left: 4px solid #409eff;
+	font-size: 15px;
+	line-height: 1.6;
+	color: #303133;
+}
+
+.options-container {
+	background-color: #fafafa;
+	padding: 16px;
+	border-radius: 6px;
+}
+
+.option-item {
+	display: flex;
+	align-items: center;
+	padding: 8px 0;
+	border-bottom: 1px solid #eee;
+	transition: all 0.2s ease;
+}
+
+.option-item:last-child {
+	border-bottom: none;
+}
+
+.option-item.correct-option {
+	background-color: #f0f9ff;
+	padding: 12px 16px;
+	margin: 0 -16px;
+	border-radius: 6px;
+	border: 1px solid #b3d8ff;
+}
+
+.option-label {
+	flex-shrink: 0;
+	width: 30px;
+	font-weight: 600;
+	color: #606266;
+	font-size: 14px;
+}
+
+.option-text {
+	flex: 1;
+	color: #303133;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.correct-badge {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	color: #67c23a;
+	font-weight: 500;
+	font-size: 12px;
+	background-color: #f0f9ff;
+	padding: 4px 8px;
+	border-radius: 4px;
+	margin-left: 12px;
+}
+
+.analysis-content {
+	background-color: #fffbe6;
+	padding: 16px;
+	border-radius: 6px;
+	border-left: 4px solid #e6a23c;
+	font-size: 14px;
+	line-height: 1.6;
+	color: #606266;
+}
+
+.question-type-tag {
+	font-weight: 500;
+}
+
+/* 正确答案显示区域样式 */
+.correct-answer-section {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px dashed #dcdfe6;
+}
+
+.section-subtitle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 12px 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: #303133;
+}
+
+.section-subtitle .el-icon {
+	color: #67c23a;
+	font-size: 16px;
+}
+
+.correct-answer-content {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+}
+
+.answer-highlight {
+	background-color: #f0f9ff;
+	color: #67c23a;
+	font-weight: 600;
+	font-size: 16px;
+	padding: 12px 20px;
+	border-radius: 6px;
+	border: 2px solid #b3d8ff;
+	display: inline-block;
+	box-shadow: 0 2px 4px rgba(103, 194, 58, 0.1);
+}
+
+/* 响应式详情弹窗 */
+@media (max-width: 768px) {
+	.question-detail-container .info-grid {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.question-detail-container .info-item {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.question-detail-container .info-item .label {
+		width: auto;
+		margin-bottom: 4px;
+	}
+}
+
+/* 批量操作区域样式 */
+.batch-operations {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 20px;
+	margin: 16px 0;
+	background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+	border: 1px solid #e1e8ff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.batch-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #409eff;
+	font-weight: 500;
+}
+
+.batch-info .el-icon {
+	font-size: 18px;
+}
+
+.selected-count {
+	color: #1d4ed8;
+	font-size: 14px;
+	background: rgba(59, 130, 246, 0.1);
+	padding: 4px 12px;
+	border-radius: 16px;
+	border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.batch-buttons {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.batch-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px 16px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.batch-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.batch-btn .el-icon {
+	font-size: 14px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+	.batch-operations {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.batch-info,
+	.batch-buttons {
+		justify-content: center;
+	}
+
+	.batch-buttons {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.batch-btn {
+		flex: 1;
+		min-width: 100px;
+		justify-content: center;
+	}
 }
 </style>

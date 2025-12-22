@@ -17,4 +17,5 @@ public interface UserService {
     public User findUserById(int id);
     public List<User> searchUserByKey(String key);
     public PageInfo<User> getAllUserByPage(int pageNum , int pageSize);
+    public User findUserWithCompleteInfo(int userId);
 }
