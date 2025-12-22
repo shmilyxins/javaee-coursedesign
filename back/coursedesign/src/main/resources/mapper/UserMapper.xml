@@ -266,4 +266,21 @@
         WHERE user.id = #{userId}
     </select>
 
+    <!-- 批量更新用户状态 -->
+    <update id="batchUpdateUserStatus">
+        UPDATE user
+        SET status = #{status}, update_time = NOW()
+        WHERE id IN
+        <foreach item="id" collection="idList" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <!-- 更新单个用户状态 -->
+    <update id="updateUserStatus" parameterType="map">
+        UPDATE user
+        SET status = #{status}, update_time = NOW()
+        WHERE id = #{id}
+    </update>
+
 </mapper>

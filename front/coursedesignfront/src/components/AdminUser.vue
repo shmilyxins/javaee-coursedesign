@@ -22,7 +22,55 @@
 					<el-icon><Plus /></el-icon> 增加用户
 				</el-button>
 			</div>
-			
+
+			<!-- 批量操作按钮组 -->
+			<div class="batch-operations" v-if="multipleSelection.length > 0">
+				<div class="batch-info">
+					<el-icon><Select /></el-icon>
+					<span class="selected-count">已选择 {{ multipleSelection.length }} 个用户</span>
+				</div>
+				<div class="batch-buttons">
+					<el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+						<el-icon><Delete /></el-icon> 批量删除
+					</el-button>
+					<el-button type="warning" @click="batchChangeStatus" size="small" class="batch-btn">
+						<el-icon><Setting /></el-icon> 批量修改状态
+					</el-button>
+					<el-button @click="clearSelection" size="small" class="batch-btn">
+						<el-icon><CloseBold /></el-icon> 清空选择
+					</el-button>
+				</div>
+			</div>
+
+			<!-- 批量状态修改对话框 -->
+			<el-dialog
+				v-model="batchStatusDialogVisible"
+				title="批量修改状态"
+				width="500px"
+			>
+				<div class="batch-status-content">
+					<el-alert
+						:title="`将对 ${multipleSelection.length} 个用户进行状态修改`"
+						type="warning"
+						:closable="false"
+						style="margin-bottom: 20px"
+					/>
+					<div class="status-selector">
+						<label>选择状态：</label>
+						<el-select v-model="selectedStatus" placeholder="请选择状态" style="width: 200px">
+							<el-option label="启用" value="启用"></el-option>
+							<el-option label="禁用" value="禁用"></el-option>
+						</el-select>
+					</div>
+				</div>
+				<template #footer>
+					<span class="dialog-footer">
+						<el-button @click="batchStatusDialogVisible = false">取消</el-button>
+						<el-button type="primary" @click="confirmBatchChangeStatus">确认修改</el-button>
+					</span>
+				</template>
+			</el-dialog>
+
 			<el-dialog 
 				v-model="dialogVisible" 
 				title="编辑或增加用户" 
@@ -55,6 +103,12 @@
 					    <el-radio label="0">女</el-radio>
 						<el-radio label="2">其他</el-radio>
 					  </el-radio-group>
+					</el-form-item>
+					<el-form-item label="状态" v-if="!isAdd">
+						<el-select v-model="form.status" placeholder="请选择状态" style="width: 100%">
+							<el-option label="启用" :value="1"></el-option>
+							<el-option label="禁用" :value="0"></el-option>
+						</el-select>
 					</el-form-item>
 				</el-form>
 				
@@ -128,6 +182,22 @@
 								<span class="label">手机号：</span>
 								<span class="value">{{ selectedUser.phone || '未设置' }}</span>
 							</div>
+							<div class="info-item">
+								<span class="label">状态：</span>
+								<span class="value">
+									<el-tag :type="selectedUser.status === 1 ? 'success' : 'danger'">
+										{{ selectedUser.status === 1 ? '启用' : '禁用' }}
+									</el-tag>
+								</span>
+							</div>
+							<div class="info-item">
+								<span class="label">角色：</span>
+								<span class="value">
+									<el-tag :type="selectedUser.role === 0 ? 'warning' : 'primary'">
+										{{ selectedUser.role === 0 ? '管理员' : '普通用户' }}
+									</el-tag>
+								</span>
+							</div>
 						</div>
 					</div>
 
@@ -171,47 +241,57 @@
 				</template>
 			</el-dialog>
 
-			<el-table 
-				:data="userInfoList" 
-				border 
-				:cell-style="{ padding: '12px' }" 
+			<el-table
+				:data="userInfoList"
+				border
+				:cell-style="{ padding: '12px' }"
 				style="width: 100%"
 				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
 				empty-text="暂无数据"
 				v-loading="loading"
+				@selection-change="handleSelectionChange"
 			>
-				<el-table-column label="ID" prop="id" align="center" width="80" />
-				<el-table-column label="用户名" prop="username" align="center" />
+				<el-table-column type="selection" width="55" align="center" />
+				<el-table-column label="ID" prop="id" align="center" width="100" />
+				<el-table-column label="用户名" prop="username" align="center" width="120"/>
 				<el-table-column label="头像" prop="avatar" align="center" width="100">
 					<template #default="scope">
-						<img 
-							:src="'http://127.0.0.1:8080/' + scope.row.userInfo.avatar" 
+						<img
+							:src="'http://127.0.0.1:8080/' + scope.row.userInfo.avatar"
 							alt="头像"
 							class="avatar-img"
 							:onerror="`this.src='https://picsum.photos/50/50?random=${scope.row.id}'`"
 						>
 					</template>
 				</el-table-column>
-				<el-table-column label="真实姓名" prop="userInfo.realName" align="center" />
+				
+				<el-table-column label="真实姓名" prop="userInfo.realName" align="center" width="120"/>
 				<el-table-column label="性别" prop="userInfo.gender" align="center" width="80">
 					<template #default="scope">
 						{{scope.row.userInfo.gender == 1 ? '男':scope.row.userInfo.gender == 0 ?'女':'其他'}}
 					</template>
 				</el-table-column>
-				<el-table-column label="邮箱" prop="email" align="center" />
+				<el-table-column label="邮箱" prop="email" align="center" width="140"/>
 				<el-table-column label="手机号" prop="phone" align="center" width="140"/>
-				<el-table-column label="注册时间" align="center">
+				<el-table-column label="状态" align="center" width="100">
+					<template #default="scope">
+						<el-tag :type="scope.row.status === 1 ? 'success' : 'danger'">
+							{{ scope.row.status === 1 ? '启用' : '禁用' }}
+						</el-tag>
+					</template>
+				</el-table-column>
+				<el-table-column label="注册时间" align="center" width="140">
 					<template #default="scope">
 						{{new Date(scope.row.createTime).toLocaleString('zh-CN')}}
 					</template>
 				</el-table-column>
-				<el-table-column label="更新时间" align="center">
+				<el-table-column label="更新时间" align="center" width="140">
 					<template #default="scope">
 						{{new Date(scope.row.updateTime).toLocaleString('zh-CN')}}
 					</template>
 				</el-table-column>
 				<!-- 优化后的操作栏 -->
-				<el-table-column label="操作" align="center" width="300">
+				<el-table-column label="操作" align="center" width="320" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
 							<el-button
@@ -271,7 +351,10 @@
 		View,
 		User,
 		Picture,
-		Setting
+		Setting,
+		Close,
+		Select,
+		CloseBold
 	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
@@ -351,7 +434,8 @@
 		phone: '',
 		realName: '',
 		avatar: '',
-		gender: ''
+		gender: '',
+		status: 1
 	})
 	const isAdd = ref(false)
 
@@ -360,12 +444,17 @@
 	const selectedUser = ref(null)
 	const detailLoading = ref(false)
 
+	// 批量操作相关
+	const multipleSelection = ref([])
+	const batchStatusDialogVisible = ref(false)
+	const selectedStatus = ref('启用')
+
 	function addUser() {
 		isAdd.value = true
 		dialogVisible.value = true
 		// 重置表单
 		Object.keys(form).forEach(key => {
-			form[key] = ''
+			form[key] = key === 'status' ? 1 : '' // 状态默认设为启用
 		})
 	}
 	
@@ -385,6 +474,7 @@
 		form.realName = row.userInfo?.realName || ''
 		form.gender = row.userInfo?.gender?.toString() || ''
 		form.avatar = row.userInfo?.avatar || ''
+		form.status = row.status !== undefined ? row.status : 1
 	}
 
 	// 保存用户信息
@@ -393,26 +483,57 @@
 			ElMessage.warning('请输入用户名')
 			return
 		}
-		
+
 		if (isAdd.value && !form.password) {
 			ElMessage.warning('请输入密码')
 			return
 		}
-		
-		const url = isAdd.value ? 'registerCommit' : 'updateUser'
-		
-		request({
-			method: 'get',
-			url: `http://127.0.0.1:8080/${url}`,
-			params: form
-		}).then(res => {
-			ElMessage.success(isAdd.value ? '添加成功' : '更新成功')
-			dialogVisible.value = false
-			getData()
-		}).catch(err => {
-			ElMessage.error(isAdd.value ? '添加失败' : '更新失败')
-			console.error(err)
-		})
+
+		if (isAdd.value) {
+			// 新增用户
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/registerCommit',
+				params: form
+			}).then(res => {
+				ElMessage.success('添加成功')
+				dialogVisible.value = false
+				getData()
+			}).catch(err => {
+				ElMessage.error('添加失败')
+				console.error(err)
+			})
+		} else {
+			// 编辑用户，先更新基本信息，再更新状态
+			const userFormData = { ...form }
+			delete userFormData.status // 移除状态字段，因为updateUser接口不支持
+
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/updateUser',
+				params: userFormData
+			}).then(res => {
+				// 如果状态发生变化，单独更新状态
+				if (form.status !== undefined) {
+					return request({
+						method: 'get',
+						url: 'http://127.0.0.1:8080/updateUserStatus',
+						params: {
+							id: form.id,
+							status: form.status === 1 ? '启用' : '禁用'
+						}
+					})
+				}
+				return Promise.resolve()
+			}).then(() => {
+				ElMessage.success('更新成功')
+				dialogVisible.value = false
+				getData()
+			}).catch(err => {
+				ElMessage.error('更新失败')
+				console.error(err)
+			})
+		}
 	}
 
 	// 上传成功回调
@@ -484,6 +605,96 @@
 	function handleDetailClose() {
 		detailDialogVisible.value = false
 		selectedUser.value = null
+	}
+
+	// 批量操作相关方法
+	function handleSelectionChange(val) {
+		multipleSelection.value = val
+	}
+
+	function clearSelection() {
+		multipleSelection.value = []
+	}
+
+	function batchChangeStatus() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择用户')
+			return
+		}
+		batchStatusDialogVisible.value = true
+	}
+
+	function confirmBatchChangeStatus() {
+		if (!selectedStatus.value) {
+			ElMessage.warning('请选择状态')
+			return
+		}
+
+		const userIds = multipleSelection.value.map(user => user.id).join(',')
+
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/batchUpdateUserStatus',
+			params: {
+				ids: userIds,
+				status: selectedStatus.value
+			}
+		}).then(res => {
+			// 检查后端返回的状态码
+			if (res.data && res.data.code === 0) {
+				ElMessage.success(res.data.msg || '批量修改状态成功')
+				batchStatusDialogVisible.value = false
+				clearSelection()
+				getData()
+			} else {
+				// 后端返回了错误状态
+				ElMessage.error(res.data?.msg || '批量修改状态失败')
+			}
+		}).catch(err => {
+			// 网络错误或其他异常
+			ElMessage.error('批量修改状态失败：' + (err.message || '网络错误'))
+			console.error(err)
+		})
+	}
+
+	// 批量删除用户
+	function batchDelete() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择要删除的用户')
+			return
+		}
+
+		ElMessageBox.confirm(
+			`确定要删除选中的 ${multipleSelection.value.length} 个用户吗？此操作不可恢复！`,
+			'批量删除确认',
+			{
+				confirmButtonText: '确定删除',
+				cancelButtonText: '取消',
+				type: 'warning',
+				dangerouslyUseHTMLString: true
+			}
+		).then(() => {
+			const deletePromises = multipleSelection.value.map(user => {
+				return request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/deleteUserById',
+					params: { id: user.id }
+				})
+			})
+
+			Promise.all(deletePromises)
+				.then(() => {
+					ElMessage.success('批量删除成功')
+					clearSelection()
+					getData()
+				})
+				.catch(err => {
+					ElMessage.error('批量删除失败')
+					console.error(err)
+				})
+		}).catch(() => {
+			// 用户取消删除
+		})
 	}
 </script>
 
@@ -558,15 +769,14 @@
   margin-top: 5px;
 }
 
-/* 优化后的操作栏样式 */
+/* 操作栏样式 */
 .operation-btn-group {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px; /* 按钮间距，视觉舒适 */
+  gap: 12px;
 }
 
-/* 统一所有操作按钮的基础样式 */
 .edit-btn, .delete-btn, .detail-btn {
   padding: 6px 14px;
   font-size: 13px;
@@ -575,13 +785,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px; /* 图标与文字间距 */
-  box-sizing: border-box; /* 确保padding不会影响总尺寸 */
+  gap: 4px;
   font-weight: 500;
   border-radius: 4px;
   cursor: pointer;
   transition: all 0.2s ease;
-  white-space: nowrap; /* 防止文字换行 */
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .edit-btn {
@@ -696,6 +906,16 @@
 	color: #303133;
 	font-size: 14px;
 	word-break: break-all;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.info-item .value .el-tag {
+	font-weight: 500;
+	border-radius: 4px;
+	padding: 2px 8px;
+	font-size: 12px;
 }
 
 .avatar-section {
@@ -758,5 +978,165 @@
     font-size: 12px; /* 稍微减小字体大小 */
     height: 36px; /* 稍微增加高度，便于触摸 */
   }
+}
+
+/* 批量操作区域样式 */
+.batch-operations {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 12px 20px;
+	margin: 16px 0;
+	background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+	border: 1px solid #e1e8ff;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+	animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.batch-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #409eff;
+	font-weight: 500;
+}
+
+.batch-info .el-icon {
+	font-size: 18px;
+}
+
+.selected-count {
+	color: #1d4ed8;
+	font-size: 14px;
+	background: rgba(59, 130, 246, 0.1);
+	padding: 4px 12px;
+	border-radius: 16px;
+	border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.batch-buttons {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.batch-btn {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 8px 16px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.batch-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.batch-btn .el-icon {
+	font-size: 14px;
+}
+
+/* 批量状态修改对话框样式 */
+.batch-status-content {
+  padding: 10px 0;
+}
+
+.status-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-selector label {
+  font-weight: 500;
+  color: #606266;
+  white-space: nowrap;
+}
+
+/* 状态标签样式优化 */
+.el-tag {
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 4px 12px;
+}
+
+/* 表格选择框样式优化 */
+.el-table .el-table-column--selection .cell {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+
+/* 固定列样式 */
+.el-table__fixed-right {
+  height: 100% !important;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+	.batch-operations {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+		padding: 16px;
+	}
+
+	.batch-info,
+	.batch-buttons {
+		justify-content: center;
+	}
+
+	.batch-buttons {
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.batch-btn {
+		flex: 1;
+		min-width: 100px;
+		justify-content: center;
+	}
+
+	.status-selector {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
+
+	.status-selector .el-select {
+		width: 100% !important;
+	}
+
+	/* 移动端确保操作栏可见 */
+	.el-table__fixed-right {
+		position: sticky !important;
+		right: 0;
+		z-index: 10;
+	}
+
+	.edit-btn, .delete-btn, .detail-btn {
+		flex: 1;
+		min-width: 60px;
+		padding: 5px 8px;
+		font-size: 12px;
+	}
 }
 </style>

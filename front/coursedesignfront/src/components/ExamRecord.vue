@@ -139,17 +139,19 @@
               {{ formatDateTime(scope.row.createTime) }}
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="150" align="center">
+          <el-table-column label="操作" width="320" align="center" fixed="right">
             <template #default="scope">
-              <el-button type="primary" size="small" @click="viewRecordDetail(scope.row.id)">
-                查看详情
-              </el-button>
-              <el-button type="warning" size="small" @click="showEditExamRecordDialog(scope.row)">
-                编辑
-              </el-button>
-              <el-button type="danger" size="small" @click="deleteExamRecord(scope.row.id)">
-                删除
-              </el-button>
+              <div class="operation-btn-group">
+                <el-button size="small" @click="viewRecordDetail(scope.row.id)" class="detail-btn">
+                  <el-icon><View /></el-icon> 查看详情
+                </el-button>
+                <el-button size="small" @click="showEditExamRecordDialog(scope.row)" class="edit-btn">
+                  <el-icon><Edit /></el-icon> 编辑
+                </el-button>
+                <el-button size="small" type="danger" @click="deleteExamRecord(scope.row.id)" class="delete-btn">
+                  <el-icon><Delete /></el-icon> 删除
+                </el-button>
+              </div>
             </template>
           </el-table-column>
         </el-table>
@@ -257,7 +259,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Search, Plus } from '@element-plus/icons-vue'
+import { Search, Plus, View, Edit, Delete } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -843,6 +845,98 @@ onMounted(() => {
   
   .exam-record-header {
     justify-content: center;
+  }
+}
+
+/* 操作栏样式 */
+.operation-btn-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.detail-btn,
+.edit-btn,
+.delete-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  height: 32px;
+  min-width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.detail-btn {
+  color: #606266;
+  background-color: #f4f4f5;
+  border-color: #e9e9eb;
+}
+
+.detail-btn:hover {
+  background-color: #909399;
+  color: #fff;
+  border-color: #909399;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+}
+
+.edit-btn {
+  color: #409eff;
+  background-color: #ecf5ff;
+  border-color: #d9ecff;
+  transition: all 0.2s ease;
+}
+
+.edit-btn:hover {
+  background-color: #409eff;
+  color: #fff;
+  border-color: #409eff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
+}
+
+.delete-btn {
+  color: #fff;
+  background-color: #fe8b82;
+  border-color: #fe8b82;
+  transition: all 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #ef4444;
+  border-color: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+}
+
+/* 固定列样式 */
+.el-table__fixed-right {
+  height: 100% !important;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 移动端确保操作栏可见 */
+@media (max-width: 768px) {
+  .el-table__fixed-right {
+    position: sticky !important;
+    right: 0;
+    z-index: 10;
+  }
+
+  .detail-btn, .edit-btn, .delete-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 5px 8px;
+    font-size: 12px;
   }
 }
 </style>

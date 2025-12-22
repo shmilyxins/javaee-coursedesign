@@ -18,4 +18,6 @@ public interface UserService {
     public List<User> searchUserByKey(String key);
     public PageInfo<User> getAllUserByPage(int pageNum , int pageSize);
     public User findUserWithCompleteInfo(int userId);
+    public int batchUpdateUserStatus(List<Integer> idList, int status);
+    public int updateUserStatus(Integer id, int status);
 }

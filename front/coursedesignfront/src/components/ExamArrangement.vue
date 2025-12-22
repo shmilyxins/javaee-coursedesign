@@ -66,19 +66,26 @@
             {{ formatDateTime(scope.row.updateTime) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="150">
+        <el-table-column label="操作" align="center" width="320" fixed="right">
           <template #default="scope">
             <div class="operation-btn-group">
-              <el-button 
-                size="small" 
+              <el-button
+                size="small"
+                @click="showDetailDialog(scope.row)"
+                class="detail-btn"
+              >
+                <el-icon><View /></el-icon> 详情
+              </el-button>
+              <el-button
+                size="small"
                 @click="showEditDialog(scope.row)"
                 class="edit-btn"
               >
                 <el-icon><Edit /></el-icon> 编辑
               </el-button>
-              <el-button 
-                size="small" 
-                type="danger" 
+              <el-button
+                size="small"
+                type="danger"
                 @click="deleteExamArrangement(scope.row.id)"
                 class="delete-btn"
               >
@@ -172,6 +179,80 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 考试安排详情对话框 -->
+    <el-dialog title="考试安排详情" v-model="detailDialogVisible" width="700px" :before-close="handleDetailDialogClose"
+      :destroy-on-close="true">
+      <div class="exam-detail-container" v-if="selectedExam">
+        <!-- 基本信息 -->
+        <div class="detail-section">
+          <h3 class="section-title">
+            <el-icon><Document /></el-icon> 基本信息
+          </h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">考试安排ID：</span>
+              <span class="value">{{ selectedExam.id }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">考试名称：</span>
+              <span class="value">{{ selectedExam.name }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">关联试卷：</span>
+              <span class="value">{{ selectedExam.paperName || '未关联' }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">考试时长：</span>
+              <span class="value">{{ selectedExam.totalTime }} 分钟</span>
+            </div>
+            <div class="info-item">
+              <span class="label">考试状态：</span>
+              <span class="value">
+                <el-tag :type="selectedExam.status === 1 ? 'success' : 'danger'">
+                  {{ selectedExam.status === 1 ? '启用' : '禁用' }}
+                </el-tag>
+              </span>
+            </div>
+            <div class="info-item">
+              <span class="label">考试类型：</span>
+              <span class="value">{{ getExamTypeText(selectedExam.examType) }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 时间信息 -->
+        <div class="detail-section">
+          <h3 class="section-title">
+            <el-icon><DataAnalysis /></el-icon> 时间信息
+          </h3>
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="label">开始时间：</span>
+              <span class="value">{{ formatDateTime(selectedExam.startTime) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">结束时间：</span>
+              <span class="value">{{ formatDateTime(selectedExam.endTime) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">创建时间：</span>
+              <span class="value">{{ formatDateTime(selectedExam.createTime) }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label">更新时间：</span>
+              <span class="value">{{ formatDateTime(selectedExam.updateTime) }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="handleDetailDialogClose">关闭</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -179,7 +260,7 @@
 import { ref, onMounted, reactive, watch, computed } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, Plus, View, Document, DataAnalysis } from '@element-plus/icons-vue'
 
 // 数据相关
 const examArrangementList = ref([])
@@ -196,6 +277,10 @@ const searchKeyword = ref('')
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const isAdd = ref(false)
+
+// 详情弹窗相关
+const detailDialogVisible = ref(false)
+const selectedExam = ref(null)
 
 // 考试安排表单
 const form = reactive({
@@ -328,7 +413,7 @@ function showEditDialog(row) {
   isAdd.value = false
   dialogTitle.value = '编辑考试安排'
   dialogVisible.value = true
-  
+
   // 赋值
   form.id = row.id
   form.name = row.name
@@ -361,6 +446,32 @@ function formatDateForPicker(date) {
     return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`
   }
   return date
+}
+
+// 显示详情对话框
+function showDetailDialog(row) {
+  selectedExam.value = row
+  detailDialogVisible.value = true
+}
+
+// 关闭详情对话框
+function handleDetailDialogClose() {
+  detailDialogVisible.value = false
+  selectedExam.value = null
+}
+
+// 获取考试类型文本
+function getExamTypeText(examType) {
+  switch (examType) {
+    case 0:
+      return '正式考试'
+    case 1:
+      return '模拟考试'
+    case 2:
+      return '练习测试'
+    default:
+      return '未知类型'
+  }
 }
 
 // 格式化日期以适配GET请求参数
@@ -681,7 +792,26 @@ onMounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
+}
+
+.edit-btn,
+.delete-btn,
+.detail-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  height: 32px;
+  min-width: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .edit-btn {
@@ -695,17 +825,111 @@ onMounted(() => {
   background-color: #409eff;
   color: #fff;
   border-color: #409eff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
 }
 
 .delete-btn {
+  color: #fff;
   background-color: #fe8b82;
-  border-color: #fecaca;
+  border-color: #fe8b82;
   transition: all 0.2s ease;
 }
 
 .delete-btn:hover {
   background-color: #ef4444;
   border-color: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+}
+
+.detail-btn {
+  color: #606266;
+  background-color: #f4f4f5;
+  border-color: #e9e9eb;
+}
+
+.detail-btn:hover {
+  background-color: #909399;
+  color: #fff;
+  border-color: #909399;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+}
+
+/* 固定列样式 */
+.el-table__fixed-right {
+  height: 100% !important;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 考试安排详情弹窗样式 */
+.exam-detail-container {
+  padding: 0;
+}
+
+.detail-section {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+}
+
+.section-title .el-icon {
+  color: #409eff;
+  font-size: 18px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 0;
+  min-height: 20px;
+}
+
+.info-item .label {
+  flex-shrink: 0;
+  width: 100px;
+  font-weight: 500;
+  color: #606266;
+  font-size: 14px;
+}
+
+.info-item .value {
+  flex: 1;
+  color: #303133;
+  font-size: 14px;
+  word-break: break-all;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-item .value .el-tag {
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-size: 12px;
 }
 
 /* 响应式调整 */
@@ -714,14 +938,43 @@ onMounted(() => {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .add-btn {
     margin-left: 0;
     width: 100%;
   }
-  
+
   .el-input {
     width: 100% !important;
+  }
+
+  /* 移动端确保操作栏可见 */
+  .el-table__fixed-right {
+    position: sticky !important;
+    right: 0;
+    z-index: 10;
+  }
+
+  .edit-btn, .delete-btn, .detail-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .info-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .info-item .label {
+    width: auto;
+    margin-bottom: 4px;
   }
 }
 </style>

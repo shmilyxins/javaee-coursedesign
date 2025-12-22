@@ -144,4 +144,69 @@ public class UserController {
             return Result.error("获取用户详情失败");
         }
     }
+
+    /**
+     * 批量修改用户状态
+     */
+    @RequestMapping("/batchUpdateUserStatus")
+    public Result batchUpdateUserStatus(String ids, String status) {
+        try {
+            // 参数验证
+            if (ids == null || ids.trim().isEmpty()) {
+                return Result.error("用户ID列表不能为空");
+            }
+            if (status == null || status.trim().isEmpty()) {
+                return Result.error("状态值不能为空");
+            }
+
+            // 解析ID列表
+            String[] idArray = ids.split(",");
+            List<Integer> idList = new java.util.ArrayList<>();
+            for (String idStr : idArray) {
+                try {
+                    idList.add(Integer.parseInt(idStr.trim()));
+                } catch (NumberFormatException e) {
+                    return Result.error("无效的用户ID: " + idStr);
+                }
+            }
+
+            if (idList.isEmpty()) {
+                return Result.error("没有有效的用户ID");
+            }
+
+            // 转换状态字符串为数字
+            int statusValue = "启用".equals(status) ? 1 : 0;
+
+            int result = userService.batchUpdateUserStatus(idList, statusValue);
+            if (result > 0) {
+                return Result.ok("成功修改 " + result + " 个用户的状态");
+            } else {
+                return Result.error("批量修改状态失败，未找到匹配的用户");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("批量修改状态失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 修改单个用户状态
+     */
+    @RequestMapping("/updateUserStatus")
+    public Result updateUserStatus(Integer id, String status) {
+        try {
+            // 转换状态字符串为数字
+            int statusValue = "启用".equals(status) ? 1 : 0;
+
+            int result = userService.updateUserStatus(id, statusValue);
+            if (result > 0) {
+                return Result.ok("状态修改成功");
+            } else {
+                return Result.error("状态修改失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("状态修改失败：" + e.getMessage());
+        }
+    }
 }

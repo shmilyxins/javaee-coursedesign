@@ -23,4 +23,6 @@ public interface UserMapper {
     public User findUserById(int id);
     public List<User> searchUserByKey(String key);
     public User findUserWithCompleteInfo(int userId);
+    public int batchUpdateUserStatus(List<Integer> idList, int status);
+    public int updateUserStatus(Integer id, int status);
 }

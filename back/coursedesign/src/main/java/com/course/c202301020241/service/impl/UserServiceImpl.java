@@ -119,4 +119,14 @@ public class UserServiceImpl implements UserService {
     public User findUserWithCompleteInfo(int userId) {
         return userMapper.findUserWithCompleteInfo(userId);
     }
+
+    @Override
+    public int batchUpdateUserStatus(List<Integer> idList, int status) {
+        return userMapper.batchUpdateUserStatus(idList, status);
+    }
+
+    @Override
+    public int updateUserStatus(Integer id, int status) {
+        return userMapper.updateUserStatus(id, status);
+    }
 }

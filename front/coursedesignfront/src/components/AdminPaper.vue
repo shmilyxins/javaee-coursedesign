@@ -63,9 +63,14 @@
 						</el-button>
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" align="center" width="200">
+				<el-table-column label="操作" align="center" width="320" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
+							<el-button size="small" @click="showDetailDialog(scope.row)" class="detail-btn">
+								<el-icon>
+									<View />
+								</el-icon> 详情
+							</el-button>
 							<el-button size="small" @click="showEditDialog(scope.row)" class="edit-btn">
 								<el-icon>
 									<Edit />
@@ -239,6 +244,92 @@
 				</div>
 			</template>
 		</el-dialog>
+
+		<!-- 试卷详情对话框 -->
+		<el-dialog title="试卷详情" v-model="detailDialogVisible" width="700px" :before-close="handleDetailDialogClose"
+			:destroy-on-close="true">
+			<div class="paper-detail-container" v-if="selectedPaper">
+				<!-- 基本信息 -->
+				<div class="detail-section">
+					<h3 class="section-title">
+						<el-icon><Document /></el-icon> 基本信息
+					</h3>
+					<div class="info-grid">
+						<div class="info-item">
+							<span class="label">试卷ID：</span>
+							<span class="value">{{ selectedPaper.id }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">试卷名称：</span>
+							<span class="value">{{ selectedPaper.name }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">试卷描述：</span>
+							<span class="value">{{ selectedPaper.description || '暂无描述' }}</span>
+						</div>
+						<div class="info-item">
+							<span class="label">组卷类型：</span>
+							<span class="value">
+								<el-tag :type="selectedPaper.type === 1 ? 'primary' : 'success'">
+									{{ selectedPaper.type === 1 ? '自动组卷' : '手动组卷' }}
+								</el-tag>
+							</span>
+						</div>
+						<div class="info-item">
+							<span class="label">考试时长：</span>
+							<span class="value">{{ selectedPaper.totalTime }} 分钟</span>
+						</div>
+						<div class="info-item">
+							<span class="label">总分：</span>
+							<span class="value">{{ selectedPaper.totalScore }} 分</span>
+						</div>
+						<div class="info-item">
+							<span class="label">状态：</span>
+							<span class="value">
+								<el-tag :type="selectedPaper.status === 1 ? 'success' : 'danger'">
+									{{ selectedPaper.status === 1 ? '启用' : '禁用' }}
+								</el-tag>
+							</span>
+						</div>
+						<div class="info-item">
+							<span class="label">题目数量：</span>
+							<span class="value">{{ selectedPaper.questionCount || 0 }} 题</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- 题目统计 -->
+				<div class="detail-section" v-if="selectedPaper.questionStats">
+					<h3 class="section-title">
+						<el-icon><DataAnalysis /></el-icon> 题目统计
+					</h3>
+					<div class="info-grid">
+						<div class="info-item">
+							<span class="label">单选题：</span>
+							<span class="value">{{ selectedPaper.questionStats.singleChoice || 0 }} 题</span>
+						</div>
+						<div class="info-item">
+							<span class="label">多选题：</span>
+							<span class="value">{{ selectedPaper.questionStats.multipleChoice || 0 }} 题</span>
+						</div>
+						<div class="info-item">
+							<span class="label">判断题：</span>
+							<span class="value">{{ selectedPaper.questionStats.judge || 0 }} 题</span>
+						</div>
+						<div class="info-item">
+							<span class="label">填空题：</span>
+							<span class="value">{{ selectedPaper.questionStats.fillBlank || 0 }} 题</span>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="handleDetailDialogClose">关闭</el-button>
+				</div>
+			</template>
+		</el-dialog>
 	</div>
 </template>
 
@@ -259,7 +350,10 @@
 		Delete,
 		Search,
 		Plus,
-		Collection
+		Collection,
+		View,
+		Document,
+		DataAnalysis
 	} from '@element-plus/icons-vue'
 
 	// 数据相关
@@ -277,6 +371,10 @@
 	const questionDialogVisible = ref(false)
 	const dialogTitle = ref('')
 	const isAdd = ref(false)
+
+	// 详情弹窗相关
+	const detailDialogVisible = ref(false)
+	const selectedPaper = ref(null)
 
 	// 试卷表单
 	const form = reactive({
@@ -454,6 +552,24 @@
 		form.totalTime = 120
 		form.totalScore = 100
 		form.status = 1
+	}
+
+	// 显示详情对话框
+	function showDetailDialog(row) {
+		selectedPaper.value = row
+		detailDialogVisible.value = true
+
+		// 如果没有题目统计数据，可以在这里获取
+		if (!row.questionStats) {
+			// 可以调用API获取题目统计信息
+			// getPaperQuestionStats(row.id)
+		}
+	}
+
+	// 关闭详情对话框
+	function handleDetailDialogClose() {
+		detailDialogVisible.value = false
+		selectedPaper.value = null
 	}
 
 	// 保存试卷
@@ -921,8 +1037,9 @@
 
 	.edit-btn,
 	.question-btn,
-	.delete-btn {
-		padding: 6px 12px;
+	.delete-btn,
+	.detail-btn {
+		padding: 6px 14px;
 		font-size: 13px;
 		height: 32px;
 		min-width: 70px;
@@ -930,6 +1047,12 @@
 		align-items: center;
 		justify-content: center;
 		gap: 4px;
+		font-weight: 500;
+		border-radius: 4px;
+		cursor: pointer;
+		transition: all 0.2s ease;
+		white-space: nowrap;
+		box-sizing: border-box;
 	}
 
 	.edit-btn {
@@ -967,6 +1090,95 @@
 	.delete-btn:hover {
 		background-color: #ef4444;
 		border-color: #ef4444;
+	}
+
+	.detail-btn {
+		color: #606266;
+		background-color: #f4f4f5;
+		border-color: #e9e9eb;
+	}
+
+	.detail-btn:hover {
+		background-color: #909399;
+		color: #fff;
+		border-color: #909399;
+		transform: translateY(-1px);
+		box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+	}
+
+	/* 固定列样式 */
+	.el-table__fixed-right {
+		height: 100% !important;
+		box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+	}
+
+	/* 试卷详情弹窗样式 */
+	.paper-detail-container {
+		padding: 0;
+	}
+
+	.detail-section {
+		margin-bottom: 24px;
+		padding-bottom: 20px;
+		border-bottom: 1px solid #f0f0f0;
+	}
+
+	.detail-section:last-child {
+		border-bottom: none;
+		margin-bottom: 0;
+	}
+
+	.section-title {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0 0 16px 0;
+		font-size: 16px;
+		font-weight: 600;
+		color: #303133;
+	}
+
+	.section-title .el-icon {
+		color: #409eff;
+		font-size: 18px;
+	}
+
+	.info-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+	}
+
+	.info-item {
+		display: flex;
+		align-items: flex-start;
+		padding: 8px 0;
+		min-height: 20px;
+	}
+
+	.info-item .label {
+		flex-shrink: 0;
+		width: 100px;
+		font-weight: 500;
+		color: #606266;
+		font-size: 14px;
+	}
+
+	.info-item .value {
+		flex: 1;
+		color: #303133;
+		font-size: 14px;
+		word-break: break-all;
+		display: flex;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.info-item .value .el-tag {
+		font-weight: 500;
+		border-radius: 4px;
+		padding: 2px 8px;
+		font-size: 12px;
 	}
 
 	/* 题目管理样式 */
