@@ -2,26 +2,40 @@
 	<div class="paper-management-container">
 		<h1 class="page-title">试卷管理</h1>
 		<el-card class="main-card">
-			<div class="search-bar">
-				<el-input v-model="searchKeyword" placeholder="请输入试卷名称" style="width: 300px;" @keyup.enter="searchPaper"
-					clearable>
-					<template #prefix>
-						<el-icon class="search-icon">
-							<Search />
-						</el-icon>
-					</template>
-				</el-input>
-				<el-button type="success" @click="searchPaper" class="search-btn">
-					<el-icon>
-						<Search />
-					</el-icon> 搜索
-				</el-button>
-				<el-button @click="resetSearch" class="reset-btn">重置</el-button>
-				<el-button type="primary" @click="showAddDialog" class="add-btn">
-					<el-icon>
-						<Plus />
-					</el-icon> 新增试卷
-				</el-button>
+			<!-- 筛选搜索区域 -->
+			<div class="filter-section">
+				<div class="filter-row">
+					<div class="filter-item">
+						<label class="filter-label">试卷名称：</label>
+						<el-input v-model="searchKeyword" placeholder="请输入试卷名称" style="width: 180px;" clearable>
+						</el-input>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">组卷类型：</label>
+						<el-select v-model="searchType" placeholder="请选择" clearable style="width: 120px;">
+							<el-option label="自动组卷" :value="1"></el-option>
+							<el-option label="手动组卷" :value="2"></el-option>
+						</el-select>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">状态：</label>
+						<el-select v-model="searchStatus" placeholder="请选择" clearable style="width: 100px;">
+							<el-option label="启用" :value="1"></el-option>
+							<el-option label="禁用" :value="0"></el-option>
+						</el-select>
+					</div>
+					<div class="filter-actions">
+						<el-button type="success" @click="searchPaper" class="search-btn">
+							<el-icon><Search /></el-icon> 搜索
+						</el-button>
+						<el-button @click="resetSearch" class="reset-btn">
+							<el-icon><RefreshLeft /></el-icon> 重置
+						</el-button>
+						<el-button type="primary" @click="showAddDialog" class="add-btn">
+							<el-icon><Plus /></el-icon> 新增试卷
+						</el-button>
+					</div>
+				</div>
 			</div>
 
 			<!-- 试卷表格 -->
@@ -52,6 +66,11 @@
 				<el-table-column label="创建时间" width="180" align="center">
 					<template #default="scope">
 						{{ new Date(scope.row.createTime).toLocaleString('zh-CN') }}
+					</template>
+				</el-table-column>
+				<el-table-column label="创建者" width="100" align="center">
+					<template #default="scope">
+						{{ getCreatorName(scope.row.creatorId) }}
 					</template>
 				</el-table-column>
 				<el-table-column label="试卷题目" align="center" width="140">
@@ -292,8 +311,8 @@
 							</span>
 						</div>
 						<div class="info-item">
-							<span class="label">题目数量：</span>
-							<span class="value">{{ selectedPaper.questionCount || 0 }} 题</span>
+							<span class="label">创建者：</span>
+							<span class="value">{{ getCreatorName(selectedPaper.creatorId) }}</span>
 						</div>
 					</div>
 				</div>
@@ -305,6 +324,10 @@
 					</h3>
 					<div class="info-grid">
 						<div class="info-item">
+							<span class="label">题目数量：</span>
+							<span class="value">{{ selectedPaper.questionCount || 0 }} 题</span>
+						</div>
+						<div class="info-item">
 							<span class="label">单选题：</span>
 							<span class="value">{{ selectedPaper.questionStats.singleChoice || 0 }} 题</span>
 						</div>
@@ -315,10 +338,6 @@
 						<div class="info-item">
 							<span class="label">判断题：</span>
 							<span class="value">{{ selectedPaper.questionStats.judge || 0 }} 题</span>
-						</div>
-						<div class="info-item">
-							<span class="label">填空题：</span>
-							<span class="value">{{ selectedPaper.questionStats.fillBlank || 0 }} 题</span>
 						</div>
 					</div>
 				</div>
@@ -353,7 +372,8 @@
 		Collection,
 		View,
 		Document,
-		DataAnalysis
+		DataAnalysis,
+		RefreshLeft
 	} from '@element-plus/icons-vue'
 
 	// 数据相关
@@ -363,8 +383,13 @@
 	const pageSize = ref(10)
 	const currentPage = ref(1)
 
+	// 用户ID到用户名的映射
+	const userMap = ref(new Map())
+
 	// 搜索相关
 	const searchKeyword = ref('')
+	const searchType = ref(null)
+	const searchStatus = ref(null)
 
 	// 对话框相关
 	const dialogVisible = ref(false)
@@ -445,6 +470,8 @@
 			if (res.data.code === 0) {
 				paperList.value = res.data.data.list || []
 				total.value = res.data.data.total || 0
+				// 获取创建者名称
+				loadUserNames()
 			} else {
 				ElMessage.error('获取试卷列表失败: ' + res.data.msg)
 			}
@@ -456,9 +483,46 @@
 		})
 	}
 
+	// 批量获取用户名称
+	function loadUserNames() {
+		// 收集所有唯一的创建者ID
+		const creatorIds = [...new Set(paperList.value.map(p => p.creatorId).filter(id => id))]
+
+		if (creatorIds.length === 0) return
+
+		// 批量获取用户信息
+		const promises = creatorIds.map(id =>
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/findUserById',
+				params: { id }
+			}).catch(() => null)
+		)
+
+		Promise.all(promises).then(results => {
+			results.forEach(res => {
+				if (res && res.data && res.data.data) {
+					const user = res.data.data
+					userMap.value.set(user.id, user.username)
+				}
+			})
+		})
+	}
+
+	// 获取创建者名称
+	function getCreatorName(creatorId) {
+		if (!creatorId) return '-'
+		return userMap.value.get(creatorId) || creatorId
+	}
+
 	// 搜索试卷
 	function searchPaper() {
-		if (!searchKeyword.value.trim()) {
+		// 检查是否有筛选条件
+		const hasFilter = searchKeyword.value.trim() ||
+		                  searchType.value !== null ||
+		                  searchStatus.value !== null
+
+		if (!hasFilter) {
 			getData()
 			return
 		}
@@ -468,14 +532,28 @@
 			method: 'get',
 			url: 'http://127.0.0.1:8080/paper/searchPapersByPage',
 			params: {
-				name: searchKeyword.value,
+				name: searchKeyword.value || '',
 				pageNum: currentPage.value,
 				pageSize: pageSize.value
 			}
 		}).then(res => {
 			if (res.data.code === 0) {
-				paperList.value = res.data.data.list || []
-				total.value = res.data.data.total || 0
+				let filteredList = res.data.data.list || []
+
+				// 前端筛选：按组卷类型筛选
+				if (searchType.value !== null) {
+					filteredList = filteredList.filter(item => item.type === searchType.value)
+				}
+
+				// 前端筛选：按状态筛选
+				if (searchStatus.value !== null) {
+					filteredList = filteredList.filter(item => item.status === searchStatus.value)
+				}
+
+				paperList.value = filteredList
+				total.value = filteredList.length
+				// 获取创建者名称
+				loadUserNames()
 			} else {
 				ElMessage.error('搜索试卷失败: ' + res.data.msg)
 			}
@@ -490,6 +568,8 @@
 	// 重置搜索
 	function resetSearch() {
 		searchKeyword.value = ''
+		searchType.value = null
+		searchStatus.value = null
 		currentPage.value = 1
 		getData()
 	}
@@ -556,14 +636,62 @@
 
 	// 显示详情对话框
 	function showDetailDialog(row) {
-		selectedPaper.value = row
 		detailDialogVisible.value = true
+		selectedPaper.value = { ...row }
 
-		// 如果没有题目统计数据，可以在这里获取
-		if (!row.questionStats) {
-			// 可以调用API获取题目统计信息
-			// getPaperQuestionStats(row.id)
+		// 获取试卷题目统计信息
+		getPaperQuestionStats(row.id)
+
+		// 获取创建者名称（如果还没有缓存）
+		if (row.creatorId && !userMap.value.has(row.creatorId)) {
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/findUserById',
+				params: { id: row.creatorId }
+			}).then(res => {
+				if (res.data && res.data.data) {
+					userMap.value.set(res.data.data.id, res.data.data.username)
+				}
+			}).catch(err => {
+				console.error('获取创建者信息失败:', err)
+			})
 		}
+	}
+
+	// 获取试卷题目统计
+	function getPaperQuestionStats(paperId) {
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
+			params: {
+				id: paperId
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				const questionList = res.data.paperWithQuestions.questionList || []
+
+				// 统计题目数量
+				selectedPaper.value.questionCount = questionList.length
+
+				// 统计各类型题目数量
+				selectedPaper.value.questionStats = {
+					singleChoice: questionList.filter(q => q.type === 1).length,
+					multipleChoice: questionList.filter(q => q.type === 2).length,
+					judge: questionList.filter(q => q.type === 3).length,
+					fillBlank: questionList.filter(q => q.type === 4).length
+				}
+			}
+		}).catch(err => {
+			console.error('获取试卷题目统计失败:', err)
+			// 设置默认值
+			selectedPaper.value.questionCount = 0
+			selectedPaper.value.questionStats = {
+				singleChoice: 0,
+				multipleChoice: 0,
+				judge: 0,
+				fillBlank: 0
+			}
+		})
 	}
 
 	// 关闭详情对话框
@@ -992,6 +1120,39 @@
 		flex-wrap: wrap;
 	}
 
+	/* 筛选区域样式 */
+	.filter-section {
+		padding: 15px 20px;
+		background-color: #fff;
+		border-bottom: 1px solid #f0f0f0;
+	}
+
+	.filter-row {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		flex-wrap: wrap;
+	}
+
+	.filter-item {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.filter-label {
+		font-size: 14px;
+		color: #606266;
+		white-space: nowrap;
+		font-weight: 500;
+	}
+
+	.filter-actions {
+		display: flex;
+		gap: 10px;
+		margin-left: auto;
+	}
+
 	.search-icon {
 		color: #909399;
 	}
@@ -1225,6 +1386,15 @@
 		.search-bar {
 			flex-direction: column;
 			align-items: stretch;
+		}
+
+		.filter-section .filter-row {
+			flex-direction: column;
+			align-items: stretch;
+		}
+
+		.filter-section .filter-actions {
+			margin-left: 0;
 		}
 
 		.add-btn {

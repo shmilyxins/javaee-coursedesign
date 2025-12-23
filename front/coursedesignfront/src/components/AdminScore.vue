@@ -2,23 +2,45 @@
   <div class="score-management-container">
     <h1 class="page-title">成绩管理</h1>
     <el-card class="main-card">
-      <div class="search-bar">
-        <el-input 
-          v-model="searchForm.username" 
-          placeholder="请输入用户名"
-          style="width: 200px;" 
-          clearable
-        />
-        <el-input 
-          v-model="searchForm.examName" 
-          placeholder="请输入考试名称"
-          style="width: 200px; margin-left: 15px;" 
-          clearable
-        />
-        <el-button type="success" @click="searchScores" class="search-btn">
-          <el-icon><Search /></el-icon> 搜索
-        </el-button>
-        <el-button @click="resetSearch" class="reset-btn">重置</el-button>
+      <!-- 筛选搜索区域 -->
+      <div class="filter-section">
+        <div class="filter-row">
+          <div class="filter-item">
+            <label class="filter-label">用户名：</label>
+            <el-input
+              v-model="searchForm.username"
+              placeholder="请输入用户名"
+              style="width: 150px;"
+              clearable
+            />
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">真实姓名：</label>
+            <el-input
+              v-model="searchForm.realName"
+              placeholder="请输入真实姓名"
+              style="width: 150px;"
+              clearable
+            />
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">考试名称：</label>
+            <el-input
+              v-model="searchForm.examName"
+              placeholder="请输入考试名称"
+              style="width: 150px;"
+              clearable
+            />
+          </div>
+          <div class="filter-actions">
+            <el-button type="success" @click="searchScores" class="search-btn">
+              <el-icon><Search /></el-icon> 搜索
+            </el-button>
+            <el-button @click="resetSearch" class="reset-btn">
+              <el-icon><RefreshLeft /></el-icon> 重置
+            </el-button>
+          </div>
+        </div>
       </div>
       
       <!-- 成绩表格 -->
@@ -42,8 +64,8 @@
             >
           </template>
         </el-table-column>
-        <el-table-column prop="username" label="用户名" width="120" align="center"></el-table-column>
-        <el-table-column prop="userInfo.realName" label="真实姓名" width="140" align="center"></el-table-column>
+        <el-table-column prop="username" label="用户名" width="140" align="center"></el-table-column>
+        <el-table-column prop="userInfo.realName" label="真实姓名" width="160" align="center"></el-table-column>
         <el-table-column label="注册时间" width="180" align="center">
           <template #default="scope">
             <span v-if="scope.row.createTime">
@@ -220,7 +242,7 @@
 import { ref, onMounted, reactive } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Edit, Delete, Search, View } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, View, RefreshLeft } from '@element-plus/icons-vue'
 
 // 数据相关
 const scoreList = ref([])
@@ -233,6 +255,7 @@ const examArrangements = ref([]) // 考试安排列表
 // 搜索表单
 const searchForm = reactive({
   username: '',
+  realName: '',
   examName: ''
 })
 
@@ -280,7 +303,7 @@ function loadScores() {
   loading.value = true
   // 获取考试安排列表
   loadExamArrangements()
-  
+
   request({
     method: 'get',
     url: 'http://127.0.0.1:8080/score/getUserWithGradeByPage',
@@ -288,6 +311,7 @@ function loadScores() {
       pageNum: currentPage.value,
       pageSize: pageSize.value,
       username: searchForm.username,
+      realName: searchForm.realName,
       examName: searchForm.examName
     }
   }).then(res => {
@@ -348,6 +372,7 @@ function searchScores() {
 // 重置搜索
 function resetSearch() {
   searchForm.username = ''
+  searchForm.realName = ''
   searchForm.examName = ''
   currentPage.value = 1
   loadScores()
@@ -598,6 +623,39 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
+/* 筛选区域样式 */
+.filter-section {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 14px;
+  color: #606266;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
 .search-btn, .reset-btn {
   padding: 8px 16px;
 }
@@ -658,5 +716,26 @@ onMounted(() => {
 .statistics-section .el-descriptions {
   background-color: #f5f7fa;
   border-radius: 4px;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .search-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section .filter-actions {
+    margin-left: 0;
+  }
+
+  .el-input {
+    width: 100% !important;
+  }
 }
 </style>

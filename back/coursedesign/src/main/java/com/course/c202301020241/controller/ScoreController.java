@@ -125,19 +125,20 @@ public class ScoreController {
      * 分页查询所有用户及其成绩信息
      */
     @RequestMapping("getUserWithGradeByPage")
-    public Result getUserWithGradeByPage(Integer pageNum, Integer pageSize, 
-                                         String username, String examName) {
+    public Result getUserWithGradeByPage(Integer pageNum, Integer pageSize,
+                                         String username, String realName, String examName) {
         if (pageNum == null || pageNum <= 0) {
             pageNum = 1;
         }
         if (pageSize == null || pageSize <= 0) {
             pageSize = 10;
         }
-        
+
         Map<String, Object> params = new HashMap<>();
         params.put("offset", (pageNum - 1) * pageSize);
         params.put("limit", pageSize);
         params.put("username", username);
+        params.put("realName", realName);
         params.put("examName", examName);
 
         List<User> users = scoreService.findUserWithGradeByPage(params);

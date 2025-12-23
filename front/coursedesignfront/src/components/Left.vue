@@ -42,7 +42,7 @@
 						<el-icon>
 							<Ticket />
 						</el-icon>
-						<span>试卷管理</span>
+						<span>试卷中心</span>
 					</template>
 					<el-menu-item-group>
 						<el-menu-item index="/admin/adminPaper">试卷管理</el-menu-item>

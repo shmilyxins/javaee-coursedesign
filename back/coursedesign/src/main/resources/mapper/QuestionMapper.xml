@@ -37,7 +37,7 @@
     </delete>
     
     <select id="findAllQuestions" resultMap="questionMap">
-        SELECT 
+        SELECT
             q.id,
             q.content,
             q.type,
@@ -212,4 +212,49 @@
             <result property="analysis" column="analysis"/>
         </association>
     </resultMap>
+
+    <!-- 多条件搜索题目 -->
+    <select id="searchQuestions" resultMap="questionMap">
+        SELECT
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer AS qi_answer,
+            qi.analysis
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        <where>
+            <if test="keyword != null and keyword != ''">
+                AND q.content LIKE CONCAT('%', #{keyword}, '%')
+            </if>
+            <if test="type != null">
+                AND q.type = #{type}
+            </if>
+            <if test="subject != null and subject != ''">
+                AND q.subject LIKE CONCAT('%', #{subject}, '%')
+            </if>
+            <if test="difficulty != null">
+                AND q.difficulty = #{difficulty}
+            </if>
+            <if test="status != null">
+                AND q.status = #{status}
+            </if>
+        </where>
+        ORDER BY q.create_time DESC
+    </select>
 </mapper>

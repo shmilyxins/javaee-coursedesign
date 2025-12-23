@@ -2,25 +2,68 @@
 	<div class="question-management-container">
 		<h1 class="page-title">题目管理</h1>
 		<el-card class="main-card">
-			<div class="search-bar">
-				<el-input
-					v-model="searchKeyword"
-					placeholder="请输入学科名称"
-					style="width: 300px;"
-					@keyup.enter="searchQuestion"
-					clearable
-				>
-					<template #prefix>
-						<el-icon class="search-icon"><Search /></el-icon>
-					</template>
-				</el-input>
-				<el-button type="success" @click="searchQuestion" class="search-btn">
-					<el-icon><Search /></el-icon> 搜索
-				</el-button>
-				<el-button @click="resetSearch" class="reset-btn">重置</el-button>
-				<el-button type="primary" @click="addQuestion" class="add-btn">
-					<el-icon><Plus /></el-icon> 增加题目
-				</el-button>
+			<!-- 筛选搜索区域 -->
+			<div class="filter-section">
+				<div class="filter-row">
+					<div class="filter-item">
+						<label class="filter-label">关键词：</label>
+						<el-input
+							v-model="searchKeyword"
+							placeholder="请输入题目内容"
+							style="width: 200px;"
+							clearable
+						>
+						</el-input>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">题目类型：</label>
+						<el-select v-model="searchType" placeholder="请选择" clearable style="width: 100px;">
+							<el-option label="单选题" :value="1"></el-option>
+							<el-option label="多选题" :value="2"></el-option>
+							<el-option label="判断题" :value="3"></el-option>
+						</el-select>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">学科：</label>
+						<el-select v-model="searchSubject" placeholder="请选择学科" clearable style="width: 120px;">
+							<el-option
+								v-for="category in categoryList"
+								:key="category.name"
+								:label="category.name"
+								:value="category.name"
+							>
+							</el-option>
+						</el-select>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">难度：</label>
+						<el-select v-model="searchDifficulty" placeholder="请选择" clearable style="width: 100px;">
+							<el-option label="1级" :value="1"></el-option>
+							<el-option label="2级" :value="2"></el-option>
+							<el-option label="3级" :value="3"></el-option>
+							<el-option label="4级" :value="4"></el-option>
+							<el-option label="5级" :value="5"></el-option>
+						</el-select>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">状态：</label>
+						<el-select v-model="searchStatus" placeholder="请选择" clearable style="width: 100px;">
+							<el-option label="启用" :value="1"></el-option>
+							<el-option label="禁用" :value="0"></el-option>
+						</el-select>
+					</div>
+					<div class="filter-actions">
+						<el-button type="primary" @click="searchQuestion" class="search-btn">
+							<el-icon><Search /></el-icon> 搜索
+						</el-button>
+						<el-button @click="resetSearch" class="reset-btn">
+							<el-icon><RefreshLeft /></el-icon> 重置
+						</el-button>
+						<el-button type="success" @click="addQuestion" class="add-btn">
+							<el-icon><Plus /></el-icon> 增加题目
+						</el-button>
+					</div>
+				</div>
 			</div>
 
 			<!-- 批量操作按钮组 -->
@@ -72,11 +115,19 @@
 							<el-option label="判断题" :value="3"></el-option>
 						</el-select>
 					</el-form-item>
-					<el-form-item 
-						label="学科" 
-						:rules="[{ required: true, message: '请输入学科名称', trigger: 'blur' }]"
+					<el-form-item
+						label="学科"
+						:rules="[{ required: true, message: '请选择学科', trigger: 'change' }]"
 					>
-						<el-input v-model="form.subject" />
+						<el-select v-model="form.subject" placeholder="请选择学科" style="width: 100%;">
+							<el-option
+								v-for="category in categoryList"
+								:key="category.name"
+								:label="category.name"
+								:value="category.name"
+							>
+							</el-option>
+						</el-select>
 					</el-form-item>
 					<el-form-item label="难度">
 						<el-rate v-model="form.difficulty" :max="5" />
@@ -174,8 +225,8 @@
 							</span>
 						</div>
 						<div class="info-item">
-							<span class="label">创建人ID：</span>
-							<span class="value">{{ selectedQuestion.creatorId || '未设置' }}</span>
+							<span class="label">创建者：</span>
+							<span class="value">{{ getCreatorName(selectedQuestion.creatorId) }}</span>
 						</div>
 					</div>
 				</div>
@@ -371,7 +422,11 @@
 						{{new Date(scope.row.createTime).toLocaleString('zh-CN')}}
 					</template>
 				</el-table-column>
-				<el-table-column label="创建人ID" prop="creatorId" align="center" width="80" />
+				<el-table-column label="创建者" align="center" width="100">
+					<template #default="scope">
+						{{ getCreatorName(scope.row.creatorId) }}
+					</template>
+				</el-table-column>
 				<el-table-column label="操作" align="center" width="320" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
@@ -435,12 +490,14 @@
 		Select,
 		Setting,
 		CloseBold,
-		Warning
+		Warning,
+		RefreshLeft
 	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
 	onMounted(() => {
 		getData()
+		getCategoryList()
 	})
 	
 	const questionList = ref([])
@@ -448,6 +505,9 @@
 	const pageSize = ref(10)
 	const currentPage = ref(1)
 	const loading = ref(false)
+
+	// 用户ID到用户名的映射
+	const userMap = ref(new Map())
 
 	// 详情弹窗相关
 	const detailDialogVisible = ref(false)
@@ -479,12 +539,46 @@
 		}).then(res => {
 			questionList.value = res.data.data.list || []
 			total.value = res.data.data.total || 0
+			// 获取创建者名称
+			loadUserNames()
 		}).catch(err => {
 			ElMessage.error('获取题目列表失败')
 			console.error("获取题目列表失败:", err)
 		}).finally(() => {
 			loading.value = false
 		})
+	}
+
+	// 批量获取用户名称
+	function loadUserNames() {
+		// 收集所有唯一的创建者ID
+		const creatorIds = [...new Set(questionList.value.map(q => q.creatorId).filter(id => id))]
+
+		if (creatorIds.length === 0) return
+
+		// 批量获取用户信息
+		const promises = creatorIds.map(id =>
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/findUserById',
+				params: { id }
+			}).catch(() => null)
+		)
+
+		Promise.all(promises).then(results => {
+			results.forEach(res => {
+				if (res && res.data && res.data.data) {
+					const user = res.data.data
+					userMap.value.set(user.id, user.username)
+				}
+			})
+		})
+	}
+
+	// 获取创建者名称
+	function getCreatorName(creatorId) {
+		if (!creatorId) return '-'
+		return userMap.value.get(creatorId) || creatorId
 	}
 	
 	// 分页相关方法
@@ -654,21 +748,43 @@
 	
 	// 搜索功能
 	const searchKeyword = ref('')
-	
+	const searchType = ref(null)
+	const searchSubject = ref('')
+	const searchDifficulty = ref(null)
+	const searchStatus = ref(null)
+
+	// 学科列表（用于下拉选择）
+	const categoryList = ref([])
+
 	function searchQuestion() {
-		if (!searchKeyword.value.trim()) {
+		// 检查是否有筛选条件
+		const hasFilter = searchKeyword.value.trim() ||
+		                  searchType.value !== null ||
+		                  searchSubject.value !== '' ||
+		                  searchDifficulty.value !== null ||
+		                  searchStatus.value !== null
+
+		if (!hasFilter) {
 			getData()
 			return
 		}
-		
+
 		loading.value = true
 		request({
 			method: 'get',
 			url: 'http://127.0.0.1:8080/searchQuestion',
-			params: { keyword: searchKeyword.value }
+			params: {
+				keyword: searchKeyword.value || undefined,
+				type: searchType.value,
+				subject: searchSubject.value || undefined,
+				difficulty: searchDifficulty.value,
+				status: searchStatus.value
+			}
 		}).then(res => {
 			questionList.value = res.data.data || []
 			total.value = questionList.value.length
+			// 获取创建者名称
+			loadUserNames()
 		}).catch(err => {
 			ElMessage.error('搜索题目失败')
 			console.error("搜索题目失败:", err)
@@ -676,12 +792,30 @@
 			loading.value = false
 		})
 	}
-	
+
 	function resetSearch() {
 		searchKeyword.value = ''
+		searchType.value = null
+		searchSubject.value = ''
+		searchDifficulty.value = null
+		searchStatus.value = null
 		getData()
 	}
-	
+
+	// 获取学科列表（用于筛选下拉框）
+	function getCategoryList() {
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/category/getAllCategories'
+		}).then(res => {
+			if (res.data && res.data.code === 0) {
+				categoryList.value = res.data.data || []
+			}
+		}).catch(err => {
+			console.error('获取学科列表失败:', err)
+		})
+	}
+
 	// 表格行样式
 	function tableRowClassName({ row, rowIndex }) {
 		return rowIndex % 2 === 0 ? 'even-row' : 'odd-row'
@@ -700,6 +834,18 @@
 		}).then(res => {
 			if (res.data && res.data.data) {
 				selectedQuestion.value = res.data.data
+				// 获取创建者名称
+				if (selectedQuestion.value.creatorId && !userMap.value.has(selectedQuestion.value.creatorId)) {
+					request({
+						method: 'get',
+						url: 'http://127.0.0.1:8080/findUserById',
+						params: { id: selectedQuestion.value.creatorId }
+					}).then(userRes => {
+						if (userRes.data && userRes.data.data) {
+							userMap.value.set(userRes.data.data.id, userRes.data.data.username)
+						}
+					}).catch(() => {})
+				}
 			} else {
 				// 如果没有单独的详情接口，直接使用列表中的数据
 				selectedQuestion.value = row
@@ -964,6 +1110,39 @@
   border-bottom: 1px solid #f0f0f0;
   gap: 15px;
   flex-wrap: wrap;
+}
+
+/* 筛选区域样式 */
+.filter-section {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 14px;
+  color: #606266;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
 }
 
 .search-icon {

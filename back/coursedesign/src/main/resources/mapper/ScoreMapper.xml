@@ -119,6 +119,9 @@
             <if test="username != null and username != ''">
                 AND u.username LIKE CONCAT('%', #{username}, '%')
             </if>
+            <if test="realName != null and realName != ''">
+                AND ui.real_name LIKE CONCAT('%', #{realName}, '%')
+            </if>
             <if test="examName != null and examName != ''">
                 AND EXISTS (
                     SELECT 1 FROM score s
@@ -140,6 +143,9 @@
             u.role = 1
             <if test="username != null and username != ''">
                 AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="realName != null and realName != ''">
+                AND ui.real_name LIKE CONCAT('%', #{realName}, '%')
             </if>
             <if test="examName != null and examName != ''">
                 AND EXISTS (

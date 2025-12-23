@@ -2,22 +2,58 @@
   <div class="exam-record-container">
     <h1 class="page-title">考试记录</h1>
     <el-card class="main-card">
-      <div class="search-bar">
-        <el-input 
-          v-model="searchKeyword" 
-          placeholder="请输入用户名或试卷名称"
-          style="width: 300px;" 
-          @keyup.enter="searchExamRecord"
-          clearable
-        >
-          <template #prefix>
-            <el-icon class="search-icon"><Search /></el-icon>
-          </template>
-        </el-input>
-        <el-button type="success" @click="searchExamRecord" class="search-btn">
-          <el-icon><Search /></el-icon> 搜索
-        </el-button>
-        <el-button @click="resetSearch" class="reset-btn">重置</el-button>
+      <!-- 筛选搜索区域 -->
+      <div class="filter-section">
+        <div class="filter-row">
+          <div class="filter-item">
+            <label class="filter-label">用户名：</label>
+            <el-input
+              v-model="searchUsername"
+              placeholder="请输入用户名"
+              style="width: 150px;"
+              clearable
+            >
+            </el-input>
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">真实姓名：</label>
+            <el-input
+              v-model="searchRealName"
+              placeholder="请输入真实姓名"
+              style="width: 150px;"
+              clearable
+            >
+            </el-input>
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">邮箱：</label>
+            <el-input
+              v-model="searchEmail"
+              placeholder="请输入邮箱"
+              style="width: 180px;"
+              clearable
+            >
+            </el-input>
+          </div>
+          <div class="filter-item">
+            <label class="filter-label">手机号：</label>
+            <el-input
+              v-model="searchPhone"
+              placeholder="请输入手机号"
+              style="width: 150px;"
+              clearable
+            >
+            </el-input>
+          </div>
+          <div class="filter-actions">
+            <el-button type="success" @click="searchExamRecord" class="search-btn">
+              <el-icon><Search /></el-icon> 搜索
+            </el-button>
+            <el-button @click="resetSearch" class="reset-btn">
+              <el-icon><RefreshLeft /></el-icon> 重置
+            </el-button>
+          </div>
+        </div>
       </div>
       
       <!-- 用户列表表格 -->
@@ -30,7 +66,7 @@
         empty-text="暂无数据"
         v-loading="loading"
       >
-        <el-table-column prop="id" label="用户ID" width="80" align="center"></el-table-column>
+        <el-table-column prop="id" label="用户ID" width="100" align="center"></el-table-column>
         <el-table-column label="头像" width="100" align="center">
           <template #default="scope">
             <img 
@@ -41,9 +77,9 @@
             >
           </template>
         </el-table-column>
-        <el-table-column prop="username" label="用户名" width="120" align="center"></el-table-column>
-        <el-table-column prop="userInfo.realName" label="真实姓名" width="120" align="center"></el-table-column>
-        <el-table-column prop="email" label="邮箱" width="200" align="center"></el-table-column>
+        <el-table-column prop="username" label="用户名" width="140" align="center"></el-table-column>
+        <el-table-column prop="userInfo.realName" label="真实姓名" width="140" align="center"></el-table-column>
+        <el-table-column prop="email" label="邮箱" width="220" align="center"></el-table-column>
         <el-table-column prop="phone" label="手机号" width="140" align="center"></el-table-column>
         <el-table-column label="考试记录数" width="100" align="center">
           <template #default="scope">
@@ -78,19 +114,57 @@
     </el-card>
     
     <!-- 考试记录弹窗 -->
-    <el-dialog 
+    <el-dialog
       :title="examRecordDialogTitleText"
-      v-model="examRecordDialogVisible" 
+      v-model="examRecordDialogVisible"
       width="80%"
       :before-close="handleExamRecordDialogClose"
     >
       <div class="exam-record-content">
         <div class="exam-record-header">
-          <el-button type="primary" @click="showAddExamRecordDialog" class="add-record-btn">
-            <el-icon><Plus /></el-icon> 添加考试记录
-          </el-button>
+          <!-- 筛选搜索区域 -->
+          <div class="filter-section">
+            <div class="filter-row">
+              <div class="filter-item">
+                <label class="filter-label">试卷名称：</label>
+                <el-input
+                  v-model="recordSearchPaperName"
+                  placeholder="请输入试卷名称"
+                  style="width: 150px;"
+                  clearable
+                >
+                </el-input>
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">考试类型：</label>
+                <el-select v-model="recordSearchExamType" placeholder="请选择" clearable style="width: 100px;">
+                  <el-option label="正式考试" :value="0"></el-option>
+                  <el-option label="模拟考试" :value="1"></el-option>
+                  <el-option label="练习测试" :value="2"></el-option>
+                </el-select>
+              </div>
+              <div class="filter-item">
+                <label class="filter-label">状态：</label>
+                <el-select v-model="recordSearchStatus" placeholder="请选择" clearable style="width: 100px;">
+                  <el-option label="进行中" :value="0"></el-option>
+                  <el-option label="已完成" :value="1"></el-option>
+                </el-select>
+              </div>
+              <div class="filter-actions">
+                <el-button type="success" @click="searchExamRecords" class="search-btn">
+                  <el-icon><Search /></el-icon> 搜索
+                </el-button>
+                <el-button @click="resetRecordSearch" class="reset-btn">
+                  <el-icon><RefreshLeft /></el-icon> 重置
+                </el-button>
+                <el-button type="primary" @click="showAddExamRecordDialog" class="add-record-btn">
+                  <el-icon><Plus /></el-icon> 添加考试记录
+                </el-button>
+              </div>
+            </div>
+          </div>
         </div>
-        
+
         <!-- 考试记录表格 -->
         <el-table
           :data="currentExamRecords"
@@ -110,8 +184,16 @@
           </el-table-column>
           <el-table-column prop="userScore" label="用户得分" width="100" align="center"></el-table-column>
           <el-table-column prop="totalScore" label="总分" width="80" align="center"></el-table-column>
-          <el-table-column prop="questionCount" label="题目数" width="80" align="center"></el-table-column>
-          <el-table-column prop="correctCount" label="正确数" width="80" align="center"></el-table-column>
+          <el-table-column prop="questionCount" label="题目数" width="80" align="center">
+            <template #default="scope">
+              {{ scope.row.questionCount ?? 0 }}
+            </template>
+          </el-table-column>
+          <el-table-column prop="correctCount" label="正确数" width="80" align="center">
+            <template #default="scope">
+              {{ scope.row.correctCount ?? 0 }}
+            </template>
+          </el-table-column>
           <el-table-column label="开始时间" width="180" align="center">
             <template #default="scope">
               {{ formatDateTime(scope.row.startTime) }}
@@ -259,7 +341,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Search, Plus, View, Edit, Delete } from '@element-plus/icons-vue'
+import { Search, Plus, View, Edit, Delete, RefreshLeft } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -271,7 +353,14 @@ const pageSize = ref(10)  // 修改页面大小为10
 const currentPage = ref(1)
 
 // 搜索相关
-const searchKeyword = ref('')
+// 搜索条件
+const searchUsername = ref('')
+const searchRealName = ref('')
+const searchEmail = ref('')
+const searchPhone = ref('')
+
+// 保存未筛选的原始数据
+const originalUserList = ref([])
 
 // 考试记录弹窗相关
 const examRecordDialogVisible = ref(false)
@@ -283,6 +372,14 @@ const currentExamRecords = ref([])
 const examRecordTotal = ref(0)
 const examRecordPageSize = ref(5)
 const examRecordCurrentPage = ref(1)
+
+// 考试记录筛选条件
+const recordSearchPaperName = ref('')
+const recordSearchExamType = ref(null)
+const recordSearchStatus = ref(null)
+
+// 保存未筛选的原始数据
+const originalExamRecords = ref([])
 
 // 计算考试记录弹窗标题
 const examRecordDialogTitleText = computed(() => {
@@ -392,38 +489,94 @@ function getData() {
   })
 }
 
-// 搜索考试记录
-function searchExamRecord() {
-  if (!searchKeyword.value.trim()) {
-    getData()
-    return
-  }
-  
+// 获取所有用户数据（用于搜索）
+function getAllUserData() {
   loading.value = true
-  request({
+  return request({
     method: 'get',
-    url: 'http://127.0.0.1:8080/user/searchUserWithExamRecords',
-    params: { 
-      keyword: searchKeyword.value
-    }
+    url: 'http://127.0.0.1:8080/getAllUserWithExamRecords'
   }).then(res => {
     if (res.data.code === 0) {
-      userList.value = res.data.users || []
-      total.value = userList.value.length
+      const data = res.data.users
+      let allUsers = []
+      if (data && typeof data === 'object' && data.list) {
+        allUsers = data.list || []
+      } else {
+        allUsers = data || []
+      }
+      // 保存原始数据
+      originalUserList.value = allUsers
+      return allUsers
     } else {
-      ElMessage.error('搜索用户失败: ' + res.data.msg)
+      ElMessage.error('获取用户列表失败: ' + res.data.msg)
+      return []
     }
   }).catch(err => {
-    ElMessage.error('搜索用户失败')
-    console.error("搜索用户失败:", err)
+    ElMessage.error('获取用户列表失败')
+    console.error("获取用户列表失败:", err)
+    return []
   }).finally(() => {
     loading.value = false
   })
 }
 
+// 搜索考试记录
+function searchExamRecord() {
+  // 检查是否有筛选条件
+  const hasFilter = searchUsername.value.trim() ||
+                    searchRealName.value.trim() ||
+                    searchEmail.value.trim() ||
+                    searchPhone.value.trim()
+
+  if (!hasFilter) {
+    getData()
+    return
+  }
+
+  // 获取所有用户数据并筛选
+  getAllUserData().then(allUsers => {
+    let filteredList = [...allUsers]
+
+    // 按用户名筛选
+    if (searchUsername.value.trim()) {
+      filteredList = filteredList.filter(user =>
+        user.username && user.username.includes(searchUsername.value.trim())
+      )
+    }
+
+    // 按真实姓名筛选
+    if (searchRealName.value.trim()) {
+      filteredList = filteredList.filter(user =>
+        user.userInfo && user.userInfo.realName && user.userInfo.realName.includes(searchRealName.value.trim())
+      )
+    }
+
+    // 按邮箱筛选
+    if (searchEmail.value.trim()) {
+      filteredList = filteredList.filter(user =>
+        user.email && user.email.includes(searchEmail.value.trim())
+      )
+    }
+
+    // 按手机号筛选
+    if (searchPhone.value.trim()) {
+      filteredList = filteredList.filter(user =>
+        user.phone && user.phone.includes(searchPhone.value.trim())
+      )
+    }
+
+    userList.value = filteredList
+    total.value = filteredList.length
+    currentPage.value = 1
+  })
+}
+
 // 重置搜索
 function resetSearch() {
-  searchKeyword.value = ''
+  searchUsername.value = ''
+  searchRealName.value = ''
+  searchEmail.value = ''
+  searchPhone.value = ''
   getData()
 }
 
@@ -524,14 +677,61 @@ function showExamRecords(user) {
   currentUser.value = user
   examRecordCurrentPage.value = 1 // 重置到第一页
   getExamRecordsByUserId() // 获取分页数据
+  // 重置筛选条件
+  recordSearchPaperName.value = ''
+  recordSearchExamType.value = null
+  recordSearchStatus.value = null
   examRecordDialogVisible.value = true
 }
 
-// 关闭考试记录弹窗
-function handleExamRecordDialogClose() {
-  examRecordDialogVisible.value = false
-  currentUser.value = {}
-  currentExamRecords.value = []
+// 搜索考试记录
+function searchExamRecords() {
+  // 检查是否有筛选条件
+  const hasFilter = recordSearchPaperName.value.trim() ||
+                    recordSearchExamType.value !== null ||
+                    recordSearchStatus.value !== null
+
+  if (!hasFilter) {
+    // 如果没有筛选条件，恢复原始数据
+    currentExamRecords.value = [...originalExamRecords.value]
+    examRecordTotal.value = originalExamRecords.value.length
+    return
+  }
+
+  // 从原始数据中筛选
+  let filteredList = [...originalExamRecords.value]
+
+  // 按试卷名称筛选
+  if (recordSearchPaperName.value.trim()) {
+    filteredList = filteredList.filter(record =>
+      record.paperName && record.paperName.includes(recordSearchPaperName.value.trim())
+    )
+  }
+
+  // 按考试类型筛选
+  if (recordSearchExamType.value !== null) {
+    filteredList = filteredList.filter(record => record.examType === recordSearchExamType.value)
+  }
+
+  // 按状态筛选
+  if (recordSearchStatus.value !== null) {
+    filteredList = filteredList.filter(record => record.status === recordSearchStatus.value)
+  }
+
+  currentExamRecords.value = filteredList
+  examRecordTotal.value = filteredList.length
+  examRecordCurrentPage.value = 1
+}
+
+// 重置考试记录搜索
+function resetRecordSearch() {
+  recordSearchPaperName.value = ''
+  recordSearchExamType.value = null
+  recordSearchStatus.value = null
+  // 恢复原始数据
+  currentExamRecords.value = [...originalExamRecords.value]
+  examRecordTotal.value = originalExamRecords.value.length
+  examRecordCurrentPage.value = 1
 }
 
 // 查看考试记录详情
@@ -684,16 +884,20 @@ function getExamRecordsByUserId() {
         currentExamRecords.value = data || []
         examRecordTotal.value = (data || []).length
       }
+      // 保存原始数据用于筛选
+      originalExamRecords.value = [...currentExamRecords.value]
     } else {
       ElMessage.error('获取考试记录失败: ' + res.data.msg)
       currentExamRecords.value = []
       examRecordTotal.value = 0
+      originalExamRecords.value = []
     }
   }).catch(err => {
     ElMessage.error('获取考试记录失败')
     console.error("获取考试记录失败:", err)
     currentExamRecords.value = []
     examRecordTotal.value = 0
+    originalExamRecords.value = []
   }).finally(() => {
     examRecordLoading.value = false
   })
@@ -790,6 +994,39 @@ onMounted(() => {
   flex-wrap: wrap;
 }
 
+/* 筛选区域样式 */
+.filter-section {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 14px;
+  color: #606266;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
 .search-icon {
   color: #909399;
 }
@@ -810,7 +1047,7 @@ onMounted(() => {
 
 .exam-record-header {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
   margin-bottom: 20px;
 }
 
@@ -838,7 +1075,16 @@ onMounted(() => {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
+  .filter-section .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-section .filter-actions {
+    margin-left: 0;
+  }
+
   .el-input {
     width: 100% !important;
   }

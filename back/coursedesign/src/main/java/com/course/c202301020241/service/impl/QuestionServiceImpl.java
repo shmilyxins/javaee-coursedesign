@@ -83,4 +83,9 @@ public class QuestionServiceImpl implements QuestionService {
     public List<Question> findQuestionsByPaperId(Integer paperId) {
         return questionMapper.findQuestionsByPaperId(paperId);
     }
+
+    @Override
+    public List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status) {
+        return questionMapper.searchQuestions(keyword, type, subject, difficulty, status);
+    }
 }

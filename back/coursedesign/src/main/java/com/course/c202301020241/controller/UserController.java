@@ -57,7 +57,7 @@ public class UserController {
         return Result.ok().put("users", pageData);
     }
     
-    @RequestMapping("/searchUserWithExamRecords")
+    @RequestMapping("/user/searchUserWithExamRecords")
     public Result searchUserWithExamRecords(String keyword){
         List<User> userList = userService.searchUserWithExamRecords(keyword);
         return Result.ok().put("users", userList);
@@ -118,6 +118,9 @@ public class UserController {
     @RequestMapping("/findUserById")
     public Result findUserById(int id){
         User user = userService.findUserById(id);
+        if (user == null) {
+            return Result.ok().put("data", null);
+        }
         return Result.ok().put("data", user);
     }
     

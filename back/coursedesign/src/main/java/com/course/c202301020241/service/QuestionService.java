@@ -7,20 +7,31 @@ import com.github.pagehelper.PageInfo;
 import java.util.List;
 
 public interface QuestionService {
-    
+
     List<Question> findAllQuestions();
-    
+
     Question findQuestionById(Integer id);
-    
+
     List<Question> findQuestionsBySubject(String subject);
-    
+
     List<Question> findQuestionsByIds(List<Integer> ids);
-    
+
     int addQuestion(Question question);
-    
+
     int updateQuestion(Question question);
-    
+
     int deleteQuestionById(Integer id);
     public PageInfo<Question> getAllQuestionByPage(int pageNum , int pageSize);
     List<Question> findQuestionsByPaperId(Integer paperId);
+
+    /**
+     * 多条件搜索题目
+     * @param keyword 关键词（题目内容）
+     * @param type 题目类型
+     * @param subject 学科
+     * @param difficulty 难度
+     * @param status 状态
+     * @return 符合条件的题目列表
+     */
+    List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status);
 }

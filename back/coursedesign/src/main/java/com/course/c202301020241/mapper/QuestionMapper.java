@@ -19,4 +19,15 @@ public interface QuestionMapper {
     int deleteQuestionById(Integer id);
     int deleteQuestionInfoById(Integer id);
     List<Question> findQuestionsByPaperId(Integer paperId);
+
+    /**
+     * 多条件搜索题目
+     * @param keyword 关键词（题目内容）
+     * @param type 题目类型
+     * @param subject 学科
+     * @param difficulty 难度
+     * @param status 状态
+     * @return 符合条件的题目列表
+     */
+    List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status);
 }

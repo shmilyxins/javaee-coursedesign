@@ -136,8 +136,8 @@ public class QuestionController {
     }
     
     @RequestMapping("/searchQuestion")
-    public Result searchQuestion(String keyword) {
-        List<Question> questionList = questionService.findQuestionsBySubject(keyword);
+    public Result searchQuestion(String keyword, Integer type, String subject, Integer difficulty, Integer status) {
+        List<Question> questionList = questionService.searchQuestions(keyword, type, subject, difficulty, status);
         return Result.ok().put("data", questionList);
     }
 
