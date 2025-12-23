@@ -67,19 +67,26 @@
             </el-button>
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="180">
+        <el-table-column label="操作" align="center" width="320" fixed="right">
           <template #default="scope">
             <div class="operation-btn-group">
-              <el-button 
-                size="small" 
+              <el-button
+                size="small"
+                @click="showDetailDialog(scope.row)"
+                class="detail-btn"
+              >
+                <el-icon><InfoFilled /></el-icon> 详情
+              </el-button>
+              <el-button
+                size="small"
                 @click="showEditDialog(scope.row)"
                 class="edit-btn"
               >
                 <el-icon><Edit /></el-icon> 编辑
               </el-button>
-              <el-button 
-                size="small" 
-                type="danger" 
+              <el-button
+                size="small"
+                type="danger"
                 @click="deleteCategory(scope.row.id)"
                 class="delete-btn"
               >
@@ -142,7 +149,96 @@
         </div>
       </template>
     </el-dialog>
-    
+
+    <!-- 详情对话框 -->
+    <el-dialog
+      title="分类详情"
+      v-model="detailDialogVisible"
+      width="600px"
+      :destroy-on-close="true"
+    >
+      <div class="detail-container" v-if="currentDetail.id">
+        <div class="detail-section">
+          <h3 class="detail-section-title">基本信息</h3>
+          <el-descriptions :column="1" border>
+            <el-descriptions-item label="分类ID">
+              <span class="detail-value">{{ currentDetail.id }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="分类名称">
+              <span class="detail-value">{{ currentDetail.name }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="分类描述">
+              <span class="detail-value">{{ currentDetail.description || '无描述' }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="状态">
+              <el-tag :type="currentDetail.status === 1 ? 'success' : 'danger'">
+                {{ currentDetail.status === 1 ? '启用' : '禁用' }}
+              </el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item label="创建者ID">
+              <span class="detail-value">{{ currentDetail.creatorId || '未知' }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="创建时间">
+              <span class="detail-value">{{ new Date(currentDetail.createTime).toLocaleString('zh-CN') }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="更新时间">
+              <span class="detail-value">{{ new Date(currentDetail.updateTime).toLocaleString('zh-CN') }}</span>
+            </el-descriptions-item>
+          </el-descriptions>
+        </div>
+
+        <!-- 题目统计信息 -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">题目统计</h3>
+          <el-row :gutter="20">
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">题目总数</div>
+                <div class="stat-value">{{ categoryStats.totalQuestions || 0 }}</div>
+              </div>
+            </el-col>
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">单选题</div>
+                <div class="stat-value stat-single">{{ categoryStats.singleChoice || 0 }}</div>
+              </div>
+            </el-col>
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">多选题</div>
+                <div class="stat-value stat-multiple">{{ categoryStats.multipleChoice || 0 }}</div>
+              </div>
+            </el-col>
+          </el-row>
+          <el-row :gutter="20" style="margin-top: 15px;">
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">判断题</div>
+                <div class="stat-value stat-judge">{{ categoryStats.judgeChoice || 0 }}</div>
+              </div>
+            </el-col>
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">简单题</div>
+                <div class="stat-value stat-easy">{{ categoryStats.easyQuestions || 0 }}</div>
+              </div>
+            </el-col>
+            <el-col :span="8">
+              <div class="stat-card">
+                <div class="stat-label">困难题</div>
+                <div class="stat-value stat-hard">{{ categoryStats.hardQuestions || 0 }}</div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="detailDialogVisible = false">关闭</el-button>
+        </div>
+      </template>
+    </el-dialog>
+
     <!-- 题目管理对话框 -->
     <el-dialog 
       title="题目管理" 
@@ -193,7 +289,6 @@
           <el-table-column label="题目内容" prop="content" align="center" show-overflow-tooltip width="200" />
           <el-table-column label="答案" prop="questionInfo.answer" align="center" width="80" show-overflow-tooltip />
           <el-table-column label="解析" prop="questionInfo.analysis" align="center" show-overflow-tooltip width="180" />
-          <el-table-column label="创建人ID" prop="creatorId" align="center" width="80" />
           <el-table-column label="更新时间" align="center" width="180">
             <template #default="scope">
               {{new Date(scope.row.updateTime).toLocaleString('zh-CN')}}
@@ -212,19 +307,27 @@
               <el-rate v-model="scope.row.difficulty" disabled :max="5" />
             </template>
           </el-table-column>
-          <el-table-column label="操作" align="center" width="180">
+          <el-table-column label="创建人ID" prop="creatorId" align="center" width="100" />
+          <el-table-column label="操作" align="center" width="280" fixed="right">
             <template #default="scope">
               <div class="operation-btn-group">
-                <el-button 
-                  size="small" 
+                <el-button
+                  size="small"
+                  @click="showQuestionDetail(scope.row)"
+                  class="detail-btn"
+                >
+                  <el-icon><InfoFilled /></el-icon> 详情
+                </el-button>
+                <el-button
+                  size="small"
                   @click="editQuestion(scope.row)"
                   class="edit-btn"
                 >
                   <el-icon><Edit /></el-icon> 编辑
                 </el-button>
-                <el-button 
-                  size="small" 
-                  type="danger" 
+                <el-button
+                  size="small"
+                  type="danger"
                   @click="deleteQuestionFromCategory(scope.row.id)"
                   class="delete-btn"
                 >
@@ -328,6 +431,93 @@
         </div>
       </template>
     </el-dialog>
+
+    <!-- 题目详情对话框 -->
+    <el-dialog
+      title="题目详情"
+      v-model="questionDetailDialogVisible"
+      width="700px"
+      :destroy-on-close="true"
+    >
+      <div class="question-detail-container" v-if="currentQuestionDetail.id">
+        <div class="detail-section">
+          <h3 class="detail-section-title">基本信息</h3>
+          <el-descriptions :column="2" border>
+            <el-descriptions-item label="题目ID" :span="1">
+              <span class="detail-value">{{ currentQuestionDetail.id }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="题目类型" :span="1">
+              <el-tag v-if="currentQuestionDetail.type === 1" type="primary">单选题</el-tag>
+              <el-tag v-else-if="currentQuestionDetail.type === 2" type="success">多选题</el-tag>
+              <el-tag v-else-if="currentQuestionDetail.type === 3" type="warning">判断题</el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item label="学科" :span="1">
+              <span class="detail-value">{{ currentQuestionDetail.subject }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="难度" :span="1">
+              <el-rate v-model="currentQuestionDetail.difficulty" disabled :max="5" />
+            </el-descriptions-item>
+            <el-descriptions-item label="题目内容" :span="2">
+              <span class="detail-value content-text">{{ currentQuestionDetail.content }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="题目描述" :span="2">
+              <span class="detail-value">{{ currentQuestionDetail.description || '无描述' }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="创建人ID" :span="1">
+              <span class="detail-value">{{ currentQuestionDetail.creatorId || '未知' }}</span>
+            </el-descriptions-item>
+            <el-descriptions-item label="创建时间" :span="1">
+              <span class="detail-value">{{ new Date(currentQuestionDetail.createTime).toLocaleString('zh-CN') }}</span>
+            </el-descriptions-item>
+          </el-descriptions>
+        </div>
+
+        <!-- 选项和答案区域 -->
+        <div class="detail-section">
+          <h3 class="detail-section-title">答案信息</h3>
+          <div v-if="currentQuestionDetail.type === 1 || currentQuestionDetail.type === 2" class="options-container">
+            <div class="option-item" v-if="currentQuestionDetail.questionInfo?.optionA">
+              <span class="option-label">A.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionA }}</span>
+            </div>
+            <div class="option-item" v-if="currentQuestionDetail.questionInfo?.optionB">
+              <span class="option-label">B.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionB }}</span>
+            </div>
+            <div class="option-item" v-if="currentQuestionDetail.questionInfo?.optionC">
+              <span class="option-label">C.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionC }}</span>
+            </div>
+            <div class="option-item" v-if="currentQuestionDetail.questionInfo?.optionD">
+              <span class="option-label">D.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionD }}</span>
+            </div>
+            <div class="option-item" v-if="currentQuestionDetail.type === 2 && currentQuestionDetail.questionInfo?.optionE">
+              <span class="option-label">E.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionE }}</span>
+            </div>
+            <div class="option-item" v-if="currentQuestionDetail.type === 2 && currentQuestionDetail.questionInfo?.optionF">
+              <span class="option-label">F.</span>
+              <span class="option-text">{{ currentQuestionDetail.questionInfo.optionF }}</span>
+            </div>
+          </div>
+
+          <el-descriptions :column="1" border class="answer-section">
+            <el-descriptions-item label="正确答案">
+              <el-tag type="success" class="answer-tag">{{ currentQuestionDetail.questionInfo?.answer || '未设置' }}</el-tag>
+            </el-descriptions-item>
+            <el-descriptions-item label="答案解析">
+              <span class="detail-value analysis-text">{{ currentQuestionDetail.questionInfo?.analysis || '无解析' }}</span>
+            </el-descriptions-item>
+          </el-descriptions>
+        </div>
+      </div>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button type="primary" @click="questionDetailDialogVisible = false">关闭</el-button>
+        </div>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -335,7 +525,7 @@
 import { ref, onMounted, reactive } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Edit, Delete, Search, Plus } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, Plus, InfoFilled } from '@element-plus/icons-vue'
 
 // 数据相关
 const categoryList = ref([])
@@ -351,6 +541,18 @@ const searchKeyword = ref('')
 const dialogVisible = ref(false)
 const dialogTitle = ref('')
 const isAdd = ref(false)
+
+// 详情对话框相关
+const detailDialogVisible = ref(false)
+const currentDetail = ref({})
+const categoryStats = ref({
+  totalQuestions: 0,
+  singleChoice: 0,
+  multipleChoice: 0,
+  judgeChoice: 0,
+  easyQuestions: 0,
+  hardQuestions: 0
+})
 
 // 分类表单
 const form = reactive({
@@ -572,6 +774,49 @@ function deleteCategory(id) {
   })
 }
 
+// 显示详情对话框
+function showDetailDialog(row) {
+  currentDetail.value = { ...row }
+  detailDialogVisible.value = true
+  // 获取该分类的题目统计数据
+  getCategoryStats(row.name)
+}
+
+// 获取分类的题目统计
+function getCategoryStats(categoryName) {
+  request({
+    method: 'get',
+    url: 'http://127.0.0.1:8080/questionListByPage',
+    params: {
+      pageSize: 1000,
+      pageNum: 1
+    }
+  }).then(res => {
+    const allQuestions = res.data.data.list || []
+    const categoryQuestions = allQuestions.filter(q => q.subject === categoryName)
+
+    // 统计各种类型的题目数量
+    categoryStats.value = {
+      totalQuestions: categoryQuestions.length,
+      singleChoice: categoryQuestions.filter(q => q.type === 1).length,
+      multipleChoice: categoryQuestions.filter(q => q.type === 2).length,
+      judgeChoice: categoryQuestions.filter(q => q.type === 3).length,
+      easyQuestions: categoryQuestions.filter(q => q.difficulty <= 2).length,
+      hardQuestions: categoryQuestions.filter(q => q.difficulty >= 4).length
+    }
+  }).catch(err => {
+    console.error('获取题目统计失败:', err)
+    categoryStats.value = {
+      totalQuestions: 0,
+      singleChoice: 0,
+      multipleChoice: 0,
+      judgeChoice: 0,
+      easyQuestions: 0,
+      hardQuestions: 0
+    }
+  })
+}
+
 // 组件挂载时获取数据
 onMounted(() => {
   getData()
@@ -626,6 +871,10 @@ const questionRules = {
     { required: true, message: '请输入正确答案', trigger: 'blur' }
   ]
 }
+
+// 题目详情相关
+const questionDetailDialogVisible = ref(false)
+const currentQuestionDetail = ref({})
 
 // 管理题目
 function manageQuestions(row) {
@@ -845,6 +1094,12 @@ function deleteQuestionFromCategory(id) {
     // 用户取消删除
   })
 }
+
+// 显示题目详情
+function showQuestionDetail(row) {
+  currentQuestionDetail.value = { ...row }
+  questionDetailDialogVisible.value = true
+}
 </script>
 
 <style scoped>
@@ -910,10 +1165,10 @@ function deleteQuestionFromCategory(id) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px; /* 按钮间距，视觉舒适 */
+  gap: 12px;
 }
 
-.edit-btn, .delete-btn, .question-manage-btn {
+.edit-btn, .delete-btn, .detail-btn, .question-manage-btn {
   padding: 6px 14px;
   font-size: 13px;
   height: 32px;
@@ -921,7 +1176,13 @@ function deleteQuestionFromCategory(id) {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px; /* 图标与文字间距 */
+  gap: 4px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .edit-btn {
@@ -935,17 +1196,41 @@ function deleteQuestionFromCategory(id) {
   background-color: #409eff;
   color: #fff;
   border-color: #409eff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(64, 158, 255, 0.2);
 }
 
 .delete-btn {
+  color: #fff;
   background-color: #fe8b82;
-  border-color: #fecaca;
-  transition: all 0.2s ease;
+  border-color: #fe8b82;
 }
 
 .delete-btn:hover {
   background-color: #ef4444;
   border-color: #ef4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.2);
+}
+
+.detail-btn {
+  color: #606266;
+  background-color: #f4f4f5;
+  border-color: #e9e9eb;
+}
+
+.detail-btn:hover {
+  background-color: #909399;
+  color: #fff;
+  border-color: #909399;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(144, 147, 153, 0.2);
+}
+
+/* 按钮激活状态（点击时） */
+.edit-btn:active, .delete-btn:active, .detail-btn:active, .question-manage-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .question-manage-btn {
@@ -958,6 +1243,8 @@ function deleteQuestionFromCategory(id) {
 .question-manage-btn:hover {
   background-color: #529b2e;
   border-color: #67c23a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(103, 194, 58, 0.2);
 }
 
 /* 题目管理对话框样式 */
@@ -1023,6 +1310,82 @@ function deleteQuestionFromCategory(id) {
   resize: vertical;
 }
 
+/* 详情对话框样式 */
+.detail-container {
+  padding: 10px;
+}
+
+.detail-section {
+  margin-bottom: 25px;
+}
+
+.detail-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #409eff;
+}
+
+.detail-value {
+  color: #606266;
+  font-weight: 500;
+}
+
+/* 统计卡片样式 */
+.stat-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+  border-radius: 8px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #909399;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #303133;
+}
+
+.stat-single {
+  color: #409eff;
+}
+
+.stat-multiple {
+  color: #67c23a;
+}
+
+.stat-judge {
+  color: #f9a825;
+}
+
+.stat-easy {
+  color: #95de64;
+}
+
+.stat-hard {
+  color: #ff4d4f;
+}
+
+/* 固定列样式 */
+.el-table__fixed-right {
+  height: 100% !important;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, 0.1);
+}
+
 /* 响应式调整 */
 @media (max-width: 768px) {
   .search-bar {
@@ -1049,5 +1412,83 @@ function deleteQuestionFromCategory(id) {
     flex-direction: column;
     align-items: stretch;
   }
+
+  /* 移动端确保操作栏可见 */
+  .el-table__fixed-right {
+    position: sticky !important;
+    right: 0;
+    z-index: 10;
+  }
+
+  .operation-btn-group {
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .edit-btn, .delete-btn, .detail-btn, .question-manage-btn {
+    flex: 1;
+    min-width: 60px;
+    padding: 8px 12px;
+    font-size: 12px;
+    height: 36px;
+  }
+}
+
+/* 题目详情对话框样式 */
+.question-detail-container {
+  padding: 10px;
+}
+
+.content-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
+}
+
+.options-container {
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.option-item:last-child {
+  border-bottom: none;
+}
+
+.option-label {
+  font-weight: 600;
+  color: #409eff;
+  min-width: 30px;
+  flex-shrink: 0;
+}
+
+.option-text {
+  color: #606266;
+  line-height: 1.6;
+}
+
+.answer-section {
+  margin-top: 15px;
+}
+
+.answer-tag {
+  font-size: 14px;
+  padding: 6px 12px;
+  font-weight: 500;
+}
+
+.analysis-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  line-height: 1.6;
 }
 </style>
