@@ -175,16 +175,14 @@
                 @change="handleAnswerChange"
                 class="options-container judge-options-vertical"
               >
-                <div class="option-wrapper judge-vertical">
-                  <el-radio label="1" class="option-item judge-option-vertical">
-                    <span class="option-label judge-label correct">√</span>
-                    <span class="option-text">正确</span>
-                  </el-radio>
-                </div>
-                <div class="option-wrapper judge-vertical">
-                  <el-radio label="0" class="option-item judge-option-vertical">
-                    <span class="option-label judge-label wrong">×</span>
-                    <span class="option-text">错误</span>
+                <div
+                  v-for="(option, index) in parseOptions(currentQuestion.options)"
+                  :key="`${currentQuestion.id}-${option.key}-${index}`"
+                  class="option-wrapper judge-vertical"
+                >
+                  <el-radio :label="option.key" class="option-item judge-option-vertical">
+                    <span class="option-label judge-label">{{ option.key }}</span>
+                    <span class="option-text" v-html="option.value"></span>
                   </el-radio>
                 </div>
               </el-radio-group>
@@ -300,6 +298,7 @@ const autoSaveInterval = ref(null)  // 自动保存定时器
 const submitDialogVisible = ref(false)
 const examStartTime = ref(null)  // 考试开始时间
 const examDataLoaded = ref(false)  // 考试数据是否已完全加载
+const isSubmitting = ref(false)  // 是否正在提交（防止重复提交）
 
 // 计算属性
 const currentQuestion = computed(() => {
@@ -737,6 +736,11 @@ const startAutoSave = () => {
 
 // 更新剩余时间
 const updateRemainingTime = () => {
+  // 如果正在提交，不再执行任何操作
+  if (isSubmitting.value) {
+    return
+  }
+
   remainingTime.value--
 
   // 每60秒同步一次服务器时间，确保准确性
@@ -745,9 +749,16 @@ const updateRemainingTime = () => {
   }
 
   if (remainingTime.value <= 0) {
+    // 标记为正在提交，防止重复触发
+    isSubmitting.value = true
     // 在自动提交前再次验证服务器时间
     remainingTime.value = 0
-    clearInterval(timerInterval.value)
+
+    // 清除定时器
+    if (timerInterval.value) {
+      clearInterval(timerInterval.value)
+      timerInterval.value = null
+    }
 
     // 验证服务器时间，确认考试确实已结束
     validateTimeBeforeSubmit()
@@ -789,6 +800,11 @@ const syncTimeWithServer = async () => {
 
 // 提交前验证时间
 const validateTimeBeforeSubmit = async () => {
+  // 如果正在提交，不再执行
+  if (isSubmitting.value) {
+    return
+  }
+
   try {
     ElMessage.info('正在验证考试时间...')
 
@@ -807,6 +823,7 @@ const validateTimeBeforeSubmit = async () => {
       // 如果服务器显示还有时间，继续考试
       if (serverRemainingTime > 0) {
         remainingTime.value = Math.round(serverRemainingTime * 60)
+        isSubmitting.value = false // 重置提交标志
         ElMessage.success('时间验证完成，继续考试')
         startTimer() // 重新开始计时
         return
@@ -822,14 +839,46 @@ const validateTimeBeforeSubmit = async () => {
     // 验证失败时为了安全，不自动提交，而是继续考试
     ElMessage.warning('时间验证失败，继续考试以确保数据安全')
     remainingTime.value = 300 // 给5分钟额外时间
+    isSubmitting.value = false // 重置提交标志
     startTimer()
   }
 }
 
 // 自动提交考试
 const autoSubmitExam = async () => {
+  let loadingInstance = null
   try {
-    await request({
+    ElMessage.warning('考试时间已到，系统正在自动提交...')
+
+    loadingInstance = ElLoading.service({
+      lock: true,
+      text: '考试时间已到，正在自动提交并计算成绩...',
+      background: 'rgba(0, 0, 0, 0.7)'
+    })
+
+    console.log('自动提交考试，考试记录对象:', examData.value.examRecord)
+    console.log('自动提交考试，考试记录ID:', examData.value.examRecord?.id)
+
+    if (!examData.value.examRecord || !examData.value.examRecord.id) {
+      console.error('考试记录ID不存在')
+      if (loadingInstance) {
+        loadingInstance.close()
+      }
+      ElMessage.error('考试记录异常')
+      router.push('/user/examList')
+      return
+    }
+
+    // 在自动提交前最后一次保存所有答案，确保最后一题的答案也能保存
+    console.log('=== 自动提交前最后一次保存答案 ===')
+    try {
+      await saveExamProgress()
+      console.log('自动提交前答案保存完成')
+    } catch (error) {
+      console.error('自动提交前保存答案失败:', error)
+    }
+
+    const res = await request({
       method: 'post',
       url: 'http://127.0.0.1:8080/onlineExam/submitExam',
       data: {
@@ -837,11 +886,70 @@ const autoSubmitExam = async () => {
       }
     })
 
-    ElMessage.success('考试已自动提交')
-    router.push('/user/examList')
+    // 关闭加载
+    if (loadingInstance) {
+      loadingInstance.close()
+    }
+
+    // 清除本地存储的标记数据
+    clearMarkedQuestions()
+
+    // 清理定时器
+    if (timerInterval.value) {
+      clearInterval(timerInterval.value)
+    }
+    if (autoSaveInterval.value) {
+      clearInterval(autoSaveInterval.value)
+    }
+
+    if (res.data.code === 0) {
+      // 停止定时器，防止重复提交
+      timerInterval.value = null
+      autoSaveInterval.value = null
+
+      // 显示自动提交成功消息
+      ElMessageBox.alert(
+        `考试时间已到，系统已自动提交！\n您的得分：${res.data.data.totalScore}分\n考试状态：${res.data.data.passStatus}`,
+        '自动提交成功',
+        {
+          confirmButtonText: '查看详细结果',
+          type: 'success',
+          callback: () => {
+            // 跳转到考试结果页面
+            router.push(`/user/examResult/${examData.value.examRecord.id}`)
+          }
+        }
+      )
+    } else {
+      ElMessage.error('自动提交考试失败：' + res.data.msg)
+      // 提交失败也跳转到考试列表，防止用户留在页面
+      setTimeout(() => {
+        router.push('/user/examList')
+      }, 2000)
+    }
   } catch (error) {
+    // 确保关闭加载
+    if (loadingInstance) {
+      loadingInstance.close()
+    }
+
+    // 清理定时器
+    if (timerInterval.value) {
+      clearInterval(timerInterval.value)
+      timerInterval.value = null
+    }
+    if (autoSaveInterval.value) {
+      clearInterval(autoSaveInterval.value)
+      autoSaveInterval.value = null
+    }
+
     console.error('自动提交考试失败:', error)
-    ElMessage.error('自动提交考试失败')
+    ElMessage.error('自动提交考试失败，系统将返回考试列表')
+
+    // 出错后也跳转到考试列表
+    setTimeout(() => {
+      router.push('/user/examList')
+    }, 2000)
   }
 }
 

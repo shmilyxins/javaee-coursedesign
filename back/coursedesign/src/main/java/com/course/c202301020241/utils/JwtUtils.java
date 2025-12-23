@@ -21,8 +21,8 @@ public class JwtUtils {
     @Value("${jwt.secret:defaultSecret1234567890abcdef1234567890abcdef}")
     private String secret;
 
-    // 从配置文件注入过期时间（毫秒），默认2小时
-    @Value("${jwt.expiration:7200000}")
+    // 从配置文件注入过期时间（毫秒），默认12小时
+    @Value("${jwt.expiration:43200000}")
     private long expiration;
 
     // 生成密钥对象（新版要求使用SecretKey而非字符串直接签名）

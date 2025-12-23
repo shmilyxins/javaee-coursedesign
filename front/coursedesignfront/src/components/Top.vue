@@ -21,10 +21,6 @@
               <el-icon><User /></el-icon>
               个人资料
             </el-dropdown-item>
-            <el-dropdown-item command="settings">
-              <el-icon><Setting /></el-icon>
-              系统设置
-            </el-dropdown-item>
             <el-dropdown-item divided command="logout">
               <el-icon><SwitchButton /></el-icon>
               退出登录
@@ -37,9 +33,9 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowDown, User, Setting, SwitchButton } from '@element-plus/icons-vue'
+import { ArrowDown, User, SwitchButton } from '@element-plus/icons-vue'
 import { ElMessageBox, ElMessage } from 'element-plus'
 
 const router = useRouter()
@@ -58,30 +54,43 @@ const userRoleClass = computed(() => {
   return userRole.value === '0' ? 'admin-role' : 'user-role'
 })
 
-onMounted(() => {
-  // 检查用户是否已登录
+// 刷新用户信息的方法
+const refreshUserInfo = () => {
   const storedUsername = localStorage.getItem('username')
   const storedUserRole = localStorage.getItem('userRole')
   const storedUserAvatar = localStorage.getItem('userAvatar')
-  
+
   if (storedUsername && storedUserRole) {
     isLoggedIn.value = true
     username.value = storedUsername
     userRole.value = storedUserRole
-	userAvatar.value = storedUserAvatar
+    userAvatar.value = storedUserAvatar
   }
+}
+
+onMounted(() => {
+  // 检查用户是否已登录
+  refreshUserInfo()
+
+  // 监听头像更新事件
+  window.addEventListener('userAvatarUpdated', refreshUserInfo)
+})
+
+// 组件卸载时移除事件监听
+onUnmounted(() => {
+  window.removeEventListener('userAvatarUpdated', refreshUserInfo)
 })
 
 // 处理用户下拉菜单命令
 const handleUserCommand = (command) => {
   switch (command) {
     case 'profile':
-      // 可以跳转到个人资料页面
-      console.log('查看个人资料')
-      break
-    case 'settings':
-      // 可以跳转到系统设置页面
-      console.log('系统设置')
+      // 跳转到个人资料页面
+      if (userRole.value === '0') {
+        router.push('/admin/userProfile')
+      } else {
+        router.push('/user/userProfile')
+      }
       break
     case 'logout':
       logout()

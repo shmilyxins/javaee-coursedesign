@@ -14,7 +14,31 @@
             clearable
             @clear="handleSearch"
             @keyup.enter="handleSearch"
+            style="width: 180px;"
           />
+        </el-form-item>
+        <el-form-item label="考试地点">
+          <el-input
+            v-model="searchForm.examPlace"
+            placeholder="请输入考试地点"
+            clearable
+            @clear="handleSearch"
+            @keyup.enter="handleSearch"
+            style="width: 150px;"
+          />
+        </el-form-item>
+        <el-form-item label="考试状态">
+          <el-select
+            v-model="searchForm.status"
+            placeholder="请选择"
+            clearable
+            @change="handleSearch"
+            style="width: 120px;"
+          >
+            <el-option label="未开始" :value="0"></el-option>
+            <el-option label="进行中" :value="1"></el-option>
+            <el-option label="已结束" :value="2"></el-option>
+          </el-select>
         </el-form-item>
         <el-form-item>
           <el-button type="primary" @click="handleSearch">搜索</el-button>
@@ -124,14 +148,14 @@
             >
               查看详情
             </el-button>
-            <!-- 已结束的考试显示已结束按钮 -->
+            <!-- 已结束的考试显示未参与按钮 -->
             <el-button
               v-else-if="getExamStatusByTime(scope.row) === 2"
               type="info"
               size="small"
               disabled
             >
-              已结束
+              未参与
             </el-button>
             <!-- 未开始的考试显示未开始按钮 -->
             <el-button
@@ -187,7 +211,9 @@ const router = useRouter()
 const loading = ref(false)
 const examList = ref([])
 const searchForm = ref({
-  name: ''
+  name: '',
+  examPlace: '',
+  status: null
 })
 const pagination = ref({
   pageNum: 1,
@@ -280,7 +306,12 @@ const handleTabChange = (tab) => {
 
 // 搜索考试
 const handleSearch = () => {
-  if (!searchForm.value.name) {
+  // 检查是否有任何搜索条件
+  const hasSearchConditions = searchForm.value.name?.trim() ||
+                                searchForm.value.examPlace?.trim() ||
+                                searchForm.value.status !== null
+
+  if (!hasSearchConditions) {
     fetchExamList()
     return
   }
@@ -290,16 +321,45 @@ const handleSearch = () => {
     method: 'get',
     url: 'http://127.0.0.1:8080/examArrangement/searchExamArrangementsByPage',
     params: {
-      name: searchForm.value.name,
+      name: searchForm.value.name || '',
       pageNum: pagination.value.pageNum,
       pageSize: pagination.value.pageSize
     }
   }).then(res => {
     if (res.data.code === 0 && res.data.data) {
-      // 过滤出未开始和进行中的考试
-      const filteredList = (res.data.data.list || []).filter(
-        exam => exam.status === 0 || exam.status === 1
-      )
+      let filteredList = (res.data.data.list || [])
+
+      // 前端多条件过滤
+      if (searchForm.value.name?.trim()) {
+        filteredList = filteredList.filter(exam =>
+          exam.name && exam.name.toLowerCase().includes(searchForm.value.name.toLowerCase().trim())
+        )
+      }
+
+      if (searchForm.value.examPlace?.trim()) {
+        filteredList = filteredList.filter(exam =>
+          exam.examPlace && exam.examPlace.toLowerCase().includes(searchForm.value.examPlace.toLowerCase().trim())
+        )
+      }
+
+      if (searchForm.value.status !== null) {
+        filteredList = filteredList.filter(exam => {
+          // 基于时间的实时状态
+          const currentTimeBasedStatus = getExamStatusByTime(exam)
+          return currentTimeBasedStatus === searchForm.value.status
+        })
+      }
+
+      // 如果是"全部"标签页，显示所有未开始的考试
+      // 如果是其他标签页，过滤逻辑已在fetchExamList中处理
+      if (activeTab.value === 'all') {
+        // 只显示未开始和进行中的考试（不包括已结束的）
+        filteredList = filteredList.filter(exam => {
+          const currentTimeBasedStatus = getExamStatusByTime(exam)
+          return currentTimeBasedStatus === 0 || currentTimeBasedStatus === 1
+        })
+      }
+
       examList.value = filteredList
       pagination.value.total = filteredList.length
     } else {
@@ -316,6 +376,8 @@ const handleSearch = () => {
 // 重置搜索
 const handleReset = () => {
   searchForm.value.name = ''
+  searchForm.value.examPlace = ''
+  searchForm.value.status = null
   pagination.value.pageNum = 1
   fetchExamList()
 }
@@ -603,20 +665,9 @@ const fetchUserExamRecords = async () => {
 
 // 判断考试是否已完成
 const isExamCompleted = (exam) => {
-  // 优先检查用户是否真的已提交过该考试
-  if (completedExams.value.has(exam.id)) {
-    return true
-  }
-
-  // 如果没有记录，基于考试时间状态判断
-  const currentTimeBasedStatus = getExamStatusByTime(exam)
-
-  // 如果考试已结束，认为已完成（即使没有提交记录）
-  if (currentTimeBasedStatus === 2) {
-    return true
-  }
-
-  return false
+  // 只有真正参加并提交过考试的用户才算已完成
+  // 不能仅凭考试时间判断
+  return completedExams.value.has(exam.id)
 }
 
 // 格式化日期时间

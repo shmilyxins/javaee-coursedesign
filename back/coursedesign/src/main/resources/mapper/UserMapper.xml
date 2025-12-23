@@ -224,7 +224,19 @@
     </delete>
 
     <update id="updateUser" parameterType="com.course.c202301020241.model.User">
-        update user set username=#{username},password=#{password},email=#{email},phone=#{phone},role=#{role},status=#{status},update_time=NOW() where id=#{id}
+        update user
+        <set>
+            username=#{username},
+            <if test="password != null">
+                password=#{password},
+            </if>
+            email=#{email},
+            phone=#{phone},
+            role=#{role},
+            status=#{status},
+            update_time=NOW()
+        </set>
+        where id=#{id}
     </update>
     <update id="updateUserInfo" parameterType="com.course.c202301020241.model.UserInfo">
         update user_info set real_name= #{realName},gender= #{gender},avatar= #{avatar} where user_id= #{userId}

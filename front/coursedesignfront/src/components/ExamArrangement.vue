@@ -12,6 +12,7 @@
               placeholder="请输入考试名称"
               style="width: 180px;"
               clearable
+              @keyup.enter="searchExamArrangement"
             >
             </el-input>
           </div>
@@ -36,17 +37,36 @@
           </div>
         </div>
       </div>
-      
+
+      <!-- 批量操作按钮组 -->
+      <div class="batch-operations" v-if="selectedExams.length > 0">
+        <div class="batch-info">
+          <el-icon><Select /></el-icon>
+          <span class="selected-count">已选择 {{ selectedExams.length }} 个考试</span>
+        </div>
+        <div class="batch-buttons">
+          <el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+            <el-icon><Delete /></el-icon> 批量删除
+          </el-button>
+          <el-button @click="clearSelection" size="small" class="batch-btn">
+            <el-icon><CloseBold /></el-icon> 清空选择
+          </el-button>
+        </div>
+      </div>
+
       <!-- 考试安排表格 -->
-      <el-table 
-        :data="examArrangementList" 
-        border 
+      <el-table
+        :data="examArrangementList"
+        border
         :cell-style="{ padding: '12px' }"
         style="width: 100%"
         :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
         empty-text="暂无数据"
         v-loading="loading"
+        @selection-change="handleSelectionChange"
+        ref="examTable"
       >
+        <el-table-column type="selection" width="55" align="center" />
         <el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
         <el-table-column prop="name" label="考试名称" width="150" align="center" show-overflow-tooltip></el-table-column>
         <el-table-column prop="paper.name" label="试卷名称" width="150" align="center" show-overflow-tooltip></el-table-column>
@@ -287,7 +307,7 @@
 import { ref, onMounted, reactive, watch, computed } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Edit, Delete, Search, Plus, View, Document, DataAnalysis, RefreshLeft } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, Plus, View, Document, DataAnalysis, RefreshLeft, Select, CloseBold } from '@element-plus/icons-vue'
 
 // 数据相关
 const examArrangementList = ref([])
@@ -296,6 +316,10 @@ const loading = ref(false)
 const total = ref(0)
 const pageSize = ref(10)
 const currentPage = ref(1)
+
+// 批量操作相关
+const selectedExams = ref([])
+const examTable = ref(null)
 
 // 用户ID到用户名的映射
 const userMap = ref(new Map())
@@ -678,6 +702,62 @@ function deleteExamArrangement(id) {
   })
 }
 
+// 批量操作相关函数
+
+// 处理表格选择变化
+function handleSelectionChange(selection) {
+  selectedExams.value = selection
+}
+
+// 清空选择
+function clearSelection() {
+  examTable.value.clearSelection()
+  selectedExams.value = []
+}
+
+// 批量删除
+function batchDelete() {
+  if (selectedExams.value.length === 0) {
+    ElMessage.warning('请选择要删除的考试安排')
+    return
+  }
+
+  const examIds = selectedExams.value.map(e => e.id)
+
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${selectedExams.value.length} 个考试安排吗？`,
+    '批量删除确认',
+    {
+      confirmButtonText: '确定删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+      dangerouslyUseHTMLString: true
+    }
+  ).then(() => {
+    // 逐个删除考试安排
+    const deletePromises = examIds.map(id =>
+      request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/examArrangement/deleteExamArrangement',
+        params: { id }
+      })
+    )
+
+    Promise.all(deletePromises)
+      .then(() => {
+        ElMessage.success(`成功删除 ${selectedExams.value.length} 个考试安排`)
+        clearSelection()
+        getData()
+      })
+      .catch((error) => {
+        ElMessage.error('批量删除失败，请重试')
+        console.error('批量删除失败:', error)
+      })
+  }).catch(() => {
+    // 用户取消操作
+  })
+}
+
 // 获取所有试卷
 function getAllPapers() {
   request({
@@ -898,6 +978,79 @@ onMounted(() => {
   margin-left: auto;
 }
 
+/* 批量操作区域样式 */
+.batch-operations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  margin: 16px 0;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border: 1px solid #e1e8ff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.batch-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #409eff;
+  font-weight: 500;
+}
+
+.batch-info .el-icon {
+  font-size: 18px;
+}
+
+.selected-count {
+  color: #1d4ed8;
+  font-size: 14px;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.batch-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.batch-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.batch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.batch-btn .el-icon {
+  font-size: 14px;
+}
+
 .pagination {
   margin-top: 20px;
   text-align: center;
@@ -1081,6 +1234,29 @@ onMounted(() => {
 
   .el-input {
     width: 100% !important;
+  }
+
+  .batch-operations {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .batch-info,
+  .batch-buttons {
+    justify-content: center;
+  }
+
+  .batch-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .batch-btn {
+    flex: 1;
+    min-width: 100px;
+    justify-content: center;
   }
 
   /* 移动端确保操作栏可见 */

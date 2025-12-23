@@ -2,25 +2,73 @@
 	<div class="user-management-container">
 		<h1 class="page-title">用户管理</h1>
 		<el-card class="main-card">
-			<div class="search-bar">
-				<el-input 
-					v-model="searchKeyword" 
-					placeholder="请输入用户名、真实姓名、邮箱或手机号"
-					style="width: 300px;" 
-					@keyup.enter="searchUser"
-					clearable
-				>
-					<template #prefix>
-						<el-icon class="search-icon"><Search /></el-icon>
-					</template>
-				</el-input>
-				<el-button type="success" @click="searchUser" class="search-btn">
-					<el-icon><Search /></el-icon> 搜索
-				</el-button>
-				<el-button @click="resetSearch" class="reset-btn">重置</el-button>
-				<el-button type="primary" @click="addUser" class="add-btn">
-					<el-icon><Plus /></el-icon> 增加用户
-				</el-button>
+			<!-- 筛选搜索区域 -->
+			<div class="filter-section">
+				<div class="filter-row">
+					<div class="filter-item">
+						<label class="filter-label">用户名：</label>
+						<el-input
+							v-model="searchForm.username"
+							placeholder="请输入用户名"
+							clearable
+							style="width: 130px;"
+							@keyup.enter="searchUser"
+						/>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">真实姓名：</label>
+						<el-input
+							v-model="searchForm.realName"
+							placeholder="请输入真实姓名"
+							clearable
+							style="width: 120px;"
+							@keyup.enter="searchUser"
+						/>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">邮箱：</label>
+						<el-input
+							v-model="searchForm.email"
+							placeholder="请输入邮箱"
+							clearable
+							style="width: 150px;"
+							@keyup.enter="searchUser"
+						/>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">手机号：</label>
+						<el-input
+							v-model="searchForm.phone"
+							placeholder="请输入手机号"
+							clearable
+							style="width: 130px;"
+							@keyup.enter="searchUser"
+						/>
+					</div>
+					<div class="filter-item">
+						<label class="filter-label">状态：</label>
+						<el-select
+							v-model="searchForm.status"
+							placeholder="全部"
+							clearable
+							style="width: 90px;"
+						>
+							<el-option label="启用" :value="1" />
+							<el-option label="禁用" :value="0" />
+						</el-select>
+					</div>
+					<div class="filter-item filter-actions">
+						<el-button type="primary" @click="searchUser">
+							<el-icon><Search /></el-icon> 搜索
+						</el-button>
+						<el-button @click="resetSearch" class="reset-btn">
+							<el-icon><RefreshLeft /></el-icon> 重置
+						</el-button>
+						<el-button type="success" @click="addUser" class="add-btn">
+							<el-icon><Plus /></el-icon> 增加用户
+						</el-button>
+					</div>
+				</div>
 			</div>
 
 			<!-- 批量操作按钮组 -->
@@ -347,6 +395,7 @@
 		Delete,
 		UploadFilled,
 		Search,
+		RefreshLeft,
 		Plus,
 		View,
 		User,
@@ -544,22 +593,69 @@
 	}
 	
 	// 搜索功能
-	const searchKeyword = ref('')
+	// 多条件搜索表单
+	const searchForm = reactive({
+		username: '',
+		realName: '',
+		email: '',
+		phone: '',
+		status: null
+	})
 
+	// 多条件搜索
 	function searchUser() {
-		if (!searchKeyword.value.trim()) {
+		// 检查是否有搜索条件
+		const hasCondition =
+			searchForm.username ||
+			searchForm.realName ||
+			searchForm.email ||
+			searchForm.phone ||
+			searchForm.status !== null
+
+		// 如果没有任何搜索条件，加载所有数据
+		if (!hasCondition) {
 			getData()
 			return
 		}
-		
+
 		loading.value = true
+
+		// 获取全部数据后在前端进行多条件过滤
 		request({
 			method: 'get',
-			url: 'http://127.0.0.1:8080/searchUser',
-			params: { keyword: searchKeyword.value }
+			url: 'http://127.0.0.1:8080/userInfoList'
 		}).then(res => {
-			userInfoList.value = res.data.data || []
-			total.value = userInfoList.value.length
+			let filteredList = res.data.data || []
+
+			// 前端多条件过滤（所有条件都是AND关系）
+			if (searchForm.username) {
+				filteredList = filteredList.filter(user =>
+					user.username && user.username.toLowerCase().includes(searchForm.username.toLowerCase())
+				)
+			}
+			if (searchForm.realName) {
+				filteredList = filteredList.filter(user =>
+					user.userInfo && user.userInfo.realName && user.userInfo.realName.includes(searchForm.realName)
+				)
+			}
+			if (searchForm.email) {
+				filteredList = filteredList.filter(user =>
+					user.email && user.email.toLowerCase().includes(searchForm.email.toLowerCase())
+				)
+			}
+			if (searchForm.phone) {
+				filteredList = filteredList.filter(user =>
+					user.phone && user.phone.includes(searchForm.phone)
+				)
+			}
+			if (searchForm.status !== null) {
+				filteredList = filteredList.filter(user =>
+					user.status === searchForm.status
+				)
+			}
+
+			userInfoList.value = filteredList
+			total.value = filteredList.length
 		}).catch(err => {
 			ElMessage.error('搜索失败')
 			console.error(err)
@@ -569,7 +665,11 @@
 	}
 
 	function resetSearch() {
-		searchKeyword.value = ''
+		searchForm.username = ''
+		searchForm.realName = ''
+		searchForm.email = ''
+		searchForm.phone = ''
+		searchForm.status = null
 		getData()
 	}
 
@@ -718,14 +818,34 @@
   overflow: hidden;
 }
 
-.search-bar {
-  display: flex;
-  align-items: center;
+/* 筛选区域样式 */
+.filter-section {
   padding: 15px 20px;
   background-color: #fff;
   border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
   gap: 15px;
   flex-wrap: wrap;
+}
+
+.filter-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filter-label {
+  white-space: nowrap;
+  color: #606266;
+  font-size: 14px;
+}
+
+.filter-actions {
+  margin-left: auto;
 }
 
 .search-icon {

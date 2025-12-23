@@ -4,6 +4,7 @@ import com.course.c202301020241.mapper.UserMapper;
 import com.course.c202301020241.model.User;
 import com.course.c202301020241.model.UserInfo;
 import com.course.c202301020241.service.UserService;
+import com.course.c202301020241.utils.PasswordUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +24,9 @@ public class UserServiceImpl implements UserService {
     public boolean register(User user) {
         user.setStatus(1);
         user.setRole(1); // 默认普通用户角色
+        // 使用BCrypt加密密码后再存储到数据库
+        String encodedPassword = PasswordUtil.encode(user.getPassword());
+        user.setPassword(encodedPassword);
         int result = userMapper.addUser(user);
         UserInfo userInfo = user.getUserInfo();
         if (userInfo != null) {
@@ -38,7 +42,8 @@ public class UserServiceImpl implements UserService {
     public User login(String username, String password) {
         // 使用新的方法获取包含用户详细信息的用户对象
         User user = userMapper.findUserWithInfoByName(username);
-        if (user != null && user.getPassword().equals(password)) {
+        // 使用BCrypt验证密码
+        if (user != null && PasswordUtil.matches(password, user.getPassword())) {
             return user;
         }
         return null;
@@ -84,6 +89,9 @@ public class UserServiceImpl implements UserService {
     @Override
     public int addUser(User user) {
         user.setRole(1); // 默认普通用户角色
+        // 使用BCrypt加密密码后再存储到数据库
+        String encodedPassword = PasswordUtil.encode(user.getPassword());
+        user.setPassword(encodedPassword);
         int result = userMapper.addUser(user);
         if (result > 0 && user.getUserInfo() != null && userMapper.addUserInfo(user.getUserInfo()) > 0)
             return result;
@@ -92,6 +100,17 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public int updateUser(User user) {
+        // 如果密码不为空且不是BCrypt哈希格式，说明需要更新密码
+        // 空字符串或空白字符串不更新密码
+        if (user.getPassword() != null &&
+            !user.getPassword().trim().isEmpty() &&
+            !PasswordUtil.isValidBCryptHash(user.getPassword())) {
+            String encodedPassword = PasswordUtil.encode(user.getPassword());
+            user.setPassword(encodedPassword);
+        } else if (user.getPassword() != null && user.getPassword().trim().isEmpty()) {
+            // 密码为空字符串，不更新密码字段
+            user.setPassword(null);
+        }
         int result = userMapper.updateUser(user);
         if (result > 0 && user.getUserInfo() != null && userMapper.updateUserInfo(user.getUserInfo()) > 0)
             return result;

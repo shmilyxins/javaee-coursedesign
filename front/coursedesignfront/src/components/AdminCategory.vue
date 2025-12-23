@@ -12,6 +12,7 @@
               placeholder="请输入分类名称"
               style="width: 180px;"
               clearable
+              @keyup.enter="searchCategory"
             >
             </el-input>
           </div>
@@ -22,6 +23,7 @@
               placeholder="请输入描述关键词"
               style="width: 180px;"
               clearable
+              @keyup.enter="searchCategory"
             >
             </el-input>
           </div>
@@ -46,16 +48,38 @@
         </div>
       </div>
       
+      <!-- 批量操作按钮组 -->
+      <div class="batch-operations" v-if="selectedCategories.length > 0">
+        <div class="batch-info">
+          <el-icon><Select /></el-icon>
+          <span class="selected-count">已选择 {{ selectedCategories.length }} 个分类</span>
+        </div>
+        <div class="batch-buttons">
+          <el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+            <el-icon><Delete /></el-icon> 批量删除
+          </el-button>
+          <el-button type="warning" @click="batchChangeStatus" size="small" class="batch-btn">
+            <el-icon><Setting /></el-icon> 批量修改状态
+          </el-button>
+          <el-button @click="clearSelection" size="small" class="batch-btn">
+            <el-icon><CloseBold /></el-icon> 清空选择
+          </el-button>
+        </div>
+      </div>
+
       <!-- 分类表格 -->
-      <el-table 
-        :data="categoryList" 
-        border 
+      <el-table
+        :data="categoryList"
+        border
         :cell-style="{ padding: '12px' }"
         style="width: 100%"
         :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
         empty-text="暂无数据"
         v-loading="loading"
+        @selection-change="handleSelectionChange"
+        ref="categoryTable"
       >
+        <el-table-column type="selection" width="55" align="center"></el-table-column>
         <el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
         <el-table-column prop="name" label="分类名称" width="150" align="center" show-overflow-tooltip></el-table-column>
         <el-table-column prop="description" label="分类描述" width="200" align="center" show-overflow-tooltip></el-table-column>
@@ -275,6 +299,64 @@
       </template>
     </el-dialog>
 
+    <!-- 批量修改状态对话框 -->
+    <el-dialog
+      v-model="batchStatusDialogVisible"
+      title="批量修改状态"
+      width="500px"
+      :before-close="handleBatchStatusClose"
+      :destroy-on-close="true"
+    >
+      <div class="batch-status-content">
+        <p class="batch-status-info">
+          <el-icon><Warning /></el-icon>
+          已选择 <span class="highlight">{{ selectedCategories.length }}</span> 个分类，请选择要设置的状态：
+        </p>
+
+        <div class="status-selector">
+          <el-form label-width="80px">
+            <el-form-item label="状态选择">
+              <el-select
+                v-model="selectedStatus"
+                placeholder="请选择状态"
+                style="width: 100%"
+                size="large"
+              >
+                <el-option
+                  v-for="item in statusOptions"
+                  :key="item.value"
+                  :label="item.label"
+                  :value="item.value"
+                >
+                  <div class="status-option">
+                    <el-tag
+                      :type="item.value === '启用' ? 'success' : 'danger'"
+                      size="small"
+                    >
+                      {{ item.label }}
+                    </el-tag>
+                  </div>
+                </el-option>
+              </el-select>
+            </el-form-item>
+          </el-form>
+        </div>
+      </div>
+
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="handleBatchStatusClose">取消</el-button>
+          <el-button
+            type="primary"
+            @click="confirmBatchStatusChange"
+            :loading="batchStatusLoading"
+          >
+            确定修改
+          </el-button>
+        </div>
+      </template>
+    </el-dialog>
+
     <!-- 题目管理对话框 -->
     <el-dialog 
       title="题目管理" 
@@ -301,6 +383,7 @@
                 placeholder="请输入题目内容"
                 style="width: 180px;"
                 clearable
+                @keyup.enter="searchQuestionsInCategory"
               >
               </el-input>
             </div>
@@ -339,18 +422,37 @@
             </div>
           </div>
         </div>
-        
+
+        <!-- 批量操作按钮组 -->
+        <div class="batch-operations" v-if="selectedQuestionsInDialog.length > 0">
+          <div class="batch-info">
+            <el-icon><Select /></el-icon>
+            <span class="selected-count">已选择 {{ selectedQuestionsInDialog.length }} 道题目</span>
+          </div>
+          <div class="batch-buttons">
+            <el-button type="danger" @click="batchDeleteQuestionsInDialog" size="small" class="batch-btn">
+              <el-icon><Delete /></el-icon> 批量删除
+            </el-button>
+            <el-button @click="clearQuestionSelection" size="small" class="batch-btn">
+              <el-icon><CloseBold /></el-icon> 清空选择
+            </el-button>
+          </div>
+        </div>
+
         <!-- 题目表格 -->
-        <el-table 
-          :data="questionList" 
-          border 
-          :cell-style="{ padding: '12px' }" 
+        <el-table
+          :data="questionList"
+          border
+          :cell-style="{ padding: '12px' }"
           style="width: 100%"
           :header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
           empty-text="暂无题目数据"
           v-loading="questionLoading"
           height="400"
+          @selection-change="handleQuestionSelectionChange"
+          ref="questionTableInDialog"
         >
+          <el-table-column type="selection" width="55" align="center" />
           <el-table-column label="ID" prop="id" align="center" width="80" />
           <el-table-column label="题目内容" prop="content" align="center" show-overflow-tooltip width="200" />
           <el-table-column label="答案" prop="questionInfo.answer" align="center" width="80" show-overflow-tooltip />
@@ -595,7 +697,7 @@
 import { ref, onMounted, reactive } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { Edit, Delete, Search, Plus, InfoFilled, RefreshLeft } from '@element-plus/icons-vue'
+import { Edit, Delete, Search, Plus, InfoFilled, RefreshLeft, Select, Setting, CloseBold, Warning } from '@element-plus/icons-vue'
 
 // 数据相关
 const categoryList = ref([])
@@ -603,6 +705,19 @@ const loading = ref(false)
 const total = ref(0)
 const pageSize = ref(10)
 const currentPage = ref(1)
+
+// 批量选择相关
+const selectedCategories = ref([])
+const categoryTable = ref(null)
+
+// 批量修改状态对话框相关
+const batchStatusDialogVisible = ref(false)
+const selectedStatus = ref('')
+const statusOptions = ref([
+  { label: '启用', value: '启用' },
+  { label: '禁用', value: '禁用' }
+])
+const batchStatusLoading = ref(false)
 
 // 用户ID到用户名的映射
 const userMap = ref(new Map())
@@ -907,6 +1022,122 @@ function deleteCategory(id) {
   })
 }
 
+// 处理选择变化
+function handleSelectionChange(selection) {
+  selectedCategories.value = selection
+}
+
+// 清空选择
+function clearSelection() {
+  categoryTable.value.clearSelection()
+  selectedCategories.value = []
+}
+
+// 批量删除
+function batchDelete() {
+  if (selectedCategories.value.length === 0) {
+    ElMessage.warning('请选择要删除的分类')
+    return
+  }
+
+  const categoryIds = selectedCategories.value.map(c => c.id)
+  const categoryNames = selectedCategories.value.map(c => `分类: ${c.name}`)
+
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${selectedCategories.value.length} 个分类吗`,
+    '批量删除确认',
+    {
+      confirmButtonText: '确定删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+      dangerouslyUseHTMLString: true
+    }
+  ).then(() => {
+    // 逐个删除分类
+    const deletePromises = categoryIds.map(id =>
+      request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/category/deleteCategory',
+        params: { id }
+      })
+    )
+
+    Promise.all(deletePromises)
+      .then(() => {
+        ElMessage.success(`成功删除 ${selectedCategories.value.length} 个分类`)
+        clearSelection()
+        getData()
+      })
+      .catch((error) => {
+        ElMessage.error('批量删除失败，请重试')
+        console.error('批量删除失败:', error)
+      })
+  }).catch(() => {
+    // 用户取消操作
+  })
+}
+
+// 批量修改状态
+function batchChangeStatus() {
+  if (selectedCategories.value.length === 0) {
+    ElMessage.warning('请选择要修改状态的分类')
+    return
+  }
+
+  // 重置选择状态并打开对话框
+  selectedStatus.value = '启用' // 默认选择启用
+  batchStatusDialogVisible.value = true
+}
+
+// 关闭批量修改状态对话框
+function handleBatchStatusClose() {
+  batchStatusDialogVisible.value = false
+  selectedStatus.value = ''
+}
+
+// 确认批量修改状态
+function confirmBatchStatusChange() {
+  if (!selectedStatus.value) {
+    ElMessage.warning('请选择状态')
+    return
+  }
+
+  batchStatusLoading.value = true
+
+  // 将文本状态转换为数字值
+  const status = selectedStatus.value === '启用' ? 1 : 0
+  const categoryIds = selectedCategories.value.map(c => c.id)
+
+  // 逐个更新状态
+  const updatePromises = selectedCategories.value.map(category =>
+    request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/category/updateCategory',
+      params: {
+        id: category.id,
+        name: category.name,
+        description: category.description,
+        status: status
+      }
+    })
+  )
+
+  Promise.all(updatePromises)
+    .then(() => {
+      ElMessage.success(`成功将 ${selectedCategories.value.length} 个分类状态设置为${selectedStatus.value}`)
+      handleBatchStatusClose()
+      clearSelection()
+      getData()
+    })
+    .catch((error) => {
+      ElMessage.error('批量修改状态失败，请重试')
+      console.error('批量修改状态失败:', error)
+    })
+    .finally(() => {
+      batchStatusLoading.value = false
+    })
+}
+
 // 显示详情对话框
 function showDetailDialog(row) {
   currentDetail.value = { ...row }
@@ -982,6 +1213,10 @@ const questionSearchKeyword = ref('')
 const questionSearchType = ref(null)
 const questionSearchDifficulty = ref(null)
 const questionSearchStatus = ref(null)
+
+// 批量选择题目相关
+const selectedQuestionsInDialog = ref([])
+const questionTableInDialog = ref(null)
 
 // 题目表单相关
 const questionDialogFormVisible = ref(false)
@@ -1151,6 +1386,7 @@ function handleQuestionDialogClose() {
   questionDialogVisible.value = false
   currentCategory.value = {}
   questionList.value = []
+  selectedQuestionsInDialog.value = []
 }
 
 // 添加题目到分类
@@ -1289,6 +1525,62 @@ function deleteQuestionFromCategory(id) {
   })
 }
 
+// 处理题目选择变化
+function handleQuestionSelectionChange(selection) {
+  selectedQuestionsInDialog.value = selection
+}
+
+// 清空题目选择
+function clearQuestionSelection() {
+  questionTableInDialog.value.clearSelection()
+  selectedQuestionsInDialog.value = []
+}
+
+// 批量删除题目
+function batchDeleteQuestionsInDialog() {
+  if (selectedQuestionsInDialog.value.length === 0) {
+    ElMessage.warning('请选择要删除的题目')
+    return
+  }
+
+  const questionIds = selectedQuestionsInDialog.value.map(q => q.id)
+
+  ElMessageBox.confirm(
+    `确定要删除选中的 ${selectedQuestionsInDialog.value.length} 道题目吗`,
+    '批量删除确认',
+    {
+      confirmButtonText: '确定删除',
+      cancelButtonText: '取消',
+      type: 'warning',
+      dangerouslyUseHTMLString: true
+    }
+  ).then(() => {
+    // 逐个删除题目
+    const deletePromises = questionIds.map(id =>
+      request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/deleteQuestionById',
+        params: { id }
+      })
+    )
+
+    Promise.all(deletePromises)
+      .then(() => {
+        ElMessage.success(`成功删除 ${selectedQuestionsInDialog.value.length} 道题目`)
+        clearQuestionSelection()
+        // 重置分页参数并刷新题目列表
+        questionCurrentPage.value = 1
+        getQuestionsByCategory(currentCategory.value.name)
+      })
+      .catch((error) => {
+        ElMessage.error('批量删除失败，请重试')
+        console.error('批量删除失败:', error)
+      })
+  }).catch(() => {
+    // 用户取消操作
+  })
+}
+
 // 显示题目详情
 function showQuestionDetail(row) {
   currentQuestionDetail.value = { ...row }
@@ -1343,6 +1635,215 @@ function showQuestionDetail(row) {
   padding: 15px 20px;
   background-color: #fff;
   border-bottom: 1px solid #f0f0f0;
+}
+
+/* 批量操作区域样式 */
+.batch-operations {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  margin: 16px 0;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+  border: 1px solid #e1e8ff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.batch-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #409eff;
+  font-weight: 500;
+}
+
+.batch-info .el-icon {
+  font-size: 18px;
+}
+
+.selected-count {
+  color: #1d4ed8;
+  font-size: 14px;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 4px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.batch-buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.batch-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.batch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.batch-btn .el-icon {
+  font-size: 14px;
+}
+
+/* 批量修改状态对话框样式 */
+.batch-status-content {
+  padding: 0;
+}
+
+.batch-status-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px 0;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #409eff;
+  font-size: 15px;
+  color: #606266;
+  line-height: 1.5;
+}
+
+.batch-status-info .el-icon {
+  color: #409eff;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.batch-status-info .highlight {
+  color: #409eff;
+  font-weight: 600;
+  background: rgba(64, 158, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 0 4px;
+}
+
+.status-selector {
+  margin: 20px 0;
+}
+
+.status-selector .el-form-item {
+  margin-bottom: 0;
+}
+
+.status-selector .el-select {
+  width: 100%;
+}
+
+.status-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* 状态标签样式优化 */
+.el-tag {
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 4px 12px;
+}
+
+.status-option .el-tag {
+  font-weight: 500;
+}
+
+/* 下拉框选项样式优化 */
+.el-select-dropdown__item {
+  padding: 12px 20px;
+  height: auto;
+  line-height: 1.4;
+}
+
+/* 确定按钮样式 */
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* 加载状态样式 */
+.dialog-footer .el-button.is-loading {
+  opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .batch-operations {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .batch-info,
+  .batch-buttons {
+    justify-content: center;
+  }
+
+  .batch-buttons {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .batch-btn {
+    flex: 1;
+    min-width: 100px;
+    justify-content: center;
+  }
+
+  .batch-status-content {
+    padding: 0;
+  }
+
+  .batch-status-info {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    padding: 12px;
+    font-size: 14px;
+  }
+
+  .batch-status-info .el-icon {
+    margin-bottom: 8px;
+  }
+
+  .dialog-footer {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-footer .el-button {
+    width: 100%;
+    margin: 0;
+  }
 }
 
 .filter-row {

@@ -12,6 +12,7 @@
               placeholder="请输入用户名"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchScores"
             />
           </div>
           <div class="filter-item">
@@ -21,6 +22,7 @@
               placeholder="请输入真实姓名"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchScores"
             />
           </div>
           <div class="filter-item">
@@ -30,6 +32,7 @@
               placeholder="请输入考试名称"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchScores"
             />
           </div>
           <div class="filter-actions">

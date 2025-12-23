@@ -21,6 +21,7 @@ import PracticeExam from '../components/PracticeExam.vue';
 import ExamList from '../components/ExamList.vue';
 import OnlineExam from '../components/OnlineExam.vue';
 import ExamResult from '../components/ExamResult.vue';
+import UserProfile from '../components/UserProfile.vue';
 
 const routes = [{
 		path: '/',
@@ -68,6 +69,10 @@ const routes = [{
 			{
 				path: 'adminPaper',
 				component: AdminPaper
+			},
+			{
+				path: 'userProfile',
+				component: UserProfile
 			}
 		]
 	},
@@ -106,6 +111,10 @@ const routes = [{
 				path: 'examResult/:examRecordId',
 				component: ExamResult
 			},
+			{
+				path: 'userProfile',
+				component: UserProfile
+			}
 		]
 	}
 

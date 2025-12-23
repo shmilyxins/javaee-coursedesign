@@ -456,7 +456,13 @@ const formatAnswer = (answer, question) => {
   }
 
   if (question.type === 3) {
-    // 判断题
+    // 判断题 - 选项格式为 "A.正确,B.错误"，答案存储为 A 或 B
+    if (answer.toUpperCase() === 'A') {
+      return '正确'
+    } else if (answer.toUpperCase() === 'B') {
+      return '错误'
+    }
+    // 兼容旧格式
     return answer === '1' ? '正确' : '错误'
   }
 

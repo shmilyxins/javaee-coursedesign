@@ -7,7 +7,7 @@
 				<div class="filter-row">
 					<div class="filter-item">
 						<label class="filter-label">试卷名称：</label>
-						<el-input v-model="searchKeyword" placeholder="请输入试卷名称" style="width: 180px;" clearable>
+						<el-input v-model="searchKeyword" placeholder="请输入试卷名称" style="width: 180px;" clearable @keyup.enter="searchPaper">
 						</el-input>
 					</div>
 					<div class="filter-item">
@@ -38,23 +38,43 @@
 				</div>
 			</div>
 
+			<!-- 批量操作按钮组 -->
+			<div class="batch-operations" v-if="selectedPapers.length > 0">
+				<div class="batch-info">
+					<el-icon><Select /></el-icon>
+					<span class="selected-count">已选择 {{ selectedPapers.length }} 个试卷</span>
+				</div>
+				<div class="batch-buttons">
+					<el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+						<el-icon><Delete /></el-icon> 批量删除
+					</el-button>
+					<el-button type="warning" @click="batchChangeStatus" size="small" class="batch-btn">
+						<el-icon><Setting /></el-icon> 批量修改状态
+					</el-button>
+					<el-button @click="clearSelection" size="small" class="batch-btn">
+						<el-icon><CloseBold /></el-icon> 清空选择
+					</el-button>
+				</div>
+			</div>
+
 			<!-- 试卷表格 -->
 			<el-table :data="paperList" border :cell-style="{ padding: '12px' }" style="width: 100%"
 				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }" empty-text="暂无数据"
-				v-loading="loading">
+				v-loading="loading" @selection-change="handleSelectionChange" ref="paperTable">
+				<el-table-column type="selection" width="55" align="center" />
 				<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
 				<el-table-column prop="name" label="试卷名称" width="150" align="center"
 					show-overflow-tooltip></el-table-column>
 				<el-table-column prop="description" label="试卷描述" width="200" align="center"
 					show-overflow-tooltip></el-table-column>
-				<el-table-column label="组卷类型" width="120" align="center">
+				<el-table-column label="组卷类型" width="130" align="center">
 					<template #default="scope">
 						<el-tag :type="scope.row.type === 1 ? 'primary' : 'success'">
 							{{ scope.row.type === 1 ? '自动组卷' : '手动组卷' }}
 						</el-tag>
 					</template>
 				</el-table-column>
-				<el-table-column prop="totalTime" label="考试时长(分钟)" width="120" align="center"></el-table-column>
+				<el-table-column prop="totalTime" label="建议时长(分钟)" width="130" align="center"></el-table-column>
 				<el-table-column prop="totalScore" label="总分" width="80" align="center"></el-table-column>
 				<el-table-column label="状态" width="100" align="center">
 					<template #default="scope">
@@ -131,7 +151,7 @@
 						<el-option label="手动组卷" :value="2"></el-option>
 					</el-select>
 				</el-form-item>
-				<el-form-item label="考试时长" prop="totalTime">
+				<el-form-item label="建议时长" prop="totalTime">
 					<el-input-number v-model="form.totalTime" :min="1" :max="300" controls-position="right" />
 					<span class="unit">分钟</span>
 				</el-form-item>
@@ -159,7 +179,7 @@
 			:destroy-on-close="true">
 			<div class="question-management">
 				<div class="question-search">
-					<el-input v-model="questionSearchKeyword" placeholder="搜索题目内容" style="width: 300px;" clearable>
+					<el-input v-model="questionSearchKeyword" placeholder="搜索题目内容" style="width: 300px;" clearable @keyup.enter="searchQuestions">
 						<template #prefix>
 							<el-icon class="search-icon">
 								<Search />
@@ -184,7 +204,7 @@
 							<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
 							<el-table-column prop="content" label="题目内容" width="200" align="center"
 								show-overflow-tooltip></el-table-column>
-							<el-table-column label="类型" width="100" align="center">
+							<el-table-column label="类型" width="120" align="center">
 								<template #default="scope">
 									<el-tag
 										:type="scope.row.type === 1 ? 'primary' : (scope.row.type === 2 ? 'success' : 'warning')">
@@ -218,7 +238,7 @@
 							<el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
 							<el-table-column prop="content" label="题目内容" width="200" align="center"
 								show-overflow-tooltip></el-table-column>
-							<el-table-column label="类型" width="100" align="center">
+							<el-table-column label="类型" width="120" align="center">
 								<template #default="scope">
 									<el-tag
 										:type="scope.row.type === 1 ? 'primary' : (scope.row.type === 2 ? 'success' : 'warning')">
@@ -264,6 +284,64 @@
 			</template>
 		</el-dialog>
 
+		<!-- 批量修改状态对话框 -->
+		<el-dialog
+			v-model="batchStatusDialogVisible"
+			title="批量修改状态"
+			width="500px"
+			:before-close="handleBatchStatusClose"
+			:destroy-on-close="true"
+		>
+			<div class="batch-status-content">
+				<p class="batch-status-info">
+					<el-icon><Warning /></el-icon>
+					已选择 <span class="highlight">{{ selectedPapers.length }}</span> 个试卷，请选择要设置的状态：
+				</p>
+
+				<div class="status-selector">
+					<el-form label-width="80px">
+						<el-form-item label="状态选择">
+							<el-select
+								v-model="selectedStatus"
+								placeholder="请选择状态"
+								style="width: 100%"
+								size="large"
+							>
+								<el-option
+									v-for="item in statusOptions"
+									:key="item.value"
+									:label="item.label"
+									:value="item.value"
+								>
+									<div class="status-option">
+										<el-tag
+											:type="item.value === '启用' ? 'success' : 'danger'"
+											size="small"
+										>
+											{{ item.label }}
+										</el-tag>
+									</div>
+								</el-option>
+							</el-select>
+						</el-form-item>
+					</el-form>
+				</div>
+			</div>
+
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="handleBatchStatusClose">取消</el-button>
+					<el-button
+						type="primary"
+						@click="confirmBatchStatusChange"
+						:loading="batchStatusLoading"
+					>
+						确定修改
+					</el-button>
+				</div>
+			</template>
+		</el-dialog>
+
 		<!-- 试卷详情对话框 -->
 		<el-dialog title="试卷详情" v-model="detailDialogVisible" width="700px" :before-close="handleDetailDialogClose"
 			:destroy-on-close="true">
@@ -295,7 +373,7 @@
 							</span>
 						</div>
 						<div class="info-item">
-							<span class="label">考试时长：</span>
+							<span class="label">建议时长：</span>
 							<span class="value">{{ selectedPaper.totalTime }} 分钟</span>
 						</div>
 						<div class="info-item">
@@ -373,7 +451,11 @@
 		View,
 		Document,
 		DataAnalysis,
-		RefreshLeft
+		RefreshLeft,
+		Select,
+		Setting,
+		CloseBold,
+		Warning
 	} from '@element-plus/icons-vue'
 
 	// 数据相关
@@ -382,6 +464,19 @@
 	const total = ref(0)
 	const pageSize = ref(10)
 	const currentPage = ref(1)
+
+	// 批量操作相关
+	const selectedPapers = ref([])
+	const paperTable = ref(null)
+
+	// 批量修改状态对话框相关
+	const batchStatusDialogVisible = ref(false)
+	const selectedStatus = ref('')
+	const statusOptions = ref([
+		{ label: '启用', value: '启用' },
+		{ label: '禁用', value: '禁用' }
+	])
+	const batchStatusLoading = ref(false)
 
 	// 用户ID到用户名的映射
 	const userMap = ref(new Map())
@@ -409,7 +504,8 @@
 		type: 1,
 		totalTime: 120,
 		totalScore: 100,
-		status: 1
+		status: 1,
+		creatorId: null // 添加创建者ID字段
 	})
 
 	// 表单验证规则
@@ -438,7 +534,7 @@
 		}],
 		totalTime: [{
 			required: true,
-			message: '请输入考试时长',
+			message: '请输入建议时长',
 			trigger: 'blur'
 		}],
 		totalScore: [{
@@ -616,6 +712,7 @@
 		form.totalTime = row.totalTime
 		form.totalScore = row.totalScore
 		form.status = row.status
+		form.creatorId = row.creatorId // 保存创建者ID
 	}
 
 	// 关闭对话框
@@ -632,6 +729,7 @@
 		form.totalTime = 120
 		form.totalScore = 100
 		form.status = 1
+		form.creatorId = null // 重置创建者ID
 	}
 
 	// 显示详情对话框
@@ -719,7 +817,7 @@
 					type: form.type,
 					totalTime: form.totalTime,
 					totalScore: form.totalScore,
-					creatorId: isAdd.value ? currentUserId : undefined, // 只在添加时设置创建者ID
+					creatorId: isAdd.value ? currentUserId : form.creatorId, // 添加时用当前用户，更新时保留原创建者
 					status: form.status
 				}
 
@@ -771,6 +869,125 @@
 		}).catch(() => {
 			// 用户取消删除
 		})
+	}
+
+	// 批量操作相关函数
+
+	// 处理表格选择变化
+	function handleSelectionChange(selection) {
+		selectedPapers.value = selection
+	}
+
+	// 清空选择
+	function clearSelection() {
+		paperTable.value.clearSelection()
+		selectedPapers.value = []
+	}
+
+	// 批量删除
+	function batchDelete() {
+		if (selectedPapers.value.length === 0) {
+			ElMessage.warning('请选择要删除的试卷')
+			return
+		}
+
+		const paperIds = selectedPapers.value.map(p => p.id)
+
+		ElMessageBox.confirm(
+			`确定要删除选中的 ${selectedPapers.value.length} 个试卷吗？删除试卷将同时删除试卷中的所有题目关联关系。`,
+			'批量删除确认',
+			{
+				confirmButtonText: '确定删除',
+				cancelButtonText: '取消',
+				type: 'warning',
+				dangerouslyUseHTMLString: true
+			}
+		).then(() => {
+			// 逐个删除试卷
+			const deletePromises = paperIds.map(id =>
+				request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/paper/deletePaper',
+					params: { id }
+				})
+			)
+
+			Promise.all(deletePromises)
+				.then(() => {
+					ElMessage.success(`成功删除 ${selectedPapers.value.length} 个试卷`)
+					clearSelection()
+					getData()
+				})
+				.catch((error) => {
+					ElMessage.error('批量删除失败，请重试')
+					console.error('批量删除失败:', error)
+				})
+		}).catch(() => {
+			// 用户取消操作
+		})
+	}
+
+	// 批量修改状态
+	function batchChangeStatus() {
+		if (selectedPapers.value.length === 0) {
+			ElMessage.warning('请选择要修改状态的试卷')
+			return
+		}
+
+		// 重置选择状态并打开对话框
+		selectedStatus.value = '启用' // 默认选择启用
+		batchStatusDialogVisible.value = true
+	}
+
+	// 关闭批量修改状态对话框
+	function handleBatchStatusClose() {
+		batchStatusDialogVisible.value = false
+		selectedStatus.value = ''
+	}
+
+	// 确认批量修改状态
+	function confirmBatchStatusChange() {
+		if (!selectedStatus.value) {
+			ElMessage.warning('请选择状态')
+			return
+		}
+
+		batchStatusLoading.value = true
+
+		// 将文本状态转换为数字值
+		const status = selectedStatus.value === '启用' ? 1 : 0
+
+		// 逐个更新状态
+		const updatePromises = selectedPapers.value.map(paper =>
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/paper/updatePaper',
+				params: {
+					id: paper.id,
+					name: paper.name,
+					description: paper.description,
+					type: paper.type,
+					totalTime: paper.totalTime,
+					totalScore: paper.totalScore,
+					status: status
+				}
+			})
+		)
+
+		Promise.all(updatePromises)
+			.then(() => {
+				ElMessage.success(`成功将 ${selectedPapers.value.length} 个试卷状态设置为${selectedStatus.value}`)
+				handleBatchStatusClose()
+				clearSelection()
+				getData()
+			})
+			.catch((error) => {
+				ElMessage.error('批量修改状态失败，请重试')
+				console.error('批量修改状态失败:', error)
+			})
+			.finally(() => {
+				batchStatusLoading.value = false
+			})
 	}
 
 	// 管理题目相关
@@ -1158,13 +1375,171 @@
 	}
 
 	.search-btn,
-	.reset-btn,
-	.add-btn {
+	.reset-btn {
 		padding: 8px 16px;
 	}
 
 	.add-btn {
+		padding: 8px 16px;
 		margin-left: auto;
+	}
+
+	/* 批量操作区域样式 */
+	.batch-operations {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 20px;
+		margin: 16px 0;
+		background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+		border: 1px solid #e1e8ff;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+		animation: slideDown 0.3s ease-out;
+	}
+
+	@keyframes slideDown {
+		from {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.batch-info {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #409eff;
+		font-weight: 500;
+	}
+
+	.batch-info .el-icon {
+		font-size: 18px;
+	}
+
+	.selected-count {
+		color: #1d4ed8;
+		font-size: 14px;
+		background: rgba(59, 130, 246, 0.1);
+		padding: 4px 12px;
+		border-radius: 16px;
+		border: 1px solid rgba(59, 130, 246, 0.2);
+	}
+
+	.batch-buttons {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.batch-btn {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 8px 16px;
+		border-radius: 6px;
+		font-size: 13px;
+		font-weight: 500;
+		transition: all 0.2s ease;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+	}
+
+	.batch-btn:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	}
+
+	.batch-btn .el-icon {
+		font-size: 14px;
+	}
+
+	/* 批量修改状态对话框样式 */
+	.batch-status-content {
+		padding: 0;
+	}
+
+	.batch-status-info {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		margin: 0 0 20px 0;
+		padding: 16px;
+		background-color: #f8f9fa;
+		border-radius: 8px;
+		border-left: 4px solid #409eff;
+		font-size: 15px;
+		color: #606266;
+		line-height: 1.5;
+	}
+
+	.batch-status-info .el-icon {
+		color: #409eff;
+		font-size: 18px;
+		flex-shrink: 0;
+	}
+
+	.batch-status-info .highlight {
+		color: #409eff;
+		font-weight: 600;
+		background: rgba(64, 158, 255, 0.1);
+		padding: 2px 8px;
+		border-radius: 4px;
+		margin: 0 4px;
+	}
+
+	.status-selector {
+		margin: 20px 0;
+	}
+
+	.status-selector .el-form-item {
+		margin-bottom: 0;
+	}
+
+	.status-selector .el-select {
+		width: 100%;
+	}
+
+	.status-option {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+		width: 100%;
+	}
+
+	/* 状态标签样式优化 */
+	.el-tag {
+		font-weight: 500;
+		border-radius: 4px;
+		padding: 4px 12px;
+	}
+
+	.status-option .el-tag {
+		font-weight: 500;
+	}
+
+	/* 下拉框选项样式优化 */
+	.el-select-dropdown__item {
+		padding: 12px 20px;
+		height: auto;
+		line-height: 1.4;
+	}
+
+	/* 确定按钮样式 */
+	.dialog-footer {
+		display: flex;
+		justify-content: flex-end;
+		gap: 12px;
+		padding-top: 20px;
+		border-top: 1px solid #f0f0f0;
+	}
+
+	/* 加载状态样式 */
+	.dialog-footer .el-button.is-loading {
+		opacity: 0.8;
 	}
 
 	.pagination {
@@ -1404,6 +1779,54 @@
 
 		.el-input {
 			width: 100% !important;
+		}
+
+		.batch-operations {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 12px;
+			padding: 16px;
+		}
+
+		.batch-info,
+		.batch-buttons {
+			justify-content: center;
+		}
+
+		.batch-buttons {
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.batch-btn {
+			flex: 1;
+			min-width: 100px;
+			justify-content: center;
+		}
+
+		.batch-status-content {
+			padding: 0;
+		}
+
+		.batch-status-info {
+			flex-direction: column;
+			align-items: flex-start;
+			text-align: left;
+			padding: 12px;
+			font-size: 14px;
+		}
+
+		.batch-status-info .el-icon {
+			margin-bottom: 8px;
+		}
+
+		.dialog-footer {
+			flex-direction: column-reverse;
+		}
+
+		.dialog-footer .el-button {
+			width: 100%;
+			margin: 0;
 		}
 	}
 </style>

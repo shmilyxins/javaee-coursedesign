@@ -12,6 +12,7 @@
 							placeholder="请输入题目内容"
 							style="width: 200px;"
 							clearable
+							@keyup.enter="searchQuestion"
 						>
 						</el-input>
 					</div>
@@ -161,7 +162,7 @@
 					>
 						<el-input 
 							v-model="form.answer" 
-							placeholder="单选题填A/B/C/D，多选题填A,B,C（逗号分隔），判断题填对/错"
+							placeholder="单选题填A/B/C/D，多选题填A,B,C（逗号分隔），判断题填A/B"
 						/>
 					</el-form-item>
 					<el-form-item label="答案解析">

@@ -12,6 +12,7 @@
               placeholder="请输入用户名"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchExamRecord"
             >
             </el-input>
           </div>
@@ -22,6 +23,7 @@
               placeholder="请输入真实姓名"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchExamRecord"
             >
             </el-input>
           </div>
@@ -32,6 +34,7 @@
               placeholder="请输入邮箱"
               style="width: 180px;"
               clearable
+              @keyup.enter="searchExamRecord"
             >
             </el-input>
           </div>
@@ -42,6 +45,7 @@
               placeholder="请输入手机号"
               style="width: 150px;"
               clearable
+              @keyup.enter="searchExamRecord"
             >
             </el-input>
           </div>
@@ -132,6 +136,7 @@
                   placeholder="请输入试卷名称"
                   style="width: 150px;"
                   clearable
+                  @keyup.enter="searchExamRecords"
                 >
                 </el-input>
               </div>
