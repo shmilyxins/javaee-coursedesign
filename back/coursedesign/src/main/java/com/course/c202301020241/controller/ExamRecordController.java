@@ -1,13 +1,23 @@
 package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.ExamRecord;
+import com.course.c202301020241.model.User;
+import com.course.c202301020241.model.UserAnswer;
+import com.course.c202301020241.model.Question;
+import com.course.c202301020241.model.PaperQuestion;
 import com.course.c202301020241.service.ExamRecordService;
+import com.course.c202301020241.service.UserService;
+import com.course.c202301020241.service.UserAnswerService;
+import com.course.c202301020241.service.QuestionService;
+import com.course.c202301020241.service.PaperQuestionService;
 import com.course.c202301020241.utils.Result;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.text.SimpleDateFormat;
 import java.text.ParseException;
 
@@ -15,9 +25,21 @@ import java.text.ParseException;
 @RestController
 @RequestMapping("/examRecord")
 public class ExamRecordController {
-    
+
     @Autowired
     private ExamRecordService examRecordService;
+
+    @Autowired
+    private UserService userService;
+
+    @Autowired
+    private UserAnswerService userAnswerService;
+
+    @Autowired
+    private QuestionService questionService;
+
+    @Autowired
+    private PaperQuestionService paperQuestionService;
 
     // 日期格式化工具
     private SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
@@ -115,7 +137,157 @@ public class ExamRecordController {
     @RequestMapping("/findExamRecordById")
     public Result findExamRecordById(Integer id) {
         ExamRecord record = examRecordService.findExamRecordById(id);
+        if (record == null) {
+            return Result.error("考试记录不存在");
+        }
+
+        // 获取用户信息
+        User user = userService.findUserById(record.getUserId());
+        record.setUser(user);
+
+        // 获取试卷的题目分值映射
+        Map<Integer, Integer> questionScoreMap = new HashMap<>();
+        if (record.getPaperId() != null) {
+            List<PaperQuestion> paperQuestions = paperQuestionService.findPaperQuestionsByPaperId(record.getPaperId());
+            if (paperQuestions != null) {
+                for (PaperQuestion pq : paperQuestions) {
+                    questionScoreMap.put(pq.getQuestionId(), pq.getScore());
+                }
+            }
+        }
+
+        // 获取用户答案列表
+        List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(id);
+
+        // 为每个用户答案添加题目信息
+        if (userAnswers != null && !userAnswers.isEmpty()) {
+            for (UserAnswer userAnswer : userAnswers) {
+                Question question = questionService.findQuestionById(userAnswer.getQuestionId());
+                if (question != null) {
+                    // 设置正确答案
+                    userAnswer.setCorrectAnswer(question.getAnswer());
+
+                    // 从 PaperQuestion 获取题目分值
+                    Integer questionScore = questionScoreMap.get(userAnswer.getQuestionId());
+                    userAnswer.setQuestionScore(questionScore != null ? questionScore : 0);
+
+                    // 判断答案是否正确
+                    String correctAnswer = question.getAnswer();
+                    String userAnswerStr = userAnswer.getUserAnswer();
+
+                    boolean isCorrectBool = false;
+                    if (correctAnswer != null && userAnswerStr != null) {
+                        Integer questionType = question.getType();
+                        if (questionType != null) {
+                            switch (questionType) {
+                                case 1: // 单选题
+                                case 3: // 判断题
+                                    isCorrectBool = correctAnswer.trim().equals(userAnswerStr.trim());
+                                    break;
+                                case 2: // 多选题
+                                    isCorrectBool = compareMultiChoiceAnswers(correctAnswer, userAnswerStr);
+                                    break;
+                                default:
+                                    isCorrectBool = correctAnswer.trim().equals(userAnswerStr.trim());
+                                    break;
+                            }
+                        }
+                    }
+                    userAnswer.setIsCorrect(isCorrectBool ? 1 : 0);
+
+                    // 计算得分
+                    if (isCorrectBool && questionScore != null) {
+                        userAnswer.setScore(questionScore);
+                    } else {
+                        userAnswer.setScore(0);
+                    }
+                }
+            }
+        }
+
+        record.setUserAnswers(userAnswers);
+
         return Result.ok().put("data", record);
+    }
+
+    /**
+     * 比较多选题答案
+     */
+    private boolean compareMultiChoiceAnswers(String correctAnswer, String userAnswer) {
+        if (correctAnswer == null || userAnswer == null) {
+            return false;
+        }
+
+        String cleanCorrectAnswer = correctAnswer.trim().toUpperCase();
+        String cleanUserAnswer = userAnswer.trim().toUpperCase();
+
+        java.util.Set<String> correctSet = parseAnswerOptions(cleanCorrectAnswer);
+        java.util.Set<String> userSet = parseAnswerOptions(cleanUserAnswer);
+
+        return correctSet.equals(userSet);
+    }
+
+    /**
+     * 解析多选题答案选项
+     */
+    private java.util.Set<String> parseAnswerOptions(String answer) {
+        java.util.Set<String> options = new java.util.HashSet<>();
+
+        if (answer == null || answer.trim().isEmpty()) {
+            return options;
+        }
+
+        String cleanAnswer = answer.trim().toUpperCase();
+
+        if (cleanAnswer.contains(",")) {
+            String[] parts = cleanAnswer.split(",");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        } else if (cleanAnswer.contains("、")) {
+            String[] parts = cleanAnswer.split("、");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        } else if (cleanAnswer.contains(" ")) {
+            String[] parts = cleanAnswer.split(" ");
+            for (String part : parts) {
+                String trimmedPart = part.trim();
+                if (!trimmedPart.isEmpty() && isValidOption(trimmedPart)) {
+                    options.add(trimmedPart);
+                }
+            }
+        } else {
+            for (char c : cleanAnswer.toCharArray()) {
+                if (c >= 'A' && c <= 'Z') {
+                    options.add(String.valueOf(c));
+                }
+            }
+        }
+
+        return options;
+    }
+
+    /**
+     * 验证是否为有效的选项格式
+     */
+    private boolean isValidOption(String option) {
+        if (option == null || option.isEmpty()) {
+            return false;
+        }
+
+        if (option.length() == 1) {
+            char c = option.charAt(0);
+            return c >= 'A' && c <= 'Z';
+        }
+
+        return false;
     }
 
     @RequestMapping("/findExamRecordsByUserId")

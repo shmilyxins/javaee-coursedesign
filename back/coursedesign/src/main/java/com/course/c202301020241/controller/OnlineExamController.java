@@ -48,6 +48,9 @@ public class OnlineExamController {
     private WrongQuestionService wrongQuestionService;
 
     @Autowired
+    private ScoreService scoreService;
+
+    @Autowired
     private JwtUtils jwtUtils;
 
     /**
@@ -780,6 +783,46 @@ public class OnlineExamController {
 
             System.out.println("更新考试记录 - 用时: " + timeUsedSeconds + "秒, 题目数: " + questionCount + ", 正确数: " + correctCount);
             examRecordService.updateExamRecord(examRecord);
+
+            // 保存成绩到 Score 表
+            if (examRecord.getExamArrangementId() != null) {
+                try {
+                    // 检查是否已存在成绩记录
+                    com.course.c202301020241.model.Score existingScore =
+                        scoreService.findScoreByUserIdAndExamArrangementId(userId, examRecord.getExamArrangementId());
+
+                    if (existingScore == null) {
+                        // 创建新成绩记录
+                        com.course.c202301020241.model.Score score = new com.course.c202301020241.model.Score();
+                        score.setUserId(userId);
+                        score.setExamArrangementId(examRecord.getExamArrangementId());
+                        score.setScore((double) totalScore);
+                        score.setStatus(1); // 已发布
+
+                        boolean addResult = scoreService.addScore(score);
+                        if (addResult) {
+                            System.out.println("成绩保存成功 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId() + ", 成绩: " + totalScore);
+                        } else {
+                            System.err.println("成绩保存失败 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId());
+                        }
+                    } else {
+                        // 更新已有成绩记录
+                        existingScore.setScore((double) totalScore);
+                        existingScore.setUpdateTime(new Date());
+
+                        boolean updateResult = scoreService.updateScore(existingScore);
+                        if (updateResult) {
+                            System.out.println("成绩更新成功 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId() + ", 成绩: " + totalScore);
+                        } else {
+                            System.err.println("成绩更新失败 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId());
+                        }
+                    }
+                } catch (Exception e) {
+                    System.err.println("保存成绩时出错: " + e.getMessage());
+                    e.printStackTrace();
+                    // 不影响考试提交，仅记录错误
+                }
+            }
 
             Map<String, Object> result = new HashMap<>();
             result.put("examRecord", examRecord);

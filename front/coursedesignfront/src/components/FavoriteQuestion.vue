@@ -6,12 +6,6 @@
         <i class="el-icon-star-on"></i>
         我的收藏
       </h2>
-      <div class="header-actions">
-        <el-button type="primary" @click="startPracticeMode">
-          <i class="el-icon-edit"></i>
-          开始练习
-        </el-button>
-      </div>
     </div>
 
     <!-- 统计信息 -->
@@ -257,9 +251,6 @@
 
       <template #footer>
         <el-button @click="questionDialog.visible = false">关闭</el-button>
-        <el-button type="primary" @click="startPracticeWithThisQuestion">
-          开始练习此题
-        </el-button>
       </template>
     </el-dialog>
   </div>
@@ -267,11 +258,8 @@
 
 <script setup>
 import { ref, onMounted, computed } from 'vue'
-import { useRouter } from 'vue-router'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-
-const router = useRouter()
 
 // 响应式数据
 const loading = ref(false)
@@ -321,15 +309,14 @@ const fetchFavoriteQuestions = () => {
 
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8088/userQuestionRecord/getUserQuestionRecordsByUserIdAndType',
+    url: 'http://127.0.0.1:8080/favoriteQuestion/getFavoriteQuestionsByUserId',
     params: {
       userId: userId,
-      recordType: 2, // 收藏类型
       pageNum: 1,
       pageSize: 1000 // 获取所有收藏题目
     }
   }).then(res => {
-    if (res.data.code === 200 && res.data.data) {
+    if (res.data.code === 0 && res.data.data) {
       favoriteQuestions.value = res.data.data.list || []
       filteredQuestions.value = [...favoriteQuestions.value]
       pagination.value.total = filteredQuestions.value.length
@@ -359,12 +346,12 @@ const fetchStatistics = () => {
 
   request({
     method: 'get',
-    url: 'http://127.0.0.1:8088/userQuestionRecord/getUserFavoriteStatistics',
+    url: 'http://127.0.0.1:8080/favoriteQuestion/getFavoriteStatistics',
     params: {
       userId: userId
     }
   }).then(res => {
-    if (res.data.code === 200 && res.data.data) {
+    if (res.data.code === 0 && res.data.data) {
       statistics.value = res.data.data
     }
   }).catch(err => {
@@ -432,10 +419,10 @@ const removeFromFavorite = (row) => {
   }).then(() => {
     request({
       method: 'get',
-      url: 'http://127.0.0.1:8088/userQuestionRecord/deleteUserQuestionRecordById',
+      url: 'http://127.0.0.1:8080/favoriteQuestion/deleteFavoriteQuestionById',
       params: { id: row.id }
     }).then(res => {
-      if (res.data.code === 200) {
+      if (res.data.code === 0) {
         ElMessage.success('取消收藏成功')
         fetchFavoriteQuestions()
         fetchStatistics()
@@ -461,14 +448,14 @@ const batchRemove = () => {
     cancelButtonText: '取消',
     type: 'warning'
   }).then(() => {
-    const ids = selectedQuestions.value.map(q => q.id).join(',')
+    const ids = selectedQuestions.value.map(q => q.id)
 
     request({
       method: 'post',
-      url: 'http://127.0.0.1:8088/userQuestionRecord/batchDeleteUserQuestionRecords',
-      params: { ids: ids }
+      url: 'http://127.0.0.1:8080/favoriteQuestion/batchDeleteFavoriteQuestions',
+      data: ids
     }).then(res => {
-      if (res.data.code === 200) {
+      if (res.data.code === 0) {
         ElMessage.success(res.data.msg || '批量取消收藏成功')
         fetchFavoriteQuestions()
         fetchStatistics()
@@ -481,37 +468,6 @@ const batchRemove = () => {
       ElMessage.error('批量取消收藏失败')
     })
   }).catch(() => {})
-}
-
-// 开始练习模式
-const startPracticeMode = () => {
-  if (filteredQuestions.value.length === 0) {
-    ElMessage.warning('没有可练习的收藏题目')
-    return
-  }
-
-  // 存储收藏题目到本地，供练习页面使用
-  localStorage.setItem('practiceQuestions', JSON.stringify(filteredQuestions.value))
-
-  router.push('/user/wrongQuestionPractice') // 复用错题练习页面
-}
-
-// 开始练习此题
-const startPracticeWithThisQuestion = () => {
-  if (questionDialog.value.currentQuestion) {
-    questionDialog.value.visible = false
-
-    // 创建只包含当前题目的练习数据
-    const practiceQuestions = [questionDialog.value.currentQuestion]
-
-    // 存储到本地，供练习页面使用
-    localStorage.setItem('practiceQuestions', JSON.stringify(practiceQuestions))
-
-    // 跳转到错题练习页面
-    router.push('/user/wrongQuestionPractice')
-
-    ElMessage.success('开始针对性练习')
-  }
 }
 
 // 工具函数

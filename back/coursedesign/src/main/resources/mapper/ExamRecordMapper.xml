@@ -113,7 +113,7 @@
             er.create_time,
             er.update_time
         FROM exam_record er
-        WHERE er.user_id = #{userId}
+        WHERE er.user_id = #{userId} AND er.exam_arrangement_id = #{examArrangementId}
         ORDER BY er.create_time DESC
     </select>
 

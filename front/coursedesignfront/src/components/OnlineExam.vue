@@ -119,6 +119,15 @@
                 <span class="mark-icon">{{ currentQuestion.isMarked ? '📌' : '○' }}</span>
                 <span class="mark-text">{{ currentQuestion.isMarked ? '取消标记' : '标记此题' }}</span>
               </el-button>
+              <el-button
+                :type="isQuestionFavorited(currentQuestion.id) ? 'warning' : 'default'"
+                size="small"
+                @click="toggleFavoriteQuestion"
+                class="favorite-button"
+              >
+                <span class="favorite-icon">{{ isQuestionFavorited(currentQuestion.id) ? '⭐' : '☆' }}</span>
+                <span class="favorite-text">{{ isQuestionFavorited(currentQuestion.id) ? '已收藏' : '收藏' }}</span>
+              </el-button>
             </div>
           </div>
 
@@ -291,6 +300,7 @@ const currentAnswer = ref('')
 const multiSelectAnswers = ref([])
 const userAnswersMap = ref(new Map())
 const markedQuestions = ref(new Set())
+const favoriteQuestions = ref(new Set())  // 收藏的题目ID集合
 
 const remainingTime = ref(0)  // 剩余时间（秒）
 const timerInterval = ref(null)
@@ -1160,6 +1170,69 @@ const clearMarkedQuestions = () => {
   console.log('清除标记状态:', { examRecordId })
 }
 
+// ==================== 收藏功能 ====================
+
+// 检查题目是否已收藏
+const isQuestionFavorited = (questionId) => {
+  return favoriteQuestions.value.has(questionId)
+}
+
+// 切换收藏状态
+const toggleFavoriteQuestion = async () => {
+  if (!currentQuestion.value) return
+
+  const questionId = currentQuestion.value.id
+  const userId = localStorage.getItem('userId')
+
+  if (!userId) {
+    ElMessage.warning('请先登录')
+    return
+  }
+
+  const isFavorited = favoriteQuestions.value.has(questionId)
+
+  try {
+    if (isFavorited) {
+      // 取消收藏
+      await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/cancelFavorite',
+        params: {
+          userId: userId,
+          questionId: questionId
+        }
+      })
+
+      // 从收藏集合中移除
+      favoriteQuestions.value.delete(questionId)
+
+      ElMessage.success('已取消收藏')
+      console.log('取消收藏题目:', { questionId, totalFavorited: favoriteQuestions.value.size })
+    } else {
+      // 添加收藏
+      await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/addFavoriteQuestion',
+        params: {
+          userId: userId,
+          questionId: questionId,
+          category: '',
+          note: ''
+        }
+      })
+
+      // 添加到收藏集合
+      favoriteQuestions.value.add(questionId)
+
+      ElMessage.success('已添加到收藏 ⭐')
+      console.log('收藏题目:', { questionId, totalFavorited: favoriteQuestions.value.size })
+    }
+  } catch (error) {
+    console.error('收藏操作失败:', error)
+    ElMessage.error('收藏操作失败')
+  }
+}
+
 // 获取题目导航样式
 const getQuestionNavClass = (questionId, index) => {
   const classes = []
@@ -1860,6 +1933,29 @@ const handleExitExam = async () => {
 }
 
 .mark-text {
+  font-size: 12px;
+}
+
+/* 收藏按钮样式 */
+.favorite-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+}
+
+.favorite-button:hover {
+  transform: scale(1.05);
+}
+
+.favorite-icon {
+  font-size: 16px;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.favorite-text {
   font-size: 12px;
 }
 

@@ -1,22 +1,40 @@
 <template>
   <div class="wrong-question-container">
-    <!-- 页面头部 -->
-    <el-card class="page-header">
-      <div class="header-content">
-        <h1 class="page-title">我的错题本</h1>
-        <div class="statistics-info">
-          <el-tag type="danger" size="large">
-            <i class="el-icon-warning"></i>
-            需练习: {{ statistics.stillNeedPractice || 0 }}
-          </el-tag>
-          <el-tag type="success" size="large">
-            <i class="el-icon-success"></i>
-            已掌握: {{ statistics.mastered || 0 }}
-          </el-tag>
-          <el-tag type="info" size="large">
-            <i class="el-icon-document"></i>
-            总错题: {{ statistics.totalWrong || 0 }}
-          </el-tag>
+    <!-- 页面标题 -->
+    <div class="page-header">
+      <h2 class="page-title">
+        <i class="el-icon-warning"></i>
+        我的错题本
+      </h2>
+    </div>
+
+    <!-- 统计信息 -->
+    <el-card class="statistics-card">
+      <div class="statistics-info">
+        <div class="stat-item stat-item-left">
+          <span class="stat-label">学科分布：</span>
+          <div class="subject-tags">
+            <el-tag
+              v-for="(count, subject) in statistics.subjectDistribution"
+              :key="subject"
+              :type="getSubjectTagType(subject)"
+              size="small"
+            >
+              {{ subject }} ({{ count }})
+            </el-tag>
+          </div>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">需练习：</span>
+          <el-tag type="danger" size="large">{{ statistics.stillNeedPractice || 0 }}</el-tag>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">已掌握：</span>
+          <el-tag type="success" size="large">{{ statistics.mastered || 0 }}</el-tag>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">总错题：</span>
+          <el-tag type="primary" size="large">{{ statistics.totalWrong || 0 }}</el-tag>
         </div>
       </div>
     </el-card>
@@ -838,23 +856,33 @@ const getStatusText = (status) => {
 const getStatusTagType = (status) => {
   return status === 2 ? 'success' : 'warning'
 }
+
+const getSubjectTagType = (subject) => {
+  const typeMap = {
+    '中药学': 'success',
+    '方剂学': 'warning',
+    '针灸学': 'danger',
+    '中医基础理论': 'info',
+    '中医诊断学': 'primary'
+  }
+  return typeMap[subject] || ''
+}
 </script>
 
 <style scoped>
 .wrong-question-container {
+  max-width: 1400px;
+  margin: 0 auto;
   padding: 20px;
-  background-color: #f5f7fa;
-  min-height: 100vh;
 }
 
 .page-header {
-  margin-bottom: 20px;
-}
-
-.header-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e4e7ed;
 }
 
 .page-title {
@@ -862,11 +890,50 @@ const getStatusTagType = (status) => {
   color: #333;
   font-size: 28px;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.page-title i {
+  color: #f7ba2a;
+  font-size: 32px;
+}
+
+.statistics-card {
+  margin-bottom: 20px;
 }
 
 .statistics-info {
   display: flex;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-label {
+  font-weight: 500;
+  color: #606266;
+}
+
+.subject-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .filter-card {
@@ -1056,29 +1123,40 @@ const getStatusTagType = (status) => {
 
 /* 响应式设计 */
 @media (max-width: 768px) {
-  .wrong-question-container {
-    padding: 12px;
-  }
-
-  .header-content {
+  .page-header {
     flex-direction: column;
-    gap: 16px;
-    text-align: center;
+    gap: 15px;
   }
 
   .statistics-info {
-    justify-content: center;
-  }
-
-  .filter-form {
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
   }
 
   .batch-actions {
     width: 90%;
     left: 5%;
     transform: none;
+  }
+
+  .statistics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-header .question-meta {
+    justify-content: flex-start;
+  }
+
+  .option-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .correct-tag {
+    position: static;
+    transform: none;
+    align-self: flex-end;
   }
 }
 
