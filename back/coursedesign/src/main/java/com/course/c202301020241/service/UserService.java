@@ -1,9 +1,11 @@
 package com.course.c202301020241.service;
 
 import com.course.c202301020241.model.User;
+import com.course.c202301020241.model.UserInfo;
 import com.github.pagehelper.PageInfo;
 
 import java.util.List;
+import java.util.Map;
 
 public interface UserService {
     public boolean register(User user);
@@ -20,4 +22,9 @@ public interface UserService {
     public User findUserWithCompleteInfo(int userId);
     public int batchUpdateUserStatus(List<Integer> idList, int status);
     public int updateUserStatus(Integer id, int status);
+
+    // 管理员相关方法
+    public Map<String, Object> getAdminsByPage(int pageNum, int pageSize);
+    public int addAdmin(User user);
+    public int updateUserInfo(UserInfo userInfo);
 }

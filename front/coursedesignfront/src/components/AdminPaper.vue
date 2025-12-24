@@ -131,6 +131,67 @@
 				class="pagination" />
 		</el-card>
 
+		<!-- 自动组卷设置对话框 -->
+		<el-dialog title="自动组卷设置" v-model="autoAssemblyDialogVisible" width="600px"
+			:before-close="handleAutoAssemblyClose" :destroy-on-close="true">
+			<el-form :model="autoAssemblyForm" :rules="autoAssemblyRules" ref="autoAssemblyFormRef" label-width="120px">
+				<el-form-item label="试卷难度">
+					<el-radio-group v-model="autoAssemblyForm.difficulty">
+						<el-radio :label="1">简单</el-radio>
+						<el-radio :label="2">中等</el-radio>
+						<el-radio :label="3">困难</el-radio>
+					</el-radio-group>
+				</el-form-item>
+				<el-form-item label="学科分类">
+					<el-select v-model="autoAssemblyForm.subjectIds" placeholder="请选择学科" multiple clearable collapse-tags style="width: 100%">
+						<el-option label="中药学" :value="1"></el-option>
+						<el-option label="方剂学" :value="2"></el-option>
+						<el-option label="针灸学" :value="3"></el-option>
+					</el-select>
+				</el-form-item>
+				<el-divider content-position="left">题目数量设置</el-divider>
+				<el-form-item label="单选题数量">
+					<el-input-number v-model="autoAssemblyForm.singleChoiceCount" :min="0" :max="100"
+						controls-position="right" />
+					<span class="unit">题 × </span>
+					<el-input-number v-model="autoAssemblyForm.singleChoiceScore" :min="1" :max="50"
+						controls-position="right" />
+					<span class="unit">分/题</span>
+				</el-form-item>
+				<el-form-item label="多选题数量">
+					<el-input-number v-model="autoAssemblyForm.multipleChoiceCount" :min="0" :max="100"
+						controls-position="right" />
+					<span class="unit">题 × </span>
+					<el-input-number v-model="autoAssemblyForm.multipleChoiceScore" :min="1" :max="50"
+						controls-position="right" />
+					<span class="unit">分/题</span>
+				</el-form-item>
+				<el-form-item label="判断题数量">
+					<el-input-number v-model="autoAssemblyForm.judgeCount" :min="0" :max="100" controls-position="right" />
+					<span class="unit">题 × </span>
+					<el-input-number v-model="autoAssemblyForm.judgeScore" :min="1" :max="50"
+						controls-position="right" />
+					<span class="unit">分/题</span>
+				</el-form-item>
+				<el-divider content-position="left">预计统计</el-divider>
+				<el-form-item label="总题目数">
+					<span class="stat-text">{{ totalAutoQuestions }}</span>
+				</el-form-item>
+				<el-form-item label="预计总分">
+					<span class="stat-text" :class="{ 'score-mismatch': totalAutoScore !== form.totalScore }">
+						{{ totalAutoScore }}
+					</span>
+					<span class="unit">（试卷总分：{{ form.totalScore }}）</span>
+				</el-form-item>
+			</el-form>
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="autoAssemblyDialogVisible = false">取消</el-button>
+					<el-button type="primary" @click="startAutoAssembly" :loading="autoAssemblyLoading">开始组卷</el-button>
+				</div>
+			</template>
+		</el-dialog>
+
 		<!-- 添加/编辑试卷对话框 -->
 		<el-dialog :title="dialogTitle" v-model="dialogVisible" width="500px" :before-close="handleClose"
 			:destroy-on-close="true">
@@ -146,10 +207,14 @@
 					<el-input v-model="form.description" type="textarea" :rows="3" placeholder="请输入试卷描述"></el-input>
 				</el-form-item>
 				<el-form-item label="组卷类型" prop="type">
-					<el-select v-model="form.type" placeholder="请选择组卷类型">
+					<el-select v-model="form.type" placeholder="请选择组卷类型" :disabled="!isAdd">
 						<el-option label="自动组卷" :value="1"></el-option>
 						<el-option label="手动组卷" :value="2"></el-option>
 					</el-select>
+					<span v-if="!isAdd" class="type-readonly-tip">
+						<el-icon><InfoFilled /></el-icon>
+						组卷类型创建后不可修改
+					</span>
 				</el-form-item>
 				<el-form-item label="建议时长" prop="totalTime">
 					<el-input-number v-model="form.totalTime" :min="1" :max="300" controls-position="right" />
@@ -192,6 +257,34 @@
 						</el-icon> 搜索
 					</el-button>
 					<el-button @click="resetQuestionSearch" class="reset-btn">重置</el-button>
+				</div>
+
+				<!-- 题目统计信息 -->
+				<div class="question-stats">
+					<div class="stat-item">
+						<el-icon class="stat-icon"><Collection /></el-icon>
+						<span class="stat-label">试卷题目数量：</span>
+						<span class="stat-value">{{ paperQuestions.length }}</span>
+						<span class="stat-unit">题</span>
+					</div>
+					<div class="stat-item">
+						<el-icon class="stat-icon"><Select /></el-icon>
+						<span class="stat-label">已勾选：</span>
+						<span class="stat-value">{{ selectedAvailableQuestions.length }}</span>
+						<span class="stat-unit">题</span>
+					</div>
+					<div class="stat-item">
+						<el-icon class="stat-icon"><Document /></el-icon>
+						<span class="stat-label">已选题目总分：</span>
+						<span class="stat-value" :class="{ 'score-mismatch': totalQuestionsScore !== currentPaperTotalScore }">{{ totalQuestionsScore }}</span>
+						<span class="stat-unit">分</span>
+					</div>
+					<div class="stat-item">
+						<el-icon class="stat-icon"><Trophy /></el-icon>
+						<span class="stat-label">试卷总分：</span>
+						<span class="stat-value">{{ currentPaperTotalScore }}</span>
+						<span class="stat-unit">分</span>
+					</div>
 				</div>
 
 				<div class="question-content">
@@ -435,7 +528,8 @@
 		ref,
 		onMounted,
 		reactive,
-		watch
+		watch,
+		computed
 	} from 'vue'
 	import request from '../api/request.js'
 	import {
@@ -455,7 +549,9 @@
 		Select,
 		Setting,
 		CloseBold,
-		Warning
+		Warning,
+		Trophy,
+		InfoFilled
 	} from '@element-plus/icons-vue'
 
 	// 数据相关
@@ -489,8 +585,14 @@
 	// 对话框相关
 	const dialogVisible = ref(false)
 	const questionDialogVisible = ref(false)
+	const autoAssemblyDialogVisible = ref(false)
 	const dialogTitle = ref('')
 	const isAdd = ref(false)
+	const autoAssemblyLoading = ref(false)
+
+	// 新创建的试卷ID（用于组卷后打开题目管理）
+	const newlyCreatedPaperId = ref(null)
+	const newlyCreatedPaper = ref(null)
 
 	// 详情弹窗相关
 	const detailDialogVisible = ref(false)
@@ -551,6 +653,42 @@
 
 	// 表单引用
 	const paperFormRef = ref()
+	const autoAssemblyFormRef = ref()
+
+	// 自动组卷表单
+	const autoAssemblyForm = reactive({
+		difficulty: 2,
+		subjectIds: [],
+		singleChoiceCount: 10,
+		singleChoiceScore: 2,
+		multipleChoiceCount: 5,
+		multipleChoiceScore: 4,
+		judgeCount: 5,
+		judgeScore: 2
+	})
+
+	// 自动组卷验证规则
+	const autoAssemblyRules = {
+		difficulty: [{
+			required: true,
+			message: '请选择试卷难度',
+			trigger: 'change'
+		}]
+	}
+
+	// 计算自动组卷总题目数
+	const totalAutoQuestions = computed(() => {
+		return (autoAssemblyForm.singleChoiceCount || 0) +
+		       (autoAssemblyForm.multipleChoiceCount || 0) +
+		       (autoAssemblyForm.judgeCount || 0)
+	})
+
+	// 计算自动组卷预计总分
+	const totalAutoScore = computed(() => {
+		return (autoAssemblyForm.singleChoiceCount * autoAssemblyForm.singleChoiceScore || 0) +
+		       (autoAssemblyForm.multipleChoiceCount * autoAssemblyForm.multipleChoiceScore || 0) +
+		       (autoAssemblyForm.judgeCount * autoAssemblyForm.judgeScore || 0)
+	})
 
 	// 获取试卷列表数据（分页）
 	function getData() {
@@ -804,42 +942,322 @@
 
 		paperFormRef.value.validate((valid) => {
 			if (valid) {
-				const url = isAdd.value ? 'addPaper' : 'updatePaper'
+				// 如果是新增且选择了自动组卷，先打开自动组卷设置弹窗
+				if (isAdd.value && form.type === 1) {
+					// 保存表单数据用于后续创建试卷
+					newlyCreatedPaper.value = { ...form }
+					newlyCreatedPaperId.value = null
+					dialogVisible.value = false
+					autoAssemblyDialogVisible.value = true
+					return
+				}
+
+				// 如果是编辑操作，检查题目总分是否匹配
+				if (!isAdd.value) {
+					// 获取试卷题目进行总分验证
+					return checkPaperQuestionsTotalScore().then(() => {
+						proceedSavePaper()
+					}).catch(() => {
+						// 用户取消保存
+					})
+				}
+
+				// 手动组卷的新增操作，直接保存试卷
+				proceedSavePaper()
+			}
+		})
+	}
+
+	// 检查试卷题目总分是否与修改后的总分匹配
+	function checkPaperQuestionsTotalScore() {
+		return new Promise((resolve, reject) => {
+			request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
+				params: { id: form.id }
+			}).then(res => {
+				if (res.data.code === 0) {
+					const questionList = res.data.paperWithQuestions.questionList || []
+
+					// 如果试卷没有题目，直接允许保存
+					if (questionList.length === 0) {
+						resolve()
+						return
+					}
+
+					// 计算所有题目的总分
+					const questionsTotalScore = questionList.reduce((sum, q) => sum + (q.score || 0), 0)
+
+					// 比较题目总分与试卷总分
+					if (questionsTotalScore !== form.totalScore) {
+						// 显示警告对话框
+						ElMessageBox.confirm(
+							`该试卷已包含题目，当前所有题目总分为 ${questionsTotalScore} 分，与您设置的总分 ${form.totalScore} 分不匹配。是否继续保存？`,
+							'总分不匹配警告',
+							{
+								confirmButtonText: '继续保存',
+								cancelButtonText: '取消保存',
+								type: 'warning',
+								dangerouslyUseHTMLString: true
+							}
+						).then(() => {
+							// 用户选择继续保存
+							resolve()
+						}).catch(() => {
+							// 用户取消保存
+							reject()
+						})
+					} else {
+						// 总分匹配，直接允许保存
+						resolve()
+					}
+				} else {
+					// 获取题目失败，允许保存（避免阻塞用户操作）
+					resolve()
+				}
+			}).catch(() => {
+				// 接口调用失败，允许保存（避免阻塞用户操作）
+				resolve()
+			})
+		})
+	}
+
+	// 执行保存试卷操作
+	function proceedSavePaper() {
+		// 手动组卷或编辑操作，直接保存试卷
+		const url = isAdd.value ? 'addPaper' : 'updatePaper'
+
+		// 获取当前登录用户的ID
+		const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+		const currentUserId = currentUser.id || 1; // 默认为管理员ID
+
+		const params = {
+			id: form.id,
+			name: form.name,
+			description: form.description,
+			type: form.type,
+			totalTime: form.totalTime,
+			totalScore: form.totalScore,
+			creatorId: isAdd.value ? currentUserId : form.creatorId, // 添加时用当前用户，更新时保留原创建者
+			status: form.status
+		}
+
+		request({
+			method: 'get',
+			url: `http://127.0.0.1:8080/paper/${url}`,
+			params: params
+		}).then(res => {
+			if (res.data.code === 0) {
+				const paperId = res.data.data || res.data.paperId || form.id
+
+				// 如果是新增操作，根据组卷类型执行不同操作
+				if (isAdd.value) {
+					if (form.type === 2) {
+						// 手动组卷 - 打开题目管理弹窗
+						ElMessage.success('试卷创建成功，请开始组卷')
+						dialogVisible.value = false
+						getData()
+
+						// 获取新创建的试卷并打开题目管理
+						request({
+							method: 'get',
+							url: 'http://127.0.0.1:8080/paper/getPapersByPage',
+							params: { pageNum: 1, pageSize: 100 }
+						}).then(listRes => {
+							if (listRes.data.code === 0) {
+								const newPaper = listRes.data.data.list.find(p => p.name === form.name)
+								if (newPaper) {
+									manageQuestions(newPaper)
+								}
+							}
+						})
+					}
+				} else {
+					// 编辑操作
+					ElMessage.success('更新试卷成功')
+					dialogVisible.value = false
+					getData()
+				}
+			} else {
+				ElMessage.error(isAdd.value ? '添加试卷失败: ' + res.data.msg : '更新试卷失败: ' + res.data
+					.msg)
+			}
+		}).catch(err => {
+			ElMessage.error(isAdd.value ? '添加试卷失败' : '更新试卷失败')
+			console.error(err)
+		})
+	}
+
+	// 开始自动组卷
+	function startAutoAssembly() {
+		if (!autoAssemblyFormRef.value) return
+
+		autoAssemblyFormRef.value.validate((valid) => {
+			if (valid) {
+				// 验证题目数量
+				if (totalAutoQuestions.value === 0) {
+					ElMessage.warning('请至少设置一种题型的数量')
+					return
+				}
+
+				// 验证总分是否匹配
+				if (totalAutoScore.value !== newlyCreatedPaper.value.totalScore) {
+					ElMessage.warning(`预计总分（${totalAutoScore.value}分）与试卷总分（${newlyCreatedPaper.value.totalScore}分）不匹配，请调整后再开始组卷`)
+					return
+				}
+
+				autoAssemblyLoading.value = true
 
 				// 获取当前登录用户的ID
 				const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
-				const currentUserId = currentUser.id || 1; // 默认为管理员ID
+				const currentUserId = currentUser.id || 1;
 
-				const params = {
-					id: form.id,
-					name: form.name,
-					description: form.description,
-					type: form.type,
-					totalTime: form.totalTime,
-					totalScore: form.totalScore,
-					creatorId: isAdd.value ? currentUserId : form.creatorId, // 添加时用当前用户，更新时保留原创建者
-					status: form.status
+				// 第一步：创建试卷
+				const paperParams = {
+					name: newlyCreatedPaper.value.name,
+					description: newlyCreatedPaper.value.description,
+					type: 1, // 自动组卷
+					totalTime: newlyCreatedPaper.value.totalTime,
+					totalScore: newlyCreatedPaper.value.totalScore,
+					creatorId: currentUserId,
+					status: newlyCreatedPaper.value.status
 				}
 
 				request({
 					method: 'get',
-					url: `http://127.0.0.1:8080/paper/${url}`,
-					params: params
+					url: 'http://127.0.0.1:8080/paper/addPaper',
+					params: paperParams
 				}).then(res => {
 					if (res.data.code === 0) {
-						ElMessage.success(isAdd.value ? '添加试卷成功' : '更新试卷成功')
-						dialogVisible.value = false
-						getData() // 刷新列表
+						const paperId = res.data.data || res.data.paperId
+						newlyCreatedPaperId.value = paperId
+
+						// 第二步：自动组卷
+						const assemblyParams = {
+							paperId: paperId,
+							difficulty: autoAssemblyForm.difficulty,
+							subjectIds: autoAssemblyForm.subjectIds,
+							questions: [
+								{
+									type: 1,
+									count: autoAssemblyForm.singleChoiceCount,
+									score: autoAssemblyForm.singleChoiceScore
+								},
+								{
+									type: 2,
+									count: autoAssemblyForm.multipleChoiceCount,
+									score: autoAssemblyForm.multipleChoiceScore
+								},
+								{
+									type: 3,
+									count: autoAssemblyForm.judgeCount,
+									score: autoAssemblyForm.judgeScore
+								}
+							].filter(q => q.count > 0)
+						}
+
+						return request({
+							method: 'post',
+							url: 'http://127.0.0.1:8080/paper/autoAssembly',
+							data: assemblyParams
+						})
 					} else {
-						ElMessage.error(isAdd.value ? '添加试卷失败: ' + res.data.msg : '更新试卷失败: ' + res.data
-							.msg)
+						throw new Error('创建试卷失败: ' + res.data.msg)
+					}
+				}).then(res => {
+					if (res.data.code === 0) {
+						ElMessage.success(`试卷创建并自动组卷成功！共添加 ${res.data.addedCount || totalAutoQuestions.value} 道题目`)
+						autoAssemblyDialogVisible.value = false
+						resetAutoAssemblyForm()
+						newlyCreatedPaperId.value = null
+						newlyCreatedPaper.value = null
+						getData()
+					} else {
+						// 组卷失败，删除已创建的试卷
+						return deletePaperAfterFailure(newlyCreatedPaperId.value, '自动组卷失败: ' + res.data.msg)
 					}
 				}).catch(err => {
-					ElMessage.error(isAdd.value ? '添加试卷失败' : '更新试卷失败')
-					console.error(err)
+					// 如果是创建试卷失败，不需要删除
+					// 如果是组卷失败，试卷已经在上面被删除了
+					ElMessage.error(err.message || '操作失败')
+					console.error('自动组卷失败:', err)
+				}).finally(() => {
+					autoAssemblyLoading.value = false
 				})
 			}
 		})
+	}
+
+	// 组卷失败后删除试卷
+	function deletePaperAfterFailure(paperId, errorMessage) {
+		return request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/deletePaper',
+			params: { id: paperId }
+		}).then(() => {
+			newlyCreatedPaperId.value = null
+			newlyCreatedPaper.value = null
+			ElMessage.error(errorMessage)
+			throw new Error(errorMessage)
+		}).catch(() => {
+			newlyCreatedPaperId.value = null
+			newlyCreatedPaper.value = null
+			throw new Error(errorMessage)
+		})
+	}
+
+	// 关闭自动组卷对话框
+	function handleAutoAssemblyClose() {
+		autoAssemblyDialogVisible.value = false
+		resetAutoAssemblyForm()
+
+		// 如果试卷已经创建（组卷已完成或失败），清理数据
+		if (newlyCreatedPaperId.value) {
+			ElMessageBox.confirm(
+				'自动组卷未完成，是否删除该试卷？',
+				'提示',
+				{
+					confirmButtonText: '删除试卷',
+					cancelButtonText: '保留试卷',
+					type: 'warning'
+				}
+			).then(() => {
+				// 删除试卷
+				request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/paper/deletePaper',
+					params: { id: newlyCreatedPaperId.value }
+				}).then(() => {
+					ElMessage.success('试卷已删除')
+					getData()
+				})
+				newlyCreatedPaperId.value = null
+				newlyCreatedPaper.value = null
+			}).catch(() => {
+				// 保留试卷，刷新列表
+				getData()
+				newlyCreatedPaperId.value = null
+				newlyCreatedPaper.value = null
+			})
+		} else {
+			// 试卷还未创建，直接清理数据
+			newlyCreatedPaper.value = null
+		}
+	}
+
+	// 重置自动组卷表单
+	function resetAutoAssemblyForm() {
+		autoAssemblyForm.difficulty = 2
+		autoAssemblyForm.subjectIds = []
+		autoAssemblyForm.singleChoiceCount = 10
+		autoAssemblyForm.singleChoiceScore = 2
+		autoAssemblyForm.multipleChoiceCount = 5
+		autoAssemblyForm.multipleChoiceScore = 4
+		autoAssemblyForm.judgeCount = 5
+		autoAssemblyForm.judgeScore = 2
+		if (autoAssemblyFormRef.value) {
+			autoAssemblyFormRef.value.resetFields()
+		}
 	}
 
 	// 删除试卷
@@ -992,6 +1410,7 @@
 
 	// 管理题目相关
 	const currentPaperId = ref(null)
+	const currentPaperTotalScore = ref(0) // 当前试卷总分
 	const availableQuestions = ref([])
 	const paperQuestions = ref([])
 	const questionSearchKeyword = ref('')
@@ -999,9 +1418,17 @@
 	const selectedPaperQuestions = ref([])
 	const selectedScore = ref(1)
 
+	// 计算已选题目总分
+	const totalQuestionsScore = computed(() => {
+		return paperQuestions.value.reduce((sum, question) => {
+			return sum + (question.score || 0)
+		}, 0)
+	})
+
 	// 管理试卷题目
 	function manageQuestions(paper) {
 		currentPaperId.value = paper.id
+		currentPaperTotalScore.value = paper.totalScore // 保存试卷总分
 		questionDialogVisible.value = true
 		getAvailableQuestions()
 		getPaperQuestions()
@@ -1263,6 +1690,12 @@
 
 	// 保存试卷题目
 	function savePaperQuestions() {
+		// 验证总分是否相等
+		if (totalQuestionsScore.value !== currentPaperTotalScore.value) {
+			ElMessage.error(`保存失败！已选题目总分（${totalQuestionsScore.value}分）与试卷总分（${currentPaperTotalScore.value}分）不相等，请调整题目分数后再保存。`)
+			return
+		}
+
 		// 获取当前试卷的所有题目ID和分数
 		const paperQuestionsData = paperQuestions.value.map(question => ({
 			questionId: question.id,
@@ -1295,6 +1728,7 @@
 	function handleQuestionDialogClose() {
 		questionDialogVisible.value = false
 		currentPaperId.value = null
+		currentPaperTotalScore.value = 0 // 重置试卷总分
 		availableQuestions.value = []
 		paperQuestions.value = []
 		selectedAvailableQuestions.value = []
@@ -1563,6 +1997,21 @@
 		color: #666;
 	}
 
+	/* 组卷类型只读提示样式 */
+	.type-readonly-tip {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		margin-left: 10px;
+		color: #909399;
+		font-size: 12px;
+	}
+
+	.type-readonly-tip .el-icon {
+		color: #409eff;
+		font-size: 14px;
+	}
+
 	/* 操作栏样式 */
 	.operation-btn-group {
 		display: flex;
@@ -1727,6 +2176,62 @@
 		align-items: center;
 		gap: 15px;
 		margin-bottom: 20px;
+	}
+
+	/* 题目统计信息样式 */
+	.question-stats {
+		display: flex;
+		align-items: center;
+		gap: 30px;
+		padding: 12px 16px;
+		margin-bottom: 20px;
+		background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+		border: 1px solid #e1e8ff;
+		border-radius: 8px;
+	}
+
+	.stat-item {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+	}
+
+	.stat-icon {
+		color: #409eff;
+		font-size: 18px;
+	}
+
+	.stat-label {
+		font-size: 14px;
+		color: #606266;
+		font-weight: 500;
+	}
+
+	.stat-value {
+		font-size: 16px;
+		color: #409eff;
+		font-weight: 600;
+		min-width: 24px;
+		text-align: center;
+	}
+
+	.stat-value.score-mismatch {
+		color: #f56c6c;
+	}
+
+	.stat-text {
+		font-size: 16px;
+		color: #409eff;
+		font-weight: 600;
+	}
+
+	.stat-text.score-mismatch {
+		color: #f56c6c;
+	}
+
+	.stat-unit {
+		font-size: 13px;
+		color: #909399;
 	}
 
 	.question-content {

@@ -53,6 +53,9 @@ public class OnlineExamController {
     @Autowired
     private JwtUtils jwtUtils;
 
+    @Autowired
+    private OperationLogService operationLogService;
+
     /**
      * 从请求中提取JWT token
      * @param request HTTP请求对象
@@ -840,6 +843,10 @@ public class OnlineExamController {
                            Math.round((double) correctCount / questionCount * 100) : 0); // 正确率
 
             result.put("statistics", statistics);
+
+            // 记录完成考试日志
+            String username = jwtUtils.getUsernameFromToken(token);
+            operationLogService.logSuccess(userId, username, "EXAM", "考试", "完成考试", examRecordId, examRecord.getPaperName());
 
             return Result.ok("考试提交成功").put("data", result);
 

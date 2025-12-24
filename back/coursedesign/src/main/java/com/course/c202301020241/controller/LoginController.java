@@ -2,9 +2,11 @@ package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.User;
 import com.course.c202301020241.model.UserInfo;
+import com.course.c202301020241.service.OperationLogService;
 import com.course.c202301020241.service.UserService;
 import com.course.c202301020241.utils.JwtUtils;
 import com.course.c202301020241.utils.Result;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -27,6 +29,9 @@ public class LoginController {
 
     @Autowired
     private JwtUtils jwtUtils;
+
+    @Autowired
+    private OperationLogService operationLogService;
 
     public LoginController(UserService userService) {
         this.userService = userService;
@@ -57,6 +62,9 @@ public class LoginController {
             // JWT令牌方式
             String token = jwtUtils.generateToken(username, user.getId(), user.getRole());
 
+            // 记录登录日志
+            operationLogService.logSuccess(user.getId(), user.getUsername(), "LOGIN", "用户", "用户登录", null, null);
+
             // 直接返回扁平化的数据结构，兼容前端期望的格式
             Result result = Result.ok("登录成功");
             result.put("user", user);
@@ -66,6 +74,10 @@ public class LoginController {
 
             return result;
         }
+
+        // 记录登录失败日志
+        operationLogService.logFailure(null, username, "LOGIN", "用户", "登录失败：用户名或密码错误");
+
         return Result.error("用户名或密码错误，或角色不匹配");
     }
 
@@ -103,8 +115,12 @@ public class LoginController {
 
         boolean result = userService.register(user);
         if (result) {
+            // 记录注册成功日志
+            operationLogService.logSuccess(user.getId(), user.getUsername(), "REGISTER", "用户", "用户注册", null, null);
             return Result.ok("注册成功");
         }
+        // 记录注册失败日志
+        operationLogService.logFailure(null, username, "REGISTER", "用户", "注册失败：用户名可能已存在");
         return Result.error("注册失败，用户名可能已存在");
     }
 
@@ -129,6 +145,33 @@ public class LoginController {
             return Result.ok("令牌刷新成功").put("data", responseData);
         }
         return Result.error("令牌刷新失败，请重新登录");
+    }
+
+    /**
+     * 用户登出接口
+     * @param request HTTP请求对象，用于获取JWT token
+     * @return 登出结果
+     */
+    @RequestMapping("logout")
+    public Result logout(HttpServletRequest request) {
+        // 获取用户信息用于日志记录
+        String username = "未知用户";
+        Integer userId = null;
+        try {
+            String authHeader = request.getHeader("Authorization");
+            if (authHeader != null && authHeader.startsWith("Bearer ")) {
+                String token = authHeader.substring(7);
+                username = jwtUtils.getUsernameFromToken(token);
+                userId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取用户信息失败: " + e.getMessage());
+        }
+
+        // 记录登出日志
+        operationLogService.logSuccess(userId, username, "LOGOUT", "用户", "用户登出", null, null);
+
+        return Result.ok("登出成功");
     }
 
     /**

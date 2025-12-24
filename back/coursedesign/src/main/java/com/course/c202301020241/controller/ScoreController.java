@@ -2,8 +2,11 @@ package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.Score;
 import com.course.c202301020241.model.User;
+import com.course.c202301020241.service.OperationLogService;
 import com.course.c202301020241.service.ScoreService;
+import com.course.c202301020241.utils.JwtUtils;
 import com.course.c202301020241.utils.Result;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -22,30 +25,65 @@ public class ScoreController {
     @Autowired
     private ScoreService scoreService;
 
+    @Autowired
+    private OperationLogService operationLogService;
+
+    @Autowired
+    private JwtUtils jwtUtils;
+
+    /**
+     * 从请求中提取JWT token
+     */
+    private String extractToken(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7);
+        }
+        return null;
+    }
+
     /**
      * 添加成绩
      */
     @RequestMapping("addScore")
-    public Result addScore(Integer userId, Integer examArrangementId, Double score, Integer status) {
+    public Result addScore(Integer userId, Integer examArrangementId, Double score, Integer status, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         Score scoreObj = new Score();
         scoreObj.setUserId(userId);
         scoreObj.setScore(score);
         scoreObj.setStatus(status);
-        
+
         // 只有在考试安排ID不为null时才设置
         if (examArrangementId != null) {
             scoreObj.setExamArrangementId(examArrangementId);
         }
-        
+
         // 设置创建时间和更新时间
         Date now = new Date();
         scoreObj.setCreateTime(now);
         scoreObj.setUpdateTime(now);
-        
+
         boolean result = scoreService.addScore(scoreObj);
         if (result) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "成绩", "添加成绩", scoreObj.getId(), "用户ID: " + userId);
             return Result.ok("成绩添加成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "成绩", "添加成绩失败");
             return Result.error("成绩添加失败");
         }
     }
@@ -54,11 +92,26 @@ public class ScoreController {
      * 删除成绩
      */
     @RequestMapping("deleteScore")
-    public Result deleteScore(Integer id) {
+    public Result deleteScore(Integer id, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         boolean result = scoreService.deleteScoreById(id);
         if (result) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "DELETE", "成绩", "删除成绩", id, null);
             return Result.ok("成绩删除成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "DELETE", "成绩", "删除成绩失败，ID: " + id);
             return Result.error("成绩删除失败");
         }
     }
@@ -67,25 +120,40 @@ public class ScoreController {
      * 更新成绩
      */
     @RequestMapping("updateScore")
-    public Result updateScore(Integer id, Integer userId, Integer examArrangementId, Double score, Integer status) {
+    public Result updateScore(Integer id, Integer userId, Integer examArrangementId, Double score, Integer status, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         Score scoreObj = new Score();
         scoreObj.setId(id);
         scoreObj.setUserId(userId);
         scoreObj.setScore(score);
         scoreObj.setStatus(status);
-        
+
         // 只有在考试安排ID不为null时才设置
         if (examArrangementId != null) {
             scoreObj.setExamArrangementId(examArrangementId);
         }
-        
+
         // 设置更新时间
         scoreObj.setUpdateTime(new Date());
-        
+
         boolean result = scoreService.updateScore(scoreObj);
         if (result) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "成绩", "更新成绩", id, "用户ID: " + userId);
             return Result.ok("成绩更新成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "成绩", "更新成绩失败，ID: " + id);
             return Result.error("成绩更新失败");
         }
     }

@@ -3,8 +3,12 @@ package com.course.c202301020241.controller;
 import com.course.c202301020241.model.Paper;
 import com.course.c202301020241.model.PaperQuestion;
 import com.course.c202301020241.model.PaperWithQuestions;
+import com.course.c202301020241.model.QuestionConfig;
+import com.course.c202301020241.service.OperationLogService;
 import com.course.c202301020241.service.PaperService;
+import com.course.c202301020241.utils.JwtUtils;
 import com.course.c202301020241.utils.Result;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,45 +24,113 @@ import java.util.Map;
 @RestController
 @RequestMapping("paper")
 public class PaperController {
-    
+
     @Autowired
     private PaperService paperService;
+
+    @Autowired
+    private OperationLogService operationLogService;
+
+    @Autowired
+    private JwtUtils jwtUtils;
+
+    /**
+     * 从请求中提取JWT token
+     */
+    private String extractToken(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7);
+        }
+        return null;
+    }
     
     /**
      * 添加试卷
      */
     @RequestMapping("addPaper")
-    public Result addPaper(Paper paper) {
+    public Result addPaper(Paper paper, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         int result = paperService.addPaper(paper);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "试卷", "添加试卷", paper.getId(), paper.getName());
             return Result.ok("添加试卷成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "试卷", "添加试卷失败");
             return Result.error("添加试卷失败");
         }
     }
-    
+
     /**
      * 更新试卷
      */
     @RequestMapping("updatePaper")
-    public Result updatePaper(Paper paper) {
+    public Result updatePaper(Paper paper, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         int result = paperService.updatePaper(paper);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "试卷", "更新试卷", paper.getId(), paper.getName());
             return Result.ok("更新试卷成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "试卷", "更新试卷失败");
             return Result.error("更新试卷失败");
         }
     }
-    
+
     /**
      * 删除试卷
      */
     @RequestMapping("deletePaper")
-    public Result deletePaper(Integer id) {
+    public Result deletePaper(Integer id, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
+        // 先获取试卷信息用于日志
+        Paper paper = paperService.findPaperById(id);
+
         int result = paperService.deletePaperById(id);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "DELETE", "试卷", "删除试卷", id, paper != null ? paper.getName() : null);
             return Result.ok("删除试卷成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "DELETE", "试卷", "删除试卷失败，ID: " + id);
             return Result.error("删除试卷失败");
         }
     }
@@ -257,6 +329,54 @@ public class PaperController {
             return Result.ok("保存试卷题目成功");
         } else {
             return Result.error("保存试卷题目失败");
+        }
+    }
+
+    /**
+     * 自动组卷
+     */
+    @RequestMapping("autoAssembly")
+    public Result autoAssembly(@RequestBody Map<String, Object> params) {
+        Integer paperId = (Integer) params.get("paperId");
+        Integer difficulty = (Integer) params.get("difficulty");
+        List<Integer> subjectIds = (List<Integer>) params.get("subjectIds");
+        List<Map<String, Object>> questionsData = (List<Map<String, Object>>) params.get("questions");
+
+        // 转换学科ID到学科名称列表
+        List<String> subjects = new ArrayList<>();
+        if (subjectIds != null && !subjectIds.isEmpty()) {
+            for (Integer subjectId : subjectIds) {
+                if (subjectId != null) {
+                    switch (subjectId) {
+                        case 1:
+                            subjects.add("中药学");
+                            break;
+                        case 2:
+                            subjects.add("方剂学");
+                            break;
+                        case 3:
+                            subjects.add("针灸学");
+                            break;
+                    }
+                }
+            }
+        }
+
+        // 转换题目配置数据
+        List<QuestionConfig> questionConfigs = new ArrayList<>();
+        for (Map<String, Object> data : questionsData) {
+            QuestionConfig config = new QuestionConfig();
+            config.setType((Integer) data.get("type"));
+            config.setCount((Integer) data.get("count"));
+            config.setScore((Integer) data.get("score"));
+            questionConfigs.add(config);
+        }
+
+        int addedCount = paperService.autoAssembly(paperId, difficulty, subjects, questionConfigs);
+        if (addedCount > 0) {
+            return Result.ok("自动组卷成功").put("addedCount", addedCount);
+        } else {
+            return Result.error("自动组卷失败，可能是题库中没有符合条件的题目");
         }
     }
 }

@@ -12,6 +12,8 @@ public interface UserMapper {
     public int addUserInfo(UserInfo userInfo);
     public User findUserWithInfoByName(String name);
     public User findUserByNameAndRole(String name, int role);
+    public User findUserByName(String name);
+    public List<User> findUsersByRole(int role);
     public List<User> findAllUserWithInfo();
     public List<User> findAllUserWithExamRecords();
     // 新增查询所有用户及其成绩信息的方法

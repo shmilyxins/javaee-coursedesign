@@ -21,7 +21,9 @@
       "Bash(time:*)",
       "Bash(npm run build:*)",
       "Bash(grep:*)",
-      "Bash(tail:*)"
+      "Bash(tail:*)",
+      "Bash(Remove-Item \"D:\\code\\coursedesign\\front\\coursedesignfront\\src\\components\\PaperAssembly.vue\" -Force)",
+      "Bash(npm install:*)"
     ]
   }
 }

@@ -4,6 +4,7 @@
 		<el-card class="main-card">
 			<!-- 筛选搜索区域 -->
 			<div class="filter-section">
+				<!-- 第一行：关键词、题目类型、学科 -->
 				<div class="filter-row">
 					<div class="filter-item">
 						<label class="filter-label">关键词：</label>
@@ -36,6 +37,9 @@
 							</el-option>
 						</el-select>
 					</div>
+				</div>
+				<!-- 第二行：难度、状态、搜索按钮等 -->
+				<div class="filter-row">
 					<div class="filter-item">
 						<label class="filter-label">难度：</label>
 						<el-select v-model="searchDifficulty" placeholder="请选择" clearable style="width: 100px;">
@@ -63,6 +67,28 @@
 						<el-button type="success" @click="addQuestion" class="add-btn">
 							<el-icon><Plus /></el-icon> 增加题目
 						</el-button>
+						<el-dropdown @command="handleExport" style="margin-left: 10px">
+							<el-button type="primary">
+								<el-icon><Download /></el-icon> 导出 <el-icon><ArrowDown /></el-icon>
+							</el-button>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item command="excel">导出Excel</el-dropdown-item>
+									<el-dropdown-item command="json">导出JSON</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+						<el-dropdown @command="handleImport" style="margin-left: 10px">
+							<el-button type="warning">
+								<el-icon><Upload /></el-icon> 导入 <el-icon><ArrowDown /></el-icon>
+							</el-button>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item command="excel">导入Excel</el-dropdown-item>
+									<el-dropdown-item command="json">导入JSON</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
 					</div>
 				</div>
 			</div>
@@ -85,7 +111,91 @@
 					</el-button>
 				</div>
 			</div>
-			
+
+			<!-- 导入对话框 -->
+			<el-dialog
+				v-model="importDialogVisible"
+				title="导入题目数据"
+				width="600px"
+			>
+				<el-tabs v-model="importType">
+					<el-tab-pane label="Excel导入" name="excel">
+						<div class="import-content">
+							<el-alert
+								title="Excel文件格式说明"
+								type="info"
+								:closable="false"
+								style="margin-bottom: 20px"
+							>
+								<p>Excel文件需包含以下列：题目内容、题目描述、题目类型(1单选/2多选/3判断)、学科、难度(1-5)、选项A、选项B、选项C、选项D、答案、状态(1启用/0禁用)</p>
+							</el-alert>
+							<el-upload
+								class="upload-area"
+								drag
+								:auto-upload="false"
+								:on-change="handleExcelChange"
+								accept=".xlsx,.xls"
+								:limit="1"
+							>
+								<el-icon class="el-icon--upload"><UploadFilled /></el-icon>
+								<div class="el-upload__text">
+									将Excel文件拖到此处，或<em>点击选择</em>
+								</div>
+								<template #tip>
+									<div class="el-upload__tip">
+										只能上传 xlsx/xls 文件
+									</div>
+								</template>
+							</el-upload>
+							<div v-if="excelFileName" class="file-info">
+								<el-icon><Document /></el-icon>
+								<span>{{ excelFileName }}</span>
+							</div>
+						</div>
+					</el-tab-pane>
+					<el-tab-pane label="JSON导入" name="json">
+						<div class="import-content">
+							<el-alert
+								title="JSON文件格式说明"
+								type="info"
+								:closable="false"
+								style="margin-bottom: 20px"
+							>
+								<p>JSON文件格式：题目对象数组，包含字段：content, description, type, subject, difficulty, optionA, optionB, optionC, optionD, answer, status</p>
+							</el-alert>
+							<el-upload
+								class="upload-area"
+								drag
+								:auto-upload="false"
+								:on-change="handleJsonChange"
+								accept=".json"
+								:limit="1"
+							>
+								<el-icon class="el-icon--upload"><UploadFilled /></el-icon>
+								<div class="el-upload__text">
+									将JSON文件拖到此处，或<em>点击选择</em>
+								</div>
+								<template #tip>
+									<div class="el-upload__tip">
+										只能上传 json 文件
+									</div>
+								</template>
+							</el-upload>
+							<div v-if="jsonFileName" class="file-info">
+								<el-icon><Document /></el-icon>
+								<span>{{ jsonFileName }}</span>
+							</div>
+						</div>
+					</el-tab-pane>
+				</el-tabs>
+				<template #footer>
+					<div class="dialog-footer">
+						<el-button @click="importDialogVisible = false">取消</el-button>
+						<el-button type="primary" @click="confirmImport" :loading="importing">确认导入</el-button>
+					</div>
+				</template>
+			</el-dialog>
+
 			<el-dialog 
 				v-model="dialogVisible" 
 				title="编辑或增加题目" 
@@ -475,6 +585,7 @@
 <script setup>
 	import { ref, onMounted, reactive } from 'vue'
 	import request from '../api/request.js'
+	import * as XLSX from 'xlsx'
 	import {
 		Edit,
 		Delete,
@@ -492,7 +603,11 @@
 		Setting,
 		CloseBold,
 		Warning,
-		RefreshLeft
+		RefreshLeft,
+		Download,
+		Upload,
+		ArrowDown,
+		UploadFilled
 	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
@@ -517,6 +632,293 @@
 	// 批量操作相关
 	const selectedQuestions = ref([])
 	const questionTable = ref(null)
+
+	// 导入/导出相关
+	const importDialogVisible = ref(false)
+	const importType = ref('excel')
+	const importing = ref(false)
+	const excelFileName = ref('')
+	const jsonFileName = ref('')
+	const excelFile = ref(null)
+	const jsonFile = ref(null)
+
+	// 获取所有题目数据（用于导出）
+	async function getAllQuestions() {
+		try {
+			const res = await request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/findAllQuestions'
+			})
+			return res.data.data || []
+		} catch (err) {
+			ElMessage.error('获取题目数据失败')
+			console.error(err)
+			return []
+		}
+	}
+
+	// 导出功能
+	async function handleExport(format) {
+		try {
+			const questions = await getAllQuestions()
+			if (questions.length === 0) {
+				ElMessage.warning('暂无数据可导出')
+				return
+			}
+
+			if (format === 'excel') {
+				exportToExcel(questions)
+			} else if (format === 'json') {
+				exportToJson(questions)
+			}
+		} catch (err) {
+			ElMessage.error('导出失败')
+			console.error(err)
+		}
+	}
+
+	// 导出为Excel
+	function exportToExcel(questions) {
+		const excelData = questions.map((q, index) => ({
+			'序号': index + 1,
+			'题目内容': q.content || '',
+			'题目描述': q.description || '',
+			'题目类型': q.type === 1 ? '单选题' : q.type === 2 ? '多选题' : '判断题',
+			'学科': q.subject || '',
+			'难度': q.difficulty || 1,
+			'选项A': q.optionA || '',
+			'选项B': q.optionB || '',
+			'选项C': q.optionC || '',
+			'选项D': q.optionD || '',
+			'答案': q.answer || '',
+			'状态': q.status === 1 ? '启用' : '禁用'
+		}))
+
+		const ws = XLSX.utils.json_to_sheet(excelData)
+		ws['!cols'] = [
+			{ wch: 8 },   // 序号
+			{ wch: 40 },  // 题目内容
+			{ wch: 30 },  // 题目描述
+			{ wch: 10 },  // 题目类型
+			{ wch: 15 },  // 学科
+			{ wch: 8 },   // 难度
+			{ wch: 30 },  // 选项A
+			{ wch: 30 },  // 选项B
+			{ wch: 30 },  // 选项C
+			{ wch: 30 },  // 选项D
+			{ wch: 10 },  // 答案
+			{ wch: 8 }    // 状态
+		]
+
+		const wb = XLSX.utils.book_new()
+		XLSX.utils.book_append_sheet(wb, ws, '题目列表')
+
+		const fileName = `题目列表_${new Date().getTime()}.xlsx`
+		XLSX.writeFile(wb, fileName)
+		ElMessage.success(`成功导出 ${questions.length} 条题目数据`)
+	}
+
+	// 导出为JSON
+	function exportToJson(questions) {
+		const jsonData = questions.map(q => ({
+			content: q.content,
+			description: q.description,
+			type: q.type,
+			subject: q.subject,
+			difficulty: q.difficulty,
+			optionA: q.optionA,
+			optionB: q.optionB,
+			optionC: q.optionC,
+			optionD: q.optionD,
+			answer: q.answer,
+			status: q.status
+		}))
+
+		const jsonStr = JSON.stringify(jsonData, null, 2)
+		const blob = new Blob([jsonStr], { type: 'application/json' })
+		const url = URL.createObjectURL(blob)
+		const a = document.createElement('a')
+		a.href = url
+		a.download = `题目列表_${new Date().getTime()}.json`
+		a.click()
+		URL.revokeObjectURL(url)
+		ElMessage.success(`成功导出 ${questions.length} 条题目数据`)
+	}
+
+	// 导入功能
+	function handleImport(format) {
+		importType.value = format
+		importDialogVisible.value = true
+		excelFileName.value = ''
+		jsonFileName.value = ''
+		excelFile.value = null
+		jsonFile.value = null
+	}
+
+	// Excel文件选择
+	function handleExcelChange(file) {
+		excelFile.value = file.raw
+		excelFileName.value = file.name
+	}
+
+	// JSON文件选择
+	function handleJsonChange(file) {
+		jsonFile.value = file.raw
+		jsonFileName.value = file.name
+	}
+
+	// 确认导入
+	async function confirmImport() {
+		if (importType.value === 'excel') {
+			if (!excelFile.value) {
+				ElMessage.warning('请选择Excel文件')
+				return
+			}
+			await importFromExcel()
+		} else {
+			if (!jsonFile.value) {
+				ElMessage.warning('请选择JSON文件')
+				return
+			}
+			await importFromJson()
+		}
+	}
+
+	// 从Excel导入
+	async function importFromExcel() {
+		importing.value = true
+		try {
+			const data = await readExcelFile(excelFile.value)
+			let successCount = 0
+			let failCount = 0
+
+			for (const row of data) {
+				try {
+					const questionData = {
+						content: row['题目内容'],
+						description: row['题目描述'],
+						type: row['题目类型'] === '单选题' ? 1 : row['题目类型'] === '多选题' ? 2 : 3,
+						subject: row['学科'],
+						difficulty: row['难度'] || 1,
+						optionA: row['选项A'],
+						optionB: row['选项B'],
+						optionC: row['选项C'],
+						optionD: row['选项D'],
+						answer: row['答案'],
+						status: row['状态'] === '启用' ? 1 : 0
+					}
+
+					if (!questionData.content) {
+						failCount++
+						continue
+					}
+
+					await request({
+						method: 'get',
+						url: 'http://127.0.0.1:8080/addQuestionCommit',
+						params: questionData
+					})
+					successCount++
+				} catch (err) {
+					failCount++
+					console.error('导入题目失败:', err)
+				}
+			}
+
+			importDialogVisible.value = false
+			getData()
+			ElMessage.success(`导入完成：成功 ${successCount} 条，失败 ${failCount} 条`)
+		} catch (err) {
+			ElMessage.error('导入失败')
+			console.error(err)
+		} finally {
+			importing.value = false
+		}
+	}
+
+	// 从JSON导入
+	async function importFromJson() {
+		importing.value = true
+		try {
+			const text = await readFileAsText(jsonFile.value)
+			const data = JSON.parse(text)
+			let successCount = 0
+			let failCount = 0
+
+			for (const q of data) {
+				try {
+					const questionData = {
+						content: q.content,
+						description: q.description,
+						type: q.type || 1,
+						subject: q.subject,
+						difficulty: q.difficulty || 1,
+						optionA: q.optionA,
+						optionB: q.optionB,
+						optionC: q.optionC,
+						optionD: q.optionD,
+						answer: q.answer,
+						status: q.status || 1
+					}
+
+					if (!questionData.content) {
+						failCount++
+						continue
+					}
+
+					await request({
+						method: 'get',
+						url: 'http://127.0.0.1:8080/addQuestionCommit',
+						params: questionData
+					})
+					successCount++
+				} catch (err) {
+					failCount++
+					console.error('导入题目失败:', err)
+				}
+			}
+
+			importDialogVisible.value = false
+			getData()
+			ElMessage.success(`导入完成：成功 ${successCount} 条，失败 ${failCount} 条`)
+		} catch (err) {
+			ElMessage.error('导入失败，请检查JSON文件格式')
+			console.error(err)
+		} finally {
+			importing.value = false
+		}
+	}
+
+	// 读取Excel文件
+	function readExcelFile(file) {
+		return new Promise((resolve, reject) => {
+			const reader = new FileReader()
+			reader.onload = (e) => {
+				try {
+					const data = new Uint8Array(e.target.result)
+					const workbook = XLSX.read(data, { type: 'array' })
+					const firstSheetName = workbook.SheetNames[0]
+					const worksheet = workbook.Sheets[firstSheetName]
+					const jsonData = XLSX.utils.sheet_to_json(worksheet)
+					resolve(jsonData)
+				} catch (err) {
+					reject(err)
+				}
+			}
+			reader.onerror = reject
+			reader.readAsArrayBuffer(file)
+		})
+	}
+
+	// 读取文件为文本
+	function readFileAsText(file) {
+		return new Promise((resolve, reject) => {
+			const reader = new FileReader()
+			reader.onload = (e) => resolve(e.target.result)
+			reader.onerror = reject
+			reader.readAsText(file)
+		})
+	}
 
 	// 批量修改状态对话框相关
 	const batchStatusDialogVisible = ref(false)
@@ -1118,6 +1520,10 @@
   padding: 15px 20px;
   background-color: #fff;
   border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-section .filter-row + .filter-row {
+  margin-top: 12px;
 }
 
 .filter-row {

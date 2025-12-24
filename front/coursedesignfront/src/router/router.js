@@ -4,13 +4,17 @@ import {
 } from 'vue-router';
 import AdminDashboard from '../components/AdminDashboard.vue';
 import AdminUser from '../components/AdminUser.vue';
+import AdminManagement from '../components/AdminManagement.vue';
 import AdminQuestion from '../components/AdminQuestion.vue';
 import ExamArrangement from '../components/ExamArrangement.vue';
 import AdminScore from '../components/AdminScore.vue'
+import ScoreStatistics from '../components/ScoreStatistics.vue'
 import AdminCategory from '../components/AdminCategory.vue';
 import ExamRecord from '../components/ExamRecord.vue';
 import ExamRecordDetail from '../components/ExamRecordDetail.vue';
+import ExamStatistics from '../components/ExamStatistics.vue';
 import AdminPaper from '../components/AdminPaper.vue';
+// import PaperAssembly from '../components/PaperAssembly.vue'; // TODO: 待实现组卷管理组件
 
 import Login from '../components/Login.vue';
 import UserDashboard from '../components/UserDashboard.vue';
@@ -43,6 +47,10 @@ const routes = [{
 				component: AdminUser
 			},
 			{
+				path: 'adminManagement',
+				component: AdminManagement
+			},
+			{
 				path: 'adminQuestion',
 				component: AdminQuestion
 			},
@@ -63,8 +71,16 @@ const routes = [{
 				component: ExamRecordDetail
 			},
 			{
+				path: 'examStatistics',
+				component: ExamStatistics
+			},
+			{
 				path: 'adminScore',
 				component: AdminScore
+			},
+			{
+				path: 'scoreStatistics',
+				component: ScoreStatistics
 			},
 			{
 				path: 'adminPaper',

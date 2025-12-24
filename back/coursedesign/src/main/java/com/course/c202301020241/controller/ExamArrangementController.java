@@ -2,9 +2,13 @@ package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.ExamArrangement;
 import com.course.c202301020241.model.ExamRecord;
+import com.course.c202301020241.config.NotificationWebSocketHandler;
 import com.course.c202301020241.service.ExamArrangementService;
 import com.course.c202301020241.service.ExamRecordService;
+import com.course.c202301020241.service.OperationLogService;
+import com.course.c202301020241.utils.JwtUtils;
 import com.course.c202301020241.utils.Result;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,20 +25,56 @@ import java.util.Map;
 @RestController
 @RequestMapping("examArrangement")
 public class ExamArrangementController {
-    
+
     @Autowired
     private ExamArrangementService examArrangementService;
 
     @Autowired
     private ExamRecordService examRecordService;
+
+    @Autowired
+    private NotificationWebSocketHandler notificationWebSocketHandler;
+
+    @Autowired
+    private OperationLogService operationLogService;
+
+    @Autowired
+    private JwtUtils jwtUtils;
+
+    /**
+     * 从请求中提取JWT token
+     */
+    private String extractToken(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7);
+        }
+        return null;
+    }
     
     /**
      * 添加考试安排
      */
     @RequestMapping("addExamArrangement")
-    public Result addExamArrangement(Integer id, String name, Integer paperId, Integer status, 
-                                   String examPlace, String startTime, String endTime, 
-                                   Integer creatorId) {
+    public Result addExamArrangement(Integer id, String name, Integer paperId, Integer status,
+                                   String examPlace, String startTime, String endTime,
+                                   Integer creatorId, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         ExamArrangement examArrangement = new ExamArrangement();
         examArrangement.setName(name);
         examArrangement.setPaperId(paperId);
@@ -60,15 +100,19 @@ public class ExamArrangementController {
             examArrangement.setTotalTime(120); // 默认2小时
         }
         examArrangement.setCreatorId(creatorId);
-        
+
         // 设置创建时间和更新时间
         examArrangement.setCreateTime(new Date());
         examArrangement.setUpdateTime(new Date());
-        
+
         int result = examArrangementService.addExamArrangement(examArrangement);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "考试安排", "添加考试安排", examArrangement.getId(), name);
+            // 发送新考试通知给所有普通用户
+            sendExamNotificationToAllUsers(examArrangement, "新考试通知");
             return Result.ok("添加考试安排成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "考试安排", "添加考试安排失败");
             return Result.error("添加考试安排失败");
         }
     }
@@ -77,9 +121,25 @@ public class ExamArrangementController {
      * 更新考试安排
      */
     @RequestMapping("updateExamArrangement")
-    public Result updateExamArrangement(Integer id, String name, Integer paperId, Integer status, 
-                                      String examPlace, String startTime, String endTime, 
-                                      Integer creatorId) {
+    public Result updateExamArrangement(Integer id, String name, Integer paperId, Integer status,
+                                      String examPlace, String startTime, String endTime,
+                                      Integer creatorId, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
+        // 获取原考试安排信息，用于比较是否有变化
+        ExamArrangement originalExam = examArrangementService.findExamArrangementById(id);
+
         ExamArrangement examArrangement = new ExamArrangement();
         examArrangement.setId(id);
         examArrangement.setName(name);
@@ -106,15 +166,91 @@ public class ExamArrangementController {
             examArrangement.setTotalTime(120); // 默认2小时
         }
         examArrangement.setCreatorId(creatorId);
-        
+
         // 设置更新时间
         examArrangement.setUpdateTime(new Date());
-        
+
         int result = examArrangementService.updateExamArrangement(examArrangement);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "考试安排", "更新考试安排", id, name);
+            // 检查是否需要发送通知（时间或地点有变化）
+            if (originalExam != null) {
+                boolean timeChanged = hasTimeChanged(originalExam, examArrangement);
+                boolean placeChanged = hasPlaceChanged(originalExam, examArrangement);
+
+                if (timeChanged || placeChanged) {
+                    sendExamUpdateNotification(examArrangement, timeChanged, placeChanged);
+                }
+            }
             return Result.ok("更新考试安排成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "考试安排", "更新考试安排失败，ID: " + id);
             return Result.error("更新考试安排失败");
+        }
+    }
+
+    /**
+     * 检查考试时间是否发生变化
+     */
+    private boolean hasTimeChanged(ExamArrangement original, ExamArrangement updated) {
+        Date originalStart = original.getStartTime();
+        Date updatedStart = updated.getStartTime();
+
+        if (originalStart == null && updatedStart == null) {
+            return false;
+        }
+        if (originalStart == null || updatedStart == null) {
+            return true;
+        }
+        return !originalStart.equals(updatedStart);
+    }
+
+    /**
+     * 检查考试地点是否发生变化
+     */
+    private boolean hasPlaceChanged(ExamArrangement original, ExamArrangement updated) {
+        String originalPlace = original.getExamPlace();
+        String updatedPlace = updated.getExamPlace();
+
+        if (originalPlace == null && updatedPlace == null) {
+            return false;
+        }
+        if (originalPlace == null || updatedPlace == null) {
+            return true;
+        }
+        return !originalPlace.equals(updatedPlace);
+    }
+
+    /**
+     * 发送考试安排变更通知给所有在线普通用户
+     */
+    private void sendExamUpdateNotification(ExamArrangement exam, boolean timeChanged, boolean placeChanged) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+            String startTimeStr = exam.getStartTime() != null ? sdf.format(exam.getStartTime()) : "待定";
+
+            StringBuilder title = new StringBuilder();
+            title.append("考试变更通知：").append(exam.getName());
+
+            StringBuilder content = new StringBuilder();
+            if (timeChanged) {
+                content.append("考试时间已更新为：").append(startTimeStr);
+            }
+            if (placeChanged) {
+                if (timeChanged) {
+                    content.append("；");
+                }
+                content.append("考试地点已更新为：").append(exam.getExamPlace() != null ? exam.getExamPlace() : "待定");
+            }
+            content.append("。请及时查看最新安排。");
+
+            // 通过 WebSocket 发送通知给所有在线普通用户
+            notificationWebSocketHandler.sendExamNotification(title.toString(), content.toString());
+
+            System.out.println("已通过 WebSocket 发送考试变更通知给所有在线用户：" + exam.getName());
+        } catch (Exception e) {
+            System.err.println("发送考试变更通知失败：" + e.getMessage());
+            e.printStackTrace();
         }
     }
     
@@ -158,11 +294,29 @@ public class ExamArrangementController {
      * 删除考试安排
      */
     @RequestMapping("deleteExamArrangement")
-    public Result deleteExamArrangement(Integer id) {
+    public Result deleteExamArrangement(Integer id, HttpServletRequest request) {
+        // 获取操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
+        // 先获取考试安排信息用于日志
+        ExamArrangement exam = examArrangementService.findExamArrangementById(id);
+
         int result = examArrangementService.deleteExamArrangementById(id);
         if (result > 0) {
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "DELETE", "考试安排", "删除考试安排", id, exam != null ? exam.getName() : null);
             return Result.ok("删除考试安排成功");
         } else {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "DELETE", "考试安排", "删除考试安排失败，ID: " + id);
             return Result.error("删除考试安排失败");
         }
     }
@@ -500,6 +654,29 @@ public class ExamArrangementController {
                 return "已结束";
             default:
                 return "未知";
+        }
+    }
+
+    /**
+     * 发送考试通知给所有在线普通用户（通过 WebSocket）
+     * @param exam 考试安排
+     * @param notificationType 通知类型（新考试通知/考试提醒）
+     */
+    private void sendExamNotificationToAllUsers(ExamArrangement exam, String notificationType) {
+        try {
+            SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm");
+            String startTimeStr = exam.getStartTime() != null ? sdf.format(exam.getStartTime()) : "待定";
+
+            String title = notificationType + "：" + exam.getName();
+            String content = "考试时间：" + startTimeStr + "，考试地点：" + (exam.getExamPlace() != null ? exam.getExamPlace() : "待定");
+
+            // 通过 WebSocket 发送通知给所有在线普通用户
+            notificationWebSocketHandler.sendExamNotification(title, content);
+
+            System.out.println("已通过 WebSocket 发送" + notificationType + "给所有在线用户：" + exam.getName());
+        } catch (Exception e) {
+            System.err.println("发送考试通知失败：" + e.getMessage());
+            e.printStackTrace();
         }
     }
 }

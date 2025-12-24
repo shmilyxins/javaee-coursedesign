@@ -11,7 +11,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 //Service注解 Spring容器创建对象的实例
 @Service
@@ -147,5 +149,54 @@ public class UserServiceImpl implements UserService {
     @Override
     public int updateUserStatus(Integer id, int status) {
         return userMapper.updateUserStatus(id, status);
+    }
+
+    @Override
+    public Map<String, Object> getAdminsByPage(int pageNum, int pageSize) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<User> adminList = userMapper.findUsersByRole(0); // 0 表示管理员
+        PageInfo<User> pageInfo = new PageInfo<>(adminList);
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("list", adminList);
+        result.put("total", pageInfo.getTotal());
+        return result;
+    }
+
+    @Override
+    public int addAdmin(User user) {
+        // 检查用户名是否已存在
+        User existingUser = userMapper.findUserByName(user.getUsername());
+        if (existingUser != null) {
+            throw new RuntimeException("用户名已存在");
+        }
+
+        // 设置管理员角色
+        user.setRole(0); // 0 表示管理员
+        user.setStatus(1); // 默认启用
+
+        // 使用BCrypt加密密码
+        String encodedPassword = PasswordUtil.encode(user.getPassword());
+        user.setPassword(encodedPassword);
+
+        // 添加用户
+        int result = userMapper.addUser(user);
+
+        // 如果有用户信息，也添加进去
+        if (result > 0 && user.getUserInfo() != null) {
+            UserInfo userInfo = user.getUserInfo();
+            userInfo.setUserId(user.getId());
+            if (userInfo.getGender() == null) {
+                userInfo.setGender(0);
+            }
+            userMapper.addUserInfo(userInfo);
+        }
+
+        return result;
+    }
+
+    @Override
+    public int updateUserInfo(UserInfo userInfo) {
+        return userMapper.updateUserInfo(userInfo);
     }
 }

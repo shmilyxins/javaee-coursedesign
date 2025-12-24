@@ -2,11 +2,15 @@ package com.course.c202301020241.controller;
 
 import com.course.c202301020241.model.User;
 import com.course.c202301020241.model.UserInfo;
+import com.course.c202301020241.service.OperationLogService;
 import com.course.c202301020241.service.UserService;
+import com.course.c202301020241.utils.JwtUtils;
 import com.course.c202301020241.utils.Result;
 import com.github.pagehelper.PageInfo;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
@@ -23,6 +27,28 @@ import java.util.Map;
 public class UserController {
     @Autowired
     private UserService userService;
+
+    @Autowired
+    private OperationLogService operationLogService;
+
+    @Autowired
+    private JwtUtils jwtUtils;
+
+    /**
+     * 从请求中提取JWT token
+     * @param request HTTP请求对象
+     * @return JWT token字符串，如果不存在返回null
+     */
+    private String extractToken(HttpServletRequest request) {
+        if (request == null) {
+            return null;
+        }
+        String authHeader = request.getHeader("Authorization");
+        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+            return authHeader.substring(7); // 去掉 "Bearer " 前缀
+        }
+        return null;
+    }
 
     @RequestMapping("/userInfoList")
     public Result userInfoList(){
@@ -71,17 +97,51 @@ public class UserController {
     }
 
     @RequestMapping("/deleteUserById")
-    public Result deleteUserById(int id){
+    public Result deleteUserById(int id, HttpServletRequest request){
+        // 获取当前操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
+        User user = userService.findUserById(id);
+        String targetUsername = user != null ? user.getUsername() : null;
+
         int result = userService.deleteUserAndUserInfo(id);
         if (result > 0) {
+            // 记录日志：操作者为当前登录用户，被操作者为被删除的用户
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "DELETE", "用户", "删除用户", id, targetUsername);
             return Result.ok("删除成功");
         }
+        operationLogService.logFailure(operatorUserId, operatorUsername, "DELETE", "用户", "删除用户失败，ID: " + id);
         return Result.error("删除失败");
     }
 
     @RequestMapping("/updateUser")
-    public Result updateUser(int id, String username, String password, String email, String phone, String realName,String avatar,int gender){
+    public Result updateUser(int id, String username, String password, String email, String phone, String realName,String avatar,int gender, HttpServletRequest request){
+        // 获取当前操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
         User user = userService.findUserById(id);
+        String targetUsername = user != null ? user.getUsername() : username;
+
         user.setUsername(username);
         user.setPassword(password);
         user.setEmail(email);
@@ -94,8 +154,11 @@ public class UserController {
         user.setUserInfo(userInfo);
         int result = userService.updateUser(user);
         if (result > 0) {
+            // 记录日志：操作者为当前登录用户，被操作者为被修改的用户
+            operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "用户", "修改用户信息", id, targetUsername);
             return Result.ok("修改成功");
         }
+        operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "修改用户信息失败");
         return Result.error("修改失败");
     }
 
@@ -210,6 +273,164 @@ public class UserController {
         } catch (Exception e) {
             e.printStackTrace();
             return Result.error("状态修改失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 分页获取管理员列表
+     */
+    @RequestMapping("/user/getAdminsByPage")
+    public Result getAdminsByPage(Integer pageNum, Integer pageSize) {
+        try {
+            if (pageNum == null || pageNum <= 0) {
+                pageNum = 1;
+            }
+            if (pageSize == null || pageSize <= 0) {
+                pageSize = 10;
+            }
+
+            Map<String, Object> result = userService.getAdminsByPage(pageNum, pageSize);
+            return Result.ok().put("data", result);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取管理员列表失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 添加管理员
+     */
+    @RequestMapping("/user/addAdmin")
+    public Result addAdmin(@RequestBody Map<String, Object> params, HttpServletRequest request) {
+        // 获取当前操作者信息
+        String operatorUsername = "未知用户";
+        Integer operatorUserId = null;
+        try {
+            String token = extractToken(request);
+            if (token != null) {
+                operatorUsername = jwtUtils.getUsernameFromToken(token);
+                operatorUserId = jwtUtils.getUserIdFromToken(token);
+            }
+        } catch (Exception e) {
+            System.err.println("获取操作者信息失败: " + e.getMessage());
+        }
+
+        String username = (String) params.get("username");
+        try {
+            String password = (String) params.get("password");
+            String email = (String) params.get("email");
+            String phone = (String) params.get("phone");
+            Integer role = (Integer) params.get("role");
+            String realName = (String) params.get("realName");
+            Integer gender = (Integer) params.get("gender");
+            String avatar = (String) params.get("avatar");
+
+            // 参数验证
+            if (username == null || username.trim().isEmpty()) {
+                return Result.error("用户名不能为空");
+            }
+            if (password == null || password.trim().isEmpty()) {
+                return Result.error("密码不能为空");
+            }
+            if (email == null || email.trim().isEmpty()) {
+                return Result.error("邮箱不能为空");
+            }
+            if (phone == null || phone.trim().isEmpty()) {
+                return Result.error("手机号不能为空");
+            }
+
+            // 创建管理员用户对象
+            User admin = new User();
+            admin.setUsername(username.trim());
+            admin.setPassword(password.trim());
+            admin.setEmail(email.trim());
+            admin.setPhone(phone.trim());
+            admin.setRole(role != null ? role : 0); // 默认为管理员角色
+
+            // 如果有用户详细信息，创建UserInfo对象
+            if (realName != null || gender != null || avatar != null) {
+                UserInfo userInfo = new UserInfo();
+                userInfo.setRealName(realName);
+                userInfo.setGender(gender != null ? gender : 0);
+                userInfo.setAvatar(avatar);
+                admin.setUserInfo(userInfo);
+            }
+
+            // 调用服务层添加管理员
+            int result = userService.addAdmin(admin);
+            if (result > 0) {
+                // 记录日志：操作者为当前登录用户，被操作者为新添加的管理员
+                operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员", admin.getId(), admin.getUsername());
+                return Result.ok("添加管理员成功").put("data", admin.getId());
+            } else {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员失败");
+                return Result.error("添加管理员失败");
+            }
+        } catch (RuntimeException e) {
+            operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员失败：" + e.getMessage());
+            return Result.error(e.getMessage());
+        } catch (Exception e) {
+            e.printStackTrace();
+            operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员失败：" + e.getMessage());
+            return Result.error("添加管理员失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 删除用户（用于管理员管理）
+     */
+    @RequestMapping("/user/deleteUser")
+    public Result deleteUser(Integer id) {
+        try {
+            int result = userService.deleteUserAndUserInfo(id);
+            if (result > 0) {
+                return Result.ok("删除成功");
+            } else {
+                return Result.error("删除失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("删除失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 更新用户详细信息（真实姓名、性别、头像）
+     */
+    @RequestMapping("/updateUserInfo")
+    public Result updateUserInfo(@RequestBody Map<String, Object> params) {
+        try {
+            Integer userId = (Integer) params.get("userId");
+            String realName = (String) params.get("realName");
+            Integer gender = (Integer) params.get("gender");
+            String avatar = (String) params.get("avatar");
+
+            if (userId == null) {
+                return Result.error("用户ID不能为空");
+            }
+
+            // 检查用户信息是否存在
+            User user = userService.findUserById(userId);
+            if (user == null) {
+                return Result.error("用户不存在");
+            }
+
+            // 创建或更新UserInfo
+            UserInfo userInfo = new UserInfo();
+            userInfo.setUserId(userId);
+            userInfo.setRealName(realName != null ? realName : "");
+            userInfo.setGender(gender != null ? gender : 2);
+            userInfo.setAvatar(avatar != null ? avatar : "");
+
+            int result = userService.updateUserInfo(userInfo);
+            if (result > 0) {
+                return Result.ok("更新用户信息成功");
+            } else {
+                return Result.error("更新用户信息失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("更新用户信息失败：" + e.getMessage());
         }
     }
 }

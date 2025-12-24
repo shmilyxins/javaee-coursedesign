@@ -34,7 +34,24 @@
         LEFT JOIN user_info ON user_info.user_id = user.id
         WHERE user.username = #{param1} AND user.role = #{param2}
     </select>
-    
+
+    <select id="findUserByName" parameterType="String" resultType="com.course.c202301020241.model.User">
+        SELECT * FROM user WHERE username = #{username}
+    </select>
+
+    <select id="findUsersByRole" parameterType="int" resultMap="userInfoMap">
+        SELECT user.*,
+        user_info.id AS uiid,
+        user_info.user_id,
+        user_info.real_name,
+        user_info.gender,
+        user_info.avatar
+        FROM user
+        LEFT JOIN user_info ON user_info.user_id = user.id
+        WHERE user.role = #{role}
+        ORDER BY user.create_time DESC
+    </select>
+
     <select id="findAllUserWithInfo" resultMap="userInfoMap">
         SELECT user.*,
         user_info.id AS uiid,
@@ -239,7 +256,12 @@
         where id=#{id}
     </update>
     <update id="updateUserInfo" parameterType="com.course.c202301020241.model.UserInfo">
-        update user_info set real_name= #{realName},gender= #{gender},avatar= #{avatar} where user_id= #{userId}
+        INSERT INTO user_info (user_id, real_name, gender, avatar)
+        VALUES (#{userId}, #{realName}, #{gender}, #{avatar})
+        ON DUPLICATE KEY UPDATE
+            real_name = VALUES(real_name),
+            gender = VALUES(gender),
+            avatar = VALUES(avatar)
     </update>
     <select id="findUserById" parameterType="integer" resultType="com.course.c202301020241.model.User">
         select * from user where id=#{id}

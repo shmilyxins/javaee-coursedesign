@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.FavoriteQuestionMapper">
+
+    <resultMap id="favoriteQuestionMap" type="FavoriteQuestion">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="questionId" column="question_id"/>
+        <result property="category" column="category"/>
+        <result property="note" column="note"/>
+        <result property="createTime" column="create_time"/>
+        <association property="question" javaType="Question">
+            <id property="id" column="q_id"/>
+            <result property="content" column="q_content"/>
+            <result property="type" column="q_type"/>
+            <result property="subject" column="q_subject"/>
+            <result property="difficulty" column="q_difficulty"/>
+            <result property="description" column="q_description"/>
+            <result property="answer" column="qi_answer"/>
+            <result property="options" column="q_options"/>
+            <result property="createTime" column="q_create_time"/>
+            <result property="updateTime" column="q_update_time"/>
+            <result property="creatorId" column="q_creator_id"/>
+            <result property="status" column="q_status"/>
+            <association property="questionInfo" javaType="QuestionInfo">
+                <id property="id" column="qi_id"/>
+                <result property="questionId" column="qi_question_id"/>
+                <result property="optionA" column="qi_option_a"/>
+                <result property="optionB" column="qi_option_b"/>
+                <result property="optionC" column="qi_option_c"/>
+                <result property="optionD" column="qi_option_d"/>
+                <result property="optionE" column="qi_option_e"/>
+                <result property="optionF" column="qi_option_f"/>
+                <result property="answer" column="qi_answer"/>
+                <result property="analysis" column="qi_analysis"/>
+            </association>
+        </association>
+    </resultMap>
+
+    <insert id="addFavoriteQuestion" useGeneratedKeys="true" keyProperty="id"
+            parameterType="com.course.c202301020241.model.FavoriteQuestion">
+        INSERT INTO favorite_questions(user_id, question_id, category, note, create_time)
+        VALUES(#{userId}, #{questionId}, #{category}, #{note}, NOW())
+    </insert>
+
+    <delete id="deleteFavoriteQuestionById" parameterType="integer">
+        DELETE FROM favorite_questions WHERE id = #{id}
+    </delete>
+
+    <delete id="deleteFavoriteQuestionByUserAndQuestion">
+        DELETE FROM favorite_questions WHERE user_id = #{userId} AND question_id = #{questionId}
+    </delete>
+
+    <update id="updateFavoriteQuestion" parameterType="com.course.c202301020241.model.FavoriteQuestion">
+        UPDATE favorite_questions
+        SET category = #{category}, note = #{note}
+        WHERE id = #{id}
+    </update>
+
+    <select id="findFavoriteQuestionById" parameterType="integer" resultMap="favoriteQuestionMap">
+        SELECT
+            fq.id,
+            fq.user_id,
+            fq.question_id,
+            fq.category,
+            fq.note,
+            fq.create_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            q.description AS q_description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id AS q_creator_id,
+            q.status AS q_status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM favorite_questions fq
+        LEFT JOIN question q ON fq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE fq.id = #{id}
+    </select>
+
+    <select id="findFavoriteQuestionByUserAndQuestion" resultMap="favoriteQuestionMap">
+        SELECT
+            fq.id,
+            fq.user_id,
+            fq.question_id,
+            fq.category,
+            fq.note,
+            fq.create_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            q.description AS q_description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id AS q_creator_id,
+            q.status AS q_status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM favorite_questions fq
+        LEFT JOIN question q ON fq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE fq.user_id = #{userId} AND fq.question_id = #{questionId}
+    </select>
+
+    <select id="findFavoriteQuestionsByUserId" resultMap="favoriteQuestionMap">
+        SELECT
+            fq.id,
+            fq.user_id,
+            fq.question_id,
+            fq.category,
+            fq.note,
+            fq.create_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            q.description AS q_description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id AS q_creator_id,
+            q.status AS q_status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM favorite_questions fq
+        LEFT JOIN question q ON fq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE fq.user_id = #{userId}
+        ORDER BY fq.create_time DESC
+    </select>
+
+    <select id="findFavoriteQuestionsByUserIdAndCategory" resultMap="favoriteQuestionMap">
+        SELECT
+            fq.id,
+            fq.user_id,
+            fq.question_id,
+            fq.category,
+            fq.note,
+            fq.create_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            q.description AS q_description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id AS q_creator_id,
+            q.status AS q_status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM favorite_questions fq
+        LEFT JOIN question q ON fq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE fq.user_id = #{userId} AND fq.category = #{category}
+        ORDER BY fq.create_time DESC
+    </select>
+
+    <select id="findAllFavoriteQuestions" resultMap="favoriteQuestionMap">
+        SELECT
+            fq.id,
+            fq.user_id,
+            fq.question_id,
+            fq.category,
+            fq.note,
+            fq.create_time,
+            q.id AS q_id,
+            q.content AS q_content,
+            q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
+            q.description AS q_description,
+            q.create_time AS q_create_time,
+            q.update_time AS q_update_time,
+            q.creator_id AS q_creator_id,
+            q.status AS q_status,
+            qi.id AS qi_id,
+            qi.question_id AS qi_question_id,
+            qi.option_a AS qi_option_a,
+            qi.option_b AS qi_option_b,
+            qi.option_c AS qi_option_c,
+            qi.option_d AS qi_option_d,
+            qi.option_e AS qi_option_e,
+            qi.option_f AS qi_option_f,
+            qi.answer AS qi_answer,
+            qi.analysis AS qi_analysis
+        FROM favorite_questions fq
+        LEFT JOIN question q ON fq.question_id = q.id
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        ORDER BY fq.create_time DESC
+    </select>
+
+</mapper>

@@ -7,11 +7,13 @@ import com.course.c202301020241.model.Paper;
 import com.course.c202301020241.model.PaperQuestion;
 import com.course.c202301020241.model.PaperWithQuestions;
 import com.course.c202301020241.model.Question;
+import com.course.c202301020241.model.QuestionConfig;
 import com.course.c202301020241.service.PaperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -220,5 +222,103 @@ public class PaperServiceImpl implements PaperService {
         }
         
         return success;
+    }
+
+    @Override
+    public int autoAssembly(Integer paperId, Integer difficulty, List<String> subjects, List<QuestionConfig> questionConfigs) {
+        // 检查试卷是否存在
+        Paper paper = paperMapper.findPaperById(paperId);
+        if (paper == null) {
+            return 0;
+        }
+
+        // 清空试卷中已有的题目
+        paperQuestionMapper.deletePaperQuestionByPaperId(paperId);
+
+        int addedCount = 0;
+        int sort = 1;
+
+        // 为每种题型配置选择题目
+        for (QuestionConfig config : questionConfigs) {
+            if (config.getCount() == null || config.getCount() <= 0) {
+                continue;
+            }
+
+            // 搜索符合条件的题目（支持多学科）
+            List<Question> availableQuestions = new ArrayList<>();
+
+            // 如果没有选择学科或学科列表为空，则搜索所有学科
+            if (subjects == null || subjects.isEmpty()) {
+                List<Question> allQuestions = questionMapper.searchQuestions(
+                    null,           // keyword
+                    config.getType(), // type
+                    null,           // subject (null表示所有学科)
+                    difficulty,     // difficulty
+                    1               // status (enabled)
+                );
+                availableQuestions.addAll(allQuestions);
+            } else {
+                // 遍历每个选中的学科，搜索题目并合并结果
+                for (String subject : subjects) {
+                    List<Question> subjectQuestions = questionMapper.searchQuestions(
+                        null,           // keyword
+                        config.getType(), // type
+                        subject,        // subject
+                        difficulty,     // difficulty
+                        1               // status (enabled)
+                    );
+
+                    // 去重添加题目（按题目ID）
+                    for (Question q : subjectQuestions) {
+                        boolean exists = false;
+                        for (Question existing : availableQuestions) {
+                            if (existing.getId().equals(q.getId())) {
+                                exists = true;
+                                break;
+                            }
+                        }
+                        if (!exists) {
+                            availableQuestions.add(q);
+                        }
+                    }
+                }
+            }
+
+            // 获取已选题目ID（避免重复添加）
+            List<PaperQuestion> existingQuestions = paperQuestionMapper.findPaperQuestionsByPaperId(paperId);
+            List<Integer> existingQuestionIds = new ArrayList<>();
+            for (PaperQuestion pq : existingQuestions) {
+                existingQuestionIds.add(pq.getQuestionId());
+            }
+
+            // 过滤掉已选题目
+            List<Question> filteredQuestions = new ArrayList<>();
+            for (Question q : availableQuestions) {
+                if (!existingQuestionIds.contains(q.getId())) {
+                    filteredQuestions.add(q);
+                }
+            }
+
+            // 随机打乱题目顺序
+            Collections.shuffle(filteredQuestions);
+
+            // 取出指定数量的题目
+            int count = Math.min(config.getCount(), filteredQuestions.size());
+            for (int i = 0; i < count; i++) {
+                Question question = filteredQuestions.get(i);
+                PaperQuestion paperQuestion = new PaperQuestion();
+                paperQuestion.setPaperId(paperId);
+                paperQuestion.setQuestionId(question.getId());
+                paperQuestion.setScore(config.getScore() != null ? config.getScore() : 1);
+                paperQuestion.setSort(sort++);
+
+                int result = paperQuestionMapper.addPaperQuestion(paperQuestion);
+                if (result > 0) {
+                    addedCount++;
+                }
+            }
+        }
+
+        return addedCount;
     }
 }

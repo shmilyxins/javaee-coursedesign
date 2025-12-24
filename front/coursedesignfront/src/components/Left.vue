@@ -22,6 +22,9 @@
 					<el-menu-item-group>
 						<el-menu-item index="/admin/adminUser">用户管理</el-menu-item>
 					</el-menu-item-group>
+					<el-menu-item-group v-if="username === 'admin'">
+						<el-menu-item index="/admin/adminManagement">管理员管理</el-menu-item>
+					</el-menu-item-group>
 				</el-sub-menu>
 				<el-sub-menu index="/admin/adminQuestion">
 					<template #title>
@@ -42,34 +45,44 @@
 						<el-icon>
 							<Ticket />
 						</el-icon>
-						<span>试卷中心</span>
+						<span>考试管理</span>
 					</template>
 					<el-menu-item-group>
 						<el-menu-item index="/admin/adminPaper">试卷管理</el-menu-item>
 					</el-menu-item-group>
+					<el-menu-item-group>
+						<el-menu-item index="/admin/examArrangement">考试安排</el-menu-item>
+					</el-menu-item-group>
 				</el-sub-menu>
-				<el-sub-menu index="/admin/examArrangement">
+				<el-sub-menu index="/admin/examRecord">
 					<template #title>
 						<el-icon>
 							<Ticket />
 						</el-icon>
-						<span>考试管理</span>
+						<span>考试中心</span>
 					</template>
-					<el-menu-item-group>
-						<el-menu-item index="/admin/examArrangement">考试安排</el-menu-item>
-					</el-menu-item-group>
 					<el-menu-item-group>
 						<el-menu-item index="/admin/examRecord">考试记录</el-menu-item>
 					</el-menu-item-group>
+					<el-menu-item-group>
+						<el-menu-item index="/admin/examStatistics">考试统计</el-menu-item>
+					</el-menu-item-group>
 				</el-sub-menu>
-				<el-menu-item index="/admin/adminScore">
+				
+				<el-sub-menu index="/admin/adminScore">
 					<template #title>
 						<el-icon>
 							<Document />
 						</el-icon>
-						<span>成绩管理</span>
+						<span>成绩中心</span>
 					</template>
-				</el-menu-item>
+					<el-menu-item-group>
+						<el-menu-item index="/admin/adminScore">成绩管理</el-menu-item>
+					</el-menu-item-group>
+					<el-menu-item-group>
+						<el-menu-item index="/admin/scoreStatistics">成绩统计</el-menu-item>
+					</el-menu-item-group>
+				</el-sub-menu>
 
 			</template>
 
@@ -148,14 +161,18 @@
 		},
 		setup() {
 			const userRole = ref(''); // 存储用户角色（0：管理员，其他：普通用户）
+			const username = ref(''); // 存储用户名
 
 			onMounted(() => {
 				// 从localStorage获取用户角色（登录时已存储）
 				userRole.value = localStorage.getItem('userRole') || '';
+				// 从localStorage获取用户名
+				username.value = localStorage.getItem('username') || '';
 			});
 
 			return {
-				userRole
+				userRole,
+				username
 			};
 		}
 	};

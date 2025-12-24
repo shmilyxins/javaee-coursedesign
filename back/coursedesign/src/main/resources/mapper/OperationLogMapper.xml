@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.c202301020241.mapper.OperationLogMapper">
+
+    <resultMap id="OperationLogResultMap" type="com.course.c202301020241.model.OperationLog">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="operation" column="operation"/>
+        <result property="module" column="module"/>
+        <result property="description" column="description"/>
+        <result property="targetId" column="target_id"/>
+        <result property="targetName" column="target_name"/>
+        <result property="ip" column="ip"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <insert id="addOperationLog" parameterType="com.course.c202301020241.model.OperationLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO operation_log (user_id, username, operation, module, description, target_id, target_name, ip, status, create_time)
+        VALUES (#{userId}, #{username}, #{operation}, #{module}, #{description}, #{targetId}, #{targetName}, #{ip}, #{status}, #{createTime})
+    </insert>
+
+    <delete id="deleteOperationLogById">
+        DELETE FROM operation_log WHERE id = #{id}
+    </delete>
+
+    <delete id="clearAllLogs">
+        DELETE FROM operation_log
+    </delete>
+
+    <select id="findRecentLogs" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        ORDER BY create_time DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="findLogsByUserId" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="findLogsByModule" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        WHERE module = #{module}
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="findLogsByOperation" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        WHERE operation = #{operation}
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="countTodayActiveUsers" resultType="int">
+        SELECT COUNT(DISTINCT user_id)
+        FROM operation_log
+        WHERE DATE(create_time) = CURDATE()
+    </select>
+
+    <select id="findLogsByPage" resultMap="OperationLogResultMap">
+        SELECT * FROM operation_log
+        ORDER BY create_time DESC
+        LIMIT #{pageSize} OFFSET #{pageNum}
+    </select>
+
+    <select id="countTotalLogs" resultType="int">
+        SELECT COUNT(*) FROM operation_log
+    </select>
+
+</mapper>

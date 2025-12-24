@@ -1,5 +1,5 @@
 <template>
-	<div class="admin-dashboard-container">
+	<div class="admin-dashboard-container" v-loading="loading">
 		<h1 class="page-title">系统数据监控看板</h1>
 		<div class="dashboard-grid">
 			<!-- 数据概览卡片 -->
@@ -13,7 +13,7 @@
 					<div class="data-label">总用户数</div>
 				</div>
 			</el-card>
-			
+
 			<el-card class="data-card">
 				<div class="card-header">
 					<el-icon class="card-icon"><Document /></el-icon>
@@ -24,7 +24,7 @@
 					<div class="data-label">题目总数</div>
 				</div>
 			</el-card>
-			
+
 			<el-card class="data-card">
 				<div class="card-header">
 					<el-icon class="card-icon"><Tickets /></el-icon>
@@ -35,7 +35,7 @@
 					<div class="data-label">考试总场次</div>
 				</div>
 			</el-card>
-			
+
 			<el-card class="data-card">
 				<div class="card-header">
 					<el-icon class="card-icon"><TrendCharts /></el-icon>
@@ -76,14 +76,16 @@
 		<el-card class="recent-activity-card">
 			<h3>最新动态</h3>
 			<el-table :data="recentActivities" style="width: 100%">
-				<el-table-column prop="time" label="时间" width="180">
+				<el-table-column prop="time" label="时间" width="160">
 					<template #default="scope">
 						{{ new Date(scope.row.time).toLocaleString('zh-CN') }}
 					</template>
 				</el-table-column>
-				<el-table-column prop="user" label="用户" width="120" />
-				<el-table-column prop="action" label="操作" />
-				<el-table-column prop="target" label="对象" />
+				<el-table-column prop="user" label="用户" width="100" />
+				<el-table-column prop="action" label="操作" width="100" />
+				<el-table-column prop="target" label="对象" width="200" />
+				<el-table-column prop="description" label="描述" width="200" show-overflow-tooltip />
+				<el-table-column prop="ip" label="IP地址" width="130" />
 			</el-table>
 		</el-card>
 	</div>
@@ -91,56 +93,68 @@
 
 <script setup>
 	import { ref, onMounted, nextTick } from 'vue'
-		import { ElMessage } from 'element-plus'
+	import { ElMessage } from 'element-plus'
 	import { User, Document, Tickets, TrendCharts } from '@element-plus/icons-vue'
 	import * as echarts from 'echarts'
-	
+	import request from '../api/request.js'
+
+	// 加载状态
+	const loading = ref(false)
+
+	// 数据统计
+	const userCount = ref(0)
+	const questionCount = ref(0)
+	const examCount = ref(0)
+	const activeUsers = ref(0)
+
+	// 最新动态
+	const recentActivities = ref([])
+
 	onMounted(() => {
 		loadDashboardData()
 	})
-	
-	// 数据统计
-	const userCount = ref(128)
-	const questionCount = ref(560)
-	const examCount = ref(89)
-	const activeUsers = ref(24)
-	
-	// 最新动态
-	const recentActivities = ref([
-		{
-			time: new Date(),
-			user: 'admin',
-			action: '添加题目',
-			target: '中药学-解表药章节'
-		},
-		{
-			time: new Date(Date.now() - 3600000),
-			user: 'teacher1',
-			action: '创建试卷',
-			target: '方剂学期末考试'
-		},
-		{
-			time: new Date(Date.now() - 7200000),
-			user: 'student5',
-			action: '完成考试',
-			target: '中药学基础测试'
-		},
-		{
-			time: new Date(Date.now() - 10800000),
-			user: 'admin',
-			action: '添加用户',
-			target: 'student6'
-		}
-	])
-	
+
 	// 加载仪表板数据
-	function loadDashboardData() {
-		// 这里可以调用后端接口获取真实数据
-		// 暂时使用模拟数据
-		
-		nextTick(() => {
-			initCharts()
-		})
+	async function loadDashboardData() {
+		loading.value = true
+		try {
+			// 获取所有仪表板数据
+			const res = await request({
+				method: 'get',
+				url: 'http://127.0.0.1:8080/dashboard/getAllData'
+			})
+
+			if (res.data && res.data.data) {
+				const data = res.data.data
+
+				// 更新统计数据
+				if (data.statistics) {
+					userCount.value = data.statistics.userCount || 0
+					questionCount.value = data.statistics.questionCount || 0
+					examCount.value = data.statistics.examCount || 0
+					activeUsers.value = data.statistics.activeUsers || 0
+				}
+
+				// 更新最新动态
+				if (data.recentActivities && data.recentActivities.activities) {
+					recentActivities.value = data.recentActivities.activities
+				}
+
+				// 等待DOM更新后初始化图表
+				nextTick(() => {
+					initCharts(data)
+				})
+			}
+		} catch (err) {
+			ElMessage.error('获取数据失败: ' + (err.message || '未知错误'))
+			console.error('获取仪表板数据失败:', err)
+			// 失败时使用模拟数据初始化图表
+			nextTick(() => {
+				initCharts(null)
+			})
+		} finally {
+			loading.value = false
+		}
 	}
 	
 	// 图表容器引用
@@ -149,18 +163,27 @@
 	const examTrendChart = ref(null)
 	
 	// 初始化图表
-	function initCharts() {
-		initUserGrowthChart()
-		initSubjectDistributionChart()
-		initExamTrendChart()
+	function initCharts(data) {
+		initUserGrowthChart(data?.userGrowth)
+		initSubjectDistributionChart(data?.subjectDistribution)
+		initExamTrendChart(data?.examTrend)
 	}
-	
+
 	// 初始化用户增长图表
-	function initUserGrowthChart() {
+	function initUserGrowthChart(userGrowthData) {
 		if (!userGrowthChart.value) return
-		
+
 		const chart = echarts.init(userGrowthChart.value)
-		
+
+		// 使用后端数据或默认数据
+		let months = ['1月', '2月', '3月', '4月', '5月', '6月']
+		let userCounts = [10, 25, 40, 60, 85, 128]
+
+		if (userGrowthData) {
+			months = userGrowthData.months || months
+			userCounts = userGrowthData.userCounts || userCounts
+		}
+
 		const option = {
 			title: {
 				text: '用户增长趋势'
@@ -170,27 +193,43 @@
 			},
 			xAxis: {
 				type: 'category',
-				data: ['1月', '2月', '3月', '4月', '5月', '6月']
+				data: months
 			},
 			yAxis: {
 				type: 'value'
 			},
 			series: [{
-				data: [10, 25, 40, 60, 85, 128],
+				data: userCounts,
 				type: 'line',
 				smooth: true
 			}]
 		}
-		
+
 		chart.setOption(option)
 	}
-	
+
 	// 初始化学科分布图表
-	function initSubjectDistributionChart() {
+	function initSubjectDistributionChart(distributionData) {
 		if (!subjectDistributionChart.value) return
-		
+
 		const chart = echarts.init(subjectDistributionChart.value)
-		
+
+		// 使用后端数据或默认数据
+		let pieData = [
+			{ value: 200, name: '中药学' },
+			{ value: 150, name: '方剂学' },
+			{ value: 100, name: '中医基础理论' },
+			{ value: 80, name: '诊断学' },
+			{ value: 30, name: '其他' }
+		]
+
+		if (distributionData && distributionData.subjects && distributionData.counts) {
+			pieData = distributionData.subjects.map((subject, index) => ({
+				value: distributionData.counts[index] || 0,
+				name: subject
+			}))
+		}
+
 		const option = {
 			title: {
 				text: '题目学科分布'
@@ -225,26 +264,29 @@
 					labelLine: {
 						show: false
 					},
-					data: [
-						{ value: 200, name: '中药学' },
-						{ value: 150, name: '方剂学' },
-						{ value: 100, name: '中医基础理论' },
-						{ value: 80, name: '诊断学' },
-						{ value: 30, name: '其他' }
-					]
+					data: pieData
 				}
 			]
 		}
-		
+
 		chart.setOption(option)
 	}
-	
+
 	// 初始化考试趋势图表
-	function initExamTrendChart() {
+	function initExamTrendChart(trendData) {
 		if (!examTrendChart.value) return
-		
+
 		const chart = echarts.init(examTrendChart.value)
-		
+
+		// 使用后端数据或默认数据
+		let dates = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+		let examCounts = [12, 15, 8, 10, 18, 22, 15]
+
+		if (trendData) {
+			dates = trendData.dates || dates
+			examCounts = trendData.examCounts || examCounts
+		}
+
 		const option = {
 			title: {
 				text: '考试场次趋势'
@@ -254,17 +296,17 @@
 			},
 			xAxis: {
 				type: 'category',
-				data: ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
+				data: dates
 			},
 			yAxis: {
 				type: 'value'
 			},
 			series: [{
-				data: [12, 15, 8, 10, 18, 22, 15],
+				data: examCounts,
 				type: 'bar'
 			}]
 		}
-		
+
 		chart.setOption(option)
 	}
 </script>
