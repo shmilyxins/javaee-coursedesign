@@ -158,7 +158,7 @@ const saveNotifications = () => {
 
 // 计算用户角色文本
 const userRoleText = computed(() => {
-  return userRole.value === '0' ? '管理员' : '学员'
+  return userRole.value === '0' ? '管理员' : '普通用户'
 })
 
 // 计算用户角色样式类

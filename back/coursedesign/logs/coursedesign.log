@@ -44450,3 +44450,266 @@ java.io.EOFException: null
 2025-12-25 12:11:36 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
 2025-12-25 12:12:01 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
 2025-12-25 12:12:32 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:37 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:37 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:37 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:37 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:01 [http-nio-8080-exec-9] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:01 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:01 [http-nio-8080-exec-4] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:01 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:02 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:04 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=0579177a-b91c-29b9-ec06-a06782281c65, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=98062a65-1665-49ec-32d4-1480a38ceabc, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=a246b9f1-42e8-8d07-fc7e-85a400d6006c, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=5aed3c66-50e4-2ced-037c-5e74fdc0e2f6, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=0579177a-b91c-29b9-ec06-a06782281c65, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=98062a65-1665-49ec-32d4-1480a38ceabc, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=a246b9f1-42e8-8d07-fc7e-85a400d6006c, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=5aed3c66-50e4-2ced-037c-5e74fdc0e2f6, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:13:04 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:13:04 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:13:04 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:13:04 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:13:05 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=10&role=1", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-5] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:13:05 [http-nio-8080-exec-5] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:13:05 [http-nio-8080-exec-5] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=10&role=1
+2025-12-25 12:13:05 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-25 12:13:05 [http-nio-8080-exec-5] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=10, role=1
+2025-12-25 12:13:05 [http-nio-8080-exec-4] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:13:05 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:13:05 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=0b320cf1-5177-d666-fb55-8c6e674245d7, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1]
+2025-12-25 12:13:05 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=0b320cf1-5177-d666-fb55-8c6e674245d7
+2025-12-25 12:13:05 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection established, current user connections: 1
+2025-12-25 12:13:05 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStatistics?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserScoreStatistics?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStudyTime?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getUserDetail?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserWrongQuestions?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStudyTime(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserWrongQuestions(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserScoreStatistics(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStatistics(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserRecentExams?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getUserDetail(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserRecentExams(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户详情成功, code=0, data=User(id=10, username=hhh, password=$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx (truncated)...]
+2025-12-25 12:13:05 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserQuestionsAnswered?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserQuestionsAnswered(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户错题统计成功, code=0, data={counts=[], subjects=[], masteryLevels=[]}}]
+2025-12-25 12:13:05 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserDailyActivity?userId=10", parameters={masked}
+2025-12-25 12:13:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserDailyActivity(Integer)
+2025-12-25 12:13:05 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户成绩统计成功, code=0, data={scores=[20, 40, 80], examNames=[模拟考试, 2025模拟考试, 2025期末考试], examTypes= (truncated)...]
+2025-12-25 12:13:05 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户每日活跃数据成功, code=0, data={questionCounts=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  (truncated)...]
+2025-12-25 12:13:05 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户统计成功, code=0, data={practiceCount=1, wrongQuestionCount=14, examCount=2, favoriteCount=4}}]
+2025-12-25 12:13:05 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户最近考试成功, code=0, data={exams=[{questionCount=5, score=20, correctCount=1, createTime=Thu Dec (truncated)...]
+2025-12-25 12:13:05 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:05 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户做题统计成功, code=0, data={totalQuestions=15, wrongQuestions=8, accuracyRate=46.666666666666664, (truncated)...]
+2025-12-25 12:13:05 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:06 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:13:06 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取学习时长统计成功, code=0, data={dates=[周五, 周六, 周日, 周一, 周二, 周三, 周四], studyHours=[0.0, 0.0, 0.0, 0.0, 0 (truncated)...]
+2025-12-25 12:13:06 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:32 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:35 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:13:59 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=0b320cf1-5177-d666-fb55-8c6e674245d7, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1000, reason=null]
+2025-12-25 12:13:59 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=1ac77867-18f8-30f1-57da-f26a9ac58cf3, uri=ws://127.0.0.1:8080/ws/notification?userId=9999&role=0] closed with CloseStatus[code=1000, reason=null]
+2025-12-25 12:13:59 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=1ac77867-18f8-30f1-57da-f26a9ac58cf3, status=CloseStatus[code=1000, reason=null]
+2025-12-25 12:13:59 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=0b320cf1-5177-d666-fb55-8c6e674245d7, status=CloseStatus[code=1000, reason=null]
+2025-12-25 12:13:59 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - Admin 9999 WebSocket connection closed
+2025-12-25 12:13:59 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:13:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-25 12:13:59 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=9999&role=0", parameters={masked}
+2025-12-25 12:13:59 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=10&role=1", parameters={masked}
+2025-12-25 12:13:59 [http-nio-8080-exec-8] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:13:59 [http-nio-8080-exec-5] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:13:59 [http-nio-8080-exec-8] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:13:59 [http-nio-8080-exec-5] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:13:59 [http-nio-8080-exec-8] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=9999&role=0
+2025-12-25 12:13:59 [http-nio-8080-exec-5] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=10&role=1
+2025-12-25 12:13:59 [http-nio-8080-exec-5] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=10, role=1
+2025-12-25 12:13:59 [http-nio-8080-exec-8] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=9999, role=0
+2025-12-25 12:13:59 [http-nio-8080-exec-9] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:13:59 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:13:59 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:13:59 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/25448dd3-9950-4160-815d-6bf304d369eb831fe44e77c78e29411ddf4d6a9cf031.jpg", parameters={}
+2025-12-25 12:13:59 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:13:59 [http-nio-8080-exec-5] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=d2a1547d-f29b-f77a-d9e3-0054ba61b676, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1]
+2025-12-25 12:13:59 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=d2a1547d-f29b-f77a-d9e3-0054ba61b676
+2025-12-25 12:13:59 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection established, current user connections: 1
+2025-12-25 12:13:59 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=79aca307-b1bc-46df-1164-905bd37d13bc, uri=ws://127.0.0.1:8080/ws/notification?userId=9999&role=0]
+2025-12-25 12:13:59 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=79aca307-b1bc-46df-1164-905bd37d13bc
+2025-12-25 12:13:59 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Admin 9999 WebSocket connection established, current admin connections: 1
+2025-12-25 12:13:59 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:13:59 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=10&role=1", parameters={masked}
+2025-12-25 12:14:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:14:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:14:02 [http-nio-8080-exec-6] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=10&role=1
+2025-12-25 12:14:02 [http-nio-8080-exec-6] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=10, role=1
+2025-12-25 12:14:02 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:14:02 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=b6a021c9-b2af-2732-5592-50dac4b2be63, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1]
+2025-12-25 12:14:02 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=b6a021c9-b2af-2732-5592-50dac4b2be63
+2025-12-25 12:14:02 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection established, current user connections: 1
+2025-12-25 12:14:02 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=9999&role=0", parameters={masked}
+2025-12-25 12:14:02 [http-nio-8080-exec-1] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:14:02 [http-nio-8080-exec-1] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:14:02 [http-nio-8080-exec-1] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=9999&role=0
+2025-12-25 12:14:02 [http-nio-8080-exec-1] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=9999, role=0
+2025-12-25 12:14:02 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:14:02 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=6ee027eb-ee38-f542-2872-0237a7493307, uri=ws://127.0.0.1:8080/ws/notification?userId=9999&role=0]
+2025-12-25 12:14:02 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=6ee027eb-ee38-f542-2872-0237a7493307
+2025-12-25 12:14:02 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Admin 9999 WebSocket connection established, current admin connections: 1
+2025-12-25 12:14:05 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getUserDetail?userId=10", parameters={masked}
+2025-12-25 12:14:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getUserDetail(Integer)
+2025-12-25 12:14:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:05 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户详情成功, code=0, data=User(id=10, username=hhh, password=$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx (truncated)...]
+2025-12-25 12:14:05 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:05 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-25 12:14:05 [http-nio-8080-exec-2] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:14:05 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:11 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/updateUser?id=10&username=hhh&password=&email=hh%40example.com&phone=15896365245&realName=hh&avatar=ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg&gender=2", parameters={masked}
+2025-12-25 12:14:11 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#updateUser(int, String, String, String, String, String, String, int, HttpServletRequest)
+2025-12-25 12:14:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:12 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=修改成功, code=0}]
+2025-12-25 12:14:12 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStatistics?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStatistics(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getUserDetail?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserRecentExams?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserWrongQuestions?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserRecentExams(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getUserDetail(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserWrongQuestions(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStudyTime?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserScoreStatistics?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStudyTime(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserScoreStatistics(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户详情成功, code=0, data=User(id=10, username=hhh, password=$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserQuestionsAnswered?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserQuestionsAnswered(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-1] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户错题统计成功, code=0, data={counts=[], subjects=[], masteryLevels=[]}}]
+2025-12-25 12:14:16 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserDailyActivity?userId=10", parameters={masked}
+2025-12-25 12:14:16 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserDailyActivity(Integer)
+2025-12-25 12:14:16 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户每日活跃数据成功, code=0, data={questionCounts=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户最近考试成功, code=0, data={exams=[{questionCount=5, score=20, correctCount=1, createTime=Thu Dec (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-6] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户成绩统计成功, code=0, data={scores=[20, 40, 80], examNames=[模拟考试, 2025模拟考试, 2025期末考试], examTypes= (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户统计成功, code=0, data={practiceCount=1, wrongQuestionCount=14, examCount=2, favoriteCount=4}}]
+2025-12-25 12:14:16 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户做题统计成功, code=0, data={totalQuestions=15, wrongQuestions=8, accuracyRate=46.666666666666664, (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:16 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取学习时长统计成功, code=0, data={dates=[周五, 周六, 周日, 周一, 周二, 周三, 周四], studyHours=[0.0, 0.0, 0.0, 0.0, 0 (truncated)...]
+2025-12-25 12:14:16 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:17 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getUserDetail?userId=10", parameters={masked}
+2025-12-25 12:14:17 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getUserDetail(Integer)
+2025-12-25 12:14:18 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:14:18 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户详情成功, code=0, data=User(id=10, username=hhh, password=$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx (truncated)...]
+2025-12-25 12:14:18 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:18 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-25 12:14:18 [http-nio-8080-exec-3] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:14:18 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:14:27 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=d2a1547d-f29b-f77a-d9e3-0054ba61b676, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1000, reason=null]
+2025-12-25 12:14:27 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=d2a1547d-f29b-f77a-d9e3-0054ba61b676, status=CloseStatus[code=1000, reason=null]
+2025-12-25 12:14:27 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:14:29 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:14:32 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:14:32 [http-nio-8080-exec-4] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:14:59 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:15:02 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:15:03 [http-nio-8080-exec-9] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:15:27 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=b6a021c9-b2af-2732-5592-50dac4b2be63, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:15:27 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=b6a021c9-b2af-2732-5592-50dac4b2be63, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:15:27 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection closed
+2025-12-25 12:15:29 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:15:33 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:15:59 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:16:03 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:16:29 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:16:33 [http-nio-8080-exec-4] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:16:59 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:17:39 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:17:39 [http-nio-8080-exec-9] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:18:32 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/loginCommit?username=hhh&password=123456&role=1", parameters={masked}
+2025-12-25 12:18:32 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.LoginController#loginCommit(HttpSession, String, String, Integer)
+2025-12-25 12:18:33 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:33 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=登录成功, expiresIn=43199681, code=0, tokenType=Bearer, user=User(id=10, username=hhh, password=$2a (truncated)...]
+2025-12-25 12:18:33 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:33 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=10&role=1", parameters={masked}
+2025-12-25 12:18:33 [http-nio-8080-exec-6] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:18:33 [http-nio-8080-exec-6] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:18:33 [http-nio-8080-exec-6] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=10&role=1
+2025-12-25 12:18:33 [http-nio-8080-exec-6] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=10, role=1
+2025-12-25 12:18:33 [http-nio-8080-exec-6] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:18:33 [http-nio-8080-exec-6] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=779209f5-15d9-6c7b-59f8-746d04285cbb, uri=ws://127.0.0.1:8080/ws/notification?userId=10&role=1]
+2025-12-25 12:18:33 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=779209f5-15d9-6c7b-59f8-746d04285cbb
+2025-12-25 12:18:33 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - User 10 WebSocket connection established, current user connections: 1
+2025-12-25 12:18:34 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg", parameters={}
+2025-12-25 12:18:34 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStatistics?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStatistics(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-1] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:18:34 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserRecentExams?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserStudyTime?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserWrongQuestions?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserScoreStatistics?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/getUserDetail?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserScoreStatistics(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserRecentExams(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserStudyTime(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserWrongQuestions(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.UserController#getUserDetail(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-1] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户详情成功, code=0, data=User(id=10, username=hhh, password=$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-4] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户错题统计成功, code=0, data={counts=[], subjects=[], masteryLevels=[]}}]
+2025-12-25 12:18:34 [http-nio-8080-exec-4] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserQuestionsAnswered?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserQuestionsAnswered(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getUserDailyActivity?userId=10", parameters={masked}
+2025-12-25 12:18:34 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getUserDailyActivity(Integer)
+2025-12-25 12:18:34 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户每日活跃数据成功, code=0, data={questionCounts=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,  (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-5] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户最近考试成功, code=0, data={exams=[{questionCount=5, score=20, correctCount=1, createTime=Thu Dec (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-5] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-7] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户统计成功, code=0, data={practiceCount=1, wrongQuestionCount=14, examCount=2, favoriteCount=4}}]
+2025-12-25 12:18:34 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-8] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户成绩统计成功, code=0, data={scores=[20, 40, 80], examNames=[模拟考试, 2025模拟考试, 2025期末考试], examTypes= (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-9] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取用户做题统计成功, code=0, data={totalQuestions=15, wrongQuestions=8, accuracyRate=46.666666666666664, (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-9] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取学习时长统计成功, code=0, data={dates=[周五, 周六, 周日, 周一, 周二, 周三, 周四], studyHours=[0.0, 0.0, 0.0, 0.0, 0 (truncated)...]
+2025-12-25 12:18:34 [http-nio-8080-exec-3] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:19:04 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
