@@ -65,6 +65,8 @@
         v-loading="loading"
         @selection-change="handleSelectionChange"
         ref="examTable"
+        :table-layout="'auto'"
+        :flexible="true"
       >
         <el-table-column type="selection" width="55" align="center" />
         <el-table-column prop="id" label="ID" width="80" align="center"></el-table-column>
@@ -105,7 +107,7 @@
             {{ formatDateTime(scope.row.updateTime) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" align="center" width="320" fixed="right">
+        <el-table-column label="操作" align="center" :width="operationColumnWidth" fixed="right">
           <template #default="scope">
             <div class="operation-btn-group">
               <el-button
@@ -113,14 +115,14 @@
                 @click="showDetailDialog(scope.row)"
                 class="detail-btn"
               >
-                <el-icon><View /></el-icon> 详情
+                <el-icon><View /></el-icon> <span class="btn-text">详情</span>
               </el-button>
               <el-button
                 size="small"
                 @click="showEditDialog(scope.row)"
                 class="edit-btn"
               >
-                <el-icon><Edit /></el-icon> 编辑
+                <el-icon><Edit /></el-icon> <span class="btn-text">编辑</span>
               </el-button>
               <el-button
                 size="small"
@@ -128,7 +130,7 @@
                 @click="deleteExamArrangement(scope.row.id)"
                 class="delete-btn"
               >
-                <el-icon><Delete /></el-icon> 删除
+                <el-icon><Delete /></el-icon> <span class="btn-text">删除</span>
               </el-button>
             </div>
           </template>
@@ -304,7 +306,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, reactive, watch, computed } from 'vue'
+import { ref, onMounted, onUnmounted, reactive, watch, computed } from 'vue'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Edit, Delete, Search, Plus, View, Document, DataAnalysis, RefreshLeft, Select, CloseBold } from '@element-plus/icons-vue'
@@ -316,6 +318,16 @@ const loading = ref(false)
 const total = ref(0)
 const pageSize = ref(10)
 const currentPage = ref(1)
+
+// 响应式窗口宽度
+const windowWidth = ref(window.innerWidth)
+
+// 操作栏响应式宽度
+const operationColumnWidth = computed(() => {
+  if (windowWidth.value < 768) return 200
+  if (windowWidth.value < 1200) return 260
+  return 320
+})
 
 // 批量操作相关
 const selectedExams = ref([])
@@ -900,7 +912,19 @@ watch(() => form.endTime, () => {
 onMounted(() => {
   getData()
   getAllPapers()
+  // 监听窗口大小变化
+  window.addEventListener('resize', handleResize)
 })
+
+// 组件卸载时移除监听
+onUnmounted(() => {
+  window.removeEventListener('resize', handleResize)
+})
+
+// 处理窗口大小变化
+function handleResize() {
+  windowWidth.value = window.innerWidth
+}
 </script>
 
 <style scoped>
@@ -908,6 +932,9 @@ onMounted(() => {
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .page-title {
@@ -915,12 +942,16 @@ onMounted(() => {
   margin: 0 0 20px 0;
   padding-bottom: 10px;
   border-bottom: 1px solid #e5e7eb;
+  width: 100%;
+  max-width: 1400px;
 }
 
 .main-card {
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
   border-radius: 6px;
   overflow: hidden;
+  max-width: 1400px;
+  width: 100%;
 }
 
 .search-bar {
@@ -1271,6 +1302,12 @@ onMounted(() => {
     min-width: 60px;
     padding: 5px 8px;
     font-size: 12px;
+  }
+
+  .edit-btn .btn-text,
+  .delete-btn .btn-text,
+  .detail-btn .btn-text {
+    display: none;
   }
 
   .info-grid {

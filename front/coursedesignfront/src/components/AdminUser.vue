@@ -1327,6 +1327,9 @@
   padding: 20px;
   background-color: #f5f7fa;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .page-title {
@@ -1334,12 +1337,16 @@
   margin: 0 0 20px 0;
   padding-bottom: 10px;
   border-bottom: 1px solid #e5e7eb;
+  width: 100%;
+  max-width: 1400px;
 }
 
 .main-card {
   box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.08);
   border-radius: 6px;
   overflow: hidden;
+  max-width: 1400px;
+  width: 100%;
 }
 
 /* 筛选区域样式 */
