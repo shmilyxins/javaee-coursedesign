@@ -121,6 +121,12 @@
         </el-button>
 
         <template v-if="showResult">
+          <el-button @click="toggleFavorite" :type="isFavorited ? 'warning' : 'info'">
+            <el-icon class="favorite-icon">
+              <component :is="isFavorited ? StarFilled : Star" />
+            </el-icon>
+            {{ isFavorited ? '已收藏' : '收藏' }}
+          </el-button>
           <el-button @click="removeFromWrongBook" type="success">
             已掌握，移出错题本
           </el-button>
@@ -177,7 +183,7 @@ import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
-import { InfoFilled } from '@element-plus/icons-vue'
+import { InfoFilled, StarFilled, Star } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -194,6 +200,8 @@ const wrongCount = ref(0)
 const hasShownStartMessage = ref(false) // 防止重复显示开始练习消息
 const answeredQuestions = ref(0) // 已回答的题目数量
 const answeredQuestionsInSession = ref([]) // 本次练习中已答错的题目ID列表
+const isFavorited = ref(false) // 当前题目是否已收藏
+const favoriteQuestionId = ref(null) // 收藏记录ID（用于取消收藏）
 
 // 计算属性
 const currentQuestion = computed(() => {
@@ -317,6 +325,8 @@ const loadWrongQuestions = async () => {
         // 只有在初次从服务器加载错题时才显示消息
         ElMessage.success(`开始练习 ${wrongQuestions.value.length} 道错题`)
         hasShownStartMessage.value = true
+        // 检查第一道题的收藏状态
+        checkFavorited()
       }
     }
   } catch (error) {
@@ -489,6 +499,10 @@ const resetQuestion = () => {
   userAnswers.value = []
   showResult.value = false
   isCorrect.value = false
+  // 重置收藏状态并检查新题目的收藏状态
+  isFavorited.value = false
+  favoriteQuestionId.value = null
+  checkFavorited()
 }
 
 const removeFromWrongBook = async () => {
@@ -685,6 +699,87 @@ const exitPractice = async () => {
 
 const backToWrongBook = () => {
   router.push('/user/wrongQuestion')
+}
+
+// 检查当前题目是否已收藏
+const checkFavorited = async () => {
+  if (!currentQuestion.value?.question?.id) return
+
+  const userId = localStorage.getItem('userId')
+  if (!userId) return
+
+  try {
+    const response = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/favoriteQuestion/checkFavorited',
+      params: {
+        userId: parseInt(userId),
+        questionId: currentQuestion.value.question.id
+      }
+    })
+
+    if (response.data?.code === 0 && response.data?.data) {
+      isFavorited.value = response.data.data.favorited || false
+      favoriteQuestionId.value = response.data.data.favoriteQuestion?.id || null
+    }
+  } catch (error) {
+    console.error('检查收藏状态失败:', error)
+  }
+}
+
+// 切换收藏状态
+const toggleFavorite = async () => {
+  if (!currentQuestion.value?.question?.id) return
+
+  const userId = localStorage.getItem('userId')
+  if (!userId) {
+    ElMessage.error('请先登录')
+    return
+  }
+
+  try {
+    if (isFavorited.value) {
+      // 取消收藏
+      const response = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/cancelFavorite',
+        params: {
+          userId: parseInt(userId),
+          questionId: currentQuestion.value.question.id
+        }
+      })
+
+      if (response.data?.code === 0) {
+        isFavorited.value = false
+        favoriteQuestionId.value = null
+        ElMessage.success('已取消收藏')
+      } else {
+        ElMessage.error('取消收藏失败: ' + (response.data?.msg || '未知错误'))
+      }
+    } else {
+      // 添加收藏
+      const response = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/addFavoriteQuestion',
+        params: {
+          userId: parseInt(userId),
+          questionId: currentQuestion.value.question.id,
+          category: currentQuestion.value.question.subject || '',
+          note: ''
+        }
+      })
+
+      if (response.data?.code === 0) {
+        isFavorited.value = true
+        ElMessage.success('已添加到收藏')
+      } else {
+        ElMessage.error('添加收藏失败: ' + (response.data?.msg || '未知错误'))
+      }
+    }
+  } catch (error) {
+    console.error('操作收藏失败:', error)
+    ElMessage.error('操作失败，请稍后重试')
+  }
 }
 
 // 工具函数

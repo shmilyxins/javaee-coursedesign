@@ -203,8 +203,9 @@
 
 	// 丰富考试记录数据
 	async function enrichRecordData(records) {
-		// 收集需要获取的用户ID
+		// 收集需要获取的用户ID和考试安排ID
 		const userIds = [...new Set(records.map(r => r.userId).filter(id => id))]
+		const examIds = [...new Set(records.map(r => r.examArrangementId).filter(id => id))]
 
 		// 批量获取用户信息
 		const uncachedUserIds = userIds.filter(id => !userCache.value.has(id))
@@ -223,6 +224,23 @@
 			}
 		}
 
+		// 批量获取考试安排信息
+		const uncachedExamIds = examIds.filter(id => !examCache.value.has(id))
+		for (const examId of uncachedExamIds) {
+			try {
+				const examRes = await request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/examArrangement/getExamArrangementById',
+					params: { id: examId }
+				})
+				if (examRes.data && examRes.data.examArrangement) {
+					examCache.value.set(examId, examRes.data.examArrangement)
+				}
+			} catch (err) {
+				console.error(`获取考试安排${examId}信息失败:`, err)
+			}
+		}
+
 		// 为每条记录附加信息
 		records.forEach(record => {
 			// 添加用户名
@@ -233,11 +251,12 @@
 				record.username = ''
 			}
 
-			// 添加考试名称（如果有examArrangementId）
-			if (record.examArrangementId) {
-				record.examName = `考试${record.examArrangementId}`
+			// 添加考试名称 - 优先使用考试安排名称
+			if (record.examArrangementId && examCache.value.has(record.examArrangementId)) {
+				const exam = examCache.value.get(record.examArrangementId)
+				record.examName = exam.name || ''
 			} else {
-				record.examName = record.paperName || '自主练习'
+				record.examName = record.paperName || '模拟考试'
 			}
 		})
 	}

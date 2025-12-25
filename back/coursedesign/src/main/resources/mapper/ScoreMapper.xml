@@ -40,16 +40,28 @@
     </select>
 
     <!-- 查询所有成绩 -->
-    <select id="findAllScores" resultMap="scoreMap">
-        SELECT 
+    <select id="findAllScores" resultMap="scoreWithUserAndExamArrangementMap">
+        SELECT
             s.id,
             s.user_id,
             s.exam_arrangement_id,
             s.score,
             s.status,
             s.create_time,
-            s.update_time
+            s.update_time,
+            ea.id AS ea_id,
+            ea.name AS ea_name,
+            ea.paper_id,
+            ea.status AS ea_status,
+            ea.exam_place,
+            ea.start_time,
+            ea.end_time,
+            ea.total_time,
+            ea.creator_id,
+            ea.create_time AS ea_create_time,
+            ea.update_time AS ea_update_time
         FROM score s
+        LEFT JOIN exam_arrangement ea ON s.exam_arrangement_id = ea.id
         ORDER BY s.create_time DESC
     </select>
 

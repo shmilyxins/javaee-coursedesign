@@ -329,8 +329,10 @@ public class UserController {
             if (username == null || username.trim().isEmpty()) {
                 return Result.error("用户名不能为空");
             }
+
+            // 如果密码为空，自动使用"用户名+123456"作为初始密码
             if (password == null || password.trim().isEmpty()) {
-                return Result.error("密码不能为空");
+                password = username.trim() + "123456";
             }
             if (email == null || email.trim().isEmpty()) {
                 return Result.error("邮箱不能为空");
@@ -361,7 +363,7 @@ public class UserController {
             if (result > 0) {
                 // 记录日志：操作者为当前登录用户，被操作者为新添加的管理员
                 operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员", admin.getId(), admin.getUsername());
-                return Result.ok("添加管理员成功").put("data", admin.getId());
+                return Result.ok("添加管理员成功").put("data", admin.getId()).put("generatedPassword", password);
             } else {
                 operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "用户", "添加管理员失败");
                 return Result.error("添加管理员失败");
@@ -431,6 +433,168 @@ public class UserController {
         } catch (Exception e) {
             e.printStackTrace();
             return Result.error("更新用户信息失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 重置用户密码
+     */
+    @RequestMapping("/user/resetPassword")
+    public Result resetPassword(Integer id, String newPassword, HttpServletRequest request) {
+        try {
+            // 获取当前操作者信息
+            String operatorUsername = "未知用户";
+            Integer operatorUserId = null;
+            try {
+                String token = extractToken(request);
+                if (token != null) {
+                    operatorUsername = jwtUtils.getUsernameFromToken(token);
+                    operatorUserId = jwtUtils.getUserIdFromToken(token);
+                }
+            } catch (Exception e) {
+                System.err.println("获取操作者信息失败: " + e.getMessage());
+            }
+
+            // 参数验证
+            if (id == null) {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "重置密码失败，用户ID为空");
+                return Result.error("用户ID不能为空");
+            }
+
+            // 检查用户是否存在
+            User user = userService.findUserById(id);
+            if (user == null) {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "重置密码失败，用户不存在，ID: " + id);
+                return Result.error("用户不存在");
+            }
+
+            // 如果没有提供新密码，使用默认格式：用户名+123456
+            if (newPassword == null || newPassword.trim().isEmpty()) {
+                newPassword = user.getUsername() + "123456";
+            }
+
+            // 更新密码
+            user.setPassword(newPassword.trim());
+            int result = userService.updateUser(user);
+
+            if (result > 0) {
+                operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "用户", "重置密码，新密码：" + newPassword, id, user.getUsername());
+                return Result.ok("重置密码成功，新密码为：" + newPassword);
+            } else {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "重置密码失败，用户：" + user.getUsername());
+                return Result.error("重置密码失败");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            operationLogService.logFailure(null, "未知用户", "UPDATE", "用户", "重置密码异常：" + e.getMessage());
+            return Result.error("重置密码失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 批量重置用户密码
+     */
+    @RequestMapping("/user/batchResetPassword")
+    public Result batchResetPassword(@RequestBody Map<String, Object> params, HttpServletRequest request) {
+        try {
+            // 获取当前操作者信息
+            String operatorUsername = "未知用户";
+            Integer operatorUserId = null;
+            try {
+                String token = extractToken(request);
+                if (token != null) {
+                    operatorUsername = jwtUtils.getUsernameFromToken(token);
+                    operatorUserId = jwtUtils.getUserIdFromToken(token);
+                }
+            } catch (Exception e) {
+                System.err.println("获取操作者信息失败: " + e.getMessage());
+            }
+
+            @SuppressWarnings("unchecked")
+            List<Integer> ids = (List<Integer>) params.get("ids");
+            String newPassword = (String) params.get("newPassword");
+
+            // 参数验证
+            if (ids == null || ids.isEmpty()) {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "批量重置密码失败，用户ID列表为空");
+                return Result.error("用户ID列表不能为空");
+            }
+
+            int successCount = 0;
+            int failCount = 0;
+            StringBuilder successUsers = new StringBuilder();
+            StringBuilder failUsers = new StringBuilder();
+
+            for (Integer id : ids) {
+                try {
+                    User user = userService.findUserById(id);
+                    if (user != null) {
+                        // 如果没有提供新密码或为空，为每个用户生成"用户名+123456"格式的密码
+                        String userPassword;
+                        if (newPassword == null || newPassword.trim().isEmpty()) {
+                            userPassword = user.getUsername() + "123456";
+                        } else {
+                            userPassword = newPassword.trim();
+                        }
+
+                        user.setPassword(userPassword);
+                        int result = userService.updateUser(user);
+                        if (result > 0) {
+                            successCount++;
+                            if (successUsers.length() > 0) {
+                                successUsers.append("、");
+                            }
+                            successUsers.append(user.getUsername());
+                        } else {
+                            failCount++;
+                            if (failUsers.length() > 0) {
+                                failUsers.append("、");
+                            }
+                            failUsers.append(user.getUsername());
+                        }
+                    } else {
+                        failCount++;
+                        if (failUsers.length() > 0) {
+                            failUsers.append("、");
+                        }
+                        failUsers.append("ID:").append(id);
+                    }
+                } catch (Exception e) {
+                    failCount++;
+                    if (failUsers.length() > 0) {
+                        failUsers.append("、");
+                    }
+                    failUsers.append("ID:").append(id);
+                }
+            }
+
+            // 记录批量操作日志
+            String logDescription;
+            if (newPassword == null || newPassword.trim().isEmpty()) {
+                logDescription = String.format("批量重置密码(格式:用户名+123456)，成功%d个(%s)，失败%d个(%s)",
+                    successCount, successUsers.toString(), failCount, failUsers.toString());
+            } else {
+                logDescription = String.format("批量重置密码(新密码:%s)，成功%d个(%s)，失败%d个(%s)",
+                    newPassword, successCount, successUsers.toString(), failCount, failUsers.toString());
+            }
+
+            if (successCount > 0) {
+                operationLogService.logSuccess(operatorUserId, operatorUsername, "UPDATE", "用户", logDescription, null, null);
+            } else {
+                operationLogService.logFailure(operatorUserId, operatorUsername, "UPDATE", "用户", "批量重置密码全部失败：" + failUsers.toString());
+            }
+
+            String message;
+            if (newPassword == null || newPassword.trim().isEmpty()) {
+                message = String.format("批量重置密码完成！成功 %d 个，失败 %d 个，密码格式为：用户名+123456", successCount, failCount);
+            } else {
+                message = String.format("批量重置密码完成！成功 %d 个，失败 %d 个，新密码为：%s", successCount, failCount, newPassword);
+            }
+            return Result.ok(message);
+        } catch (Exception e) {
+            e.printStackTrace();
+            operationLogService.logFailure(null, "未知用户", "UPDATE", "用户", "批量重置密码异常：" + e.getMessage());
+            return Result.error("批量重置密码失败：" + e.getMessage());
         }
     }
 }

@@ -112,6 +112,14 @@
 						<span>模拟练习</span>
 					</template>
 				</el-menu-item>
+				<el-menu-item index="/user/userScore">
+					<template #title>
+						<el-icon>
+							<Trophy />
+						</el-icon>
+						<span>成绩单</span>
+					</template>
+				</el-menu-item>
 				<el-menu-item index="/user/wrongQuestion">
 					<template #title>
 						<el-icon>
@@ -147,6 +155,7 @@
 		Reading,
 		DataAnalysis,
 		Monitor,
+		Trophy,
 	} from '@element-plus/icons-vue'
 	export default {
 		components: {
@@ -158,6 +167,7 @@
 			Reading,
 			DataAnalysis,
 			Monitor,
+			Trophy,
 		},
 		setup() {
 			const userRole = ref(''); // 存储用户角色（0：管理员，其他：普通用户）

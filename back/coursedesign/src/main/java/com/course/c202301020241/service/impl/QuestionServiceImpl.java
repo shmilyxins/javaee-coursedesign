@@ -12,6 +12,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -73,6 +75,24 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     @Override
+    public int deleteQuestionsByPaperId(Integer paperId) {
+        // 先获取该试卷的所有题目
+        List<Question> questions = questionMapper.findQuestionsByPaperId(paperId);
+        int count = 0;
+
+        // 逐个删除题目和题目详情
+        for (Question question : questions) {
+            int result = questionMapper.deleteQuestionById(question.getId());
+            if (result > 0) {
+                questionMapper.deleteQuestionInfoById(question.getId());
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    @Override
     public PageInfo<Question> getAllQuestionByPage(int pageNum, int pageSize) {
         PageHelper.startPage(pageNum, pageSize);
         List<Question> questionList = questionMapper.findAllQuestions();
@@ -87,5 +107,36 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status) {
         return questionMapper.searchQuestions(keyword, type, subject, difficulty, status);
+    }
+
+    @Override
+    public List<Question> getRandomQuestionsBySubjectsAndType(List<String> subjects, Integer type, Integer count) {
+        // 从所有指定学科中获取符合题目类型的所有题目
+        List<Question> allQuestions = new ArrayList<>();
+
+        // 使用LinkedHashMap去重（按题目ID去重，保持插入顺序）
+        java.util.Map<Integer, Question> questionMap = new java.util.LinkedHashMap<>();
+
+        for (String subject : subjects) {
+            List<Question> questions = questionMapper.findQuestionsBySubjectAndType(subject, type);
+            // 去重添加题目（按题目ID）
+            for (Question q : questions) {
+                if (!questionMap.containsKey(q.getId())) {
+                    questionMap.put(q.getId(), q);
+                }
+            }
+        }
+
+        // 转换为列表
+        allQuestions = new ArrayList<>(questionMap.values());
+
+        // 如果题目数量不足，返回所有可用题目
+        if (allQuestions.size() <= count) {
+            return allQuestions;
+        }
+
+        // 随机打乱并返回指定数量的题目
+        Collections.shuffle(allQuestions);
+        return allQuestions.subList(0, count);
     }
 }

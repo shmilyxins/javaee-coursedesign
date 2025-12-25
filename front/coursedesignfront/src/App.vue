@@ -15,7 +15,10 @@ const isLeftShow = ref(true)
 // 检测是否是考试页面或考试结果页面 - 实现全屏专注模式
 const isExamPage = computed(() => {
   // 检查路由路径是否包含考试相关路径
-  return route.path.startsWith('/user/exam/') || route.path.startsWith('/user/examResult/')
+  // 包括：正式考试(/user/exam/)、模拟考试(/user/practiceExam/)、考试结果(/user/examResult/)
+  return route.path.startsWith('/user/exam/') ||
+         route.path.startsWith('/user/practiceExam/') ||
+         route.path.startsWith('/user/examResult/')
 })
 
 // 路由守卫 - 检查用户是否已登录

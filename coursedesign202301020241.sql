@@ -11,7 +11,7 @@
  Target Server Version : 80025 (8.0.25)
  File Encoding         : 65001
 
- Date: 25/12/2025 00:37:17
+ Date: 25/12/2025 06:57:47
 */
 
 SET NAMES utf8mb4;
@@ -100,15 +100,12 @@ CREATE TABLE `exam_arrangement`  (
   `create_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `update_time` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 31 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_arrangement
 -- ----------------------------
-INSERT INTO `exam_arrangement` VALUES (23, '2023期末考试', 27, 1, '1409', '2025-12-24 16:49:34', '2025-12-25 00:00:00', 430, 9999, '2025-12-24 11:26:47', '2025-12-24 16:49:35');
-INSERT INTO `exam_arrangement` VALUES (24, '2024期末考试', 28, 1, '1408', '2025-12-24 16:49:50', '2025-12-25 00:00:00', 430, 9999, '2025-12-24 11:31:39', '2025-12-24 16:49:51');
-INSERT INTO `exam_arrangement` VALUES (25, '2025期末考试', 29, 1, '1407', '2025-12-24 15:40:56', '2025-12-25 00:00:00', 499, 9999, '2025-12-24 15:41:02', '2025-12-24 16:48:02');
-INSERT INTO `exam_arrangement` VALUES (27, '2026期末考试', 29, 0, '1406', '2025-12-25 09:00:00', '2025-12-25 11:00:00', 120, 9999, '2025-12-24 16:25:03', '2025-12-24 16:43:41');
+INSERT INTO `exam_arrangement` VALUES (30, '2025期末考试', 29, 1, '1407', '2025-12-25 04:07:35', '2025-12-26 00:00:00', 1192, 9999, '2025-12-25 04:07:40', '2025-12-25 04:07:40');
 
 -- ----------------------------
 -- Table structure for exam_record
@@ -137,13 +134,13 @@ CREATE TABLE `exam_record`  (
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_exam_type`(`exam_type` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 44 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 55 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of exam_record
 -- ----------------------------
-INSERT INTO `exam_record` VALUES (42, 10, 27, '2023', 1, 100, 60, 5, 3, '2025-12-24 12:47:20', '2025-12-24 12:47:50', 29, 1, '2025-12-24 12:47:20', '2025-12-24 12:47:49', 23, 753);
-INSERT INTO `exam_record` VALUES (43, 10, 29, '2025', 1, 100, NULL, 0, 0, '2025-12-24 20:15:48', NULL, 0, 0, '2025-12-24 20:15:48', '2025-12-24 20:15:48', 25, 499);
+INSERT INTO `exam_record` VALUES (52, 10, 29, '2025', 1, 100, 60, 5, 3, '2025-12-25 04:07:51', '2025-12-25 04:15:40', 468, 1, '2025-12-25 04:07:51', '2025-12-25 04:15:40', 30, 1192);
+INSERT INTO `exam_record` VALUES (53, 10, 44, '模拟考试', 2, 100, 80, 5, 4, '2025-12-25 05:50:55', '2025-12-25 05:56:25', 329, 1, '2025-12-25 05:50:55', '2025-12-25 05:56:25', NULL, 60);
 
 -- ----------------------------
 -- Table structure for favorite_questions
@@ -161,7 +158,7 @@ CREATE TABLE `favorite_questions`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
   INDEX `idx_category`(`category` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 31 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '收藏题目表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 40 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '收藏题目表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of favorite_questions
@@ -174,6 +171,9 @@ INSERT INTO `favorite_questions` VALUES (5, 3, 15, '诊断学', '中医诊断基
 INSERT INTO `favorite_questions` VALUES (6, 3, 18, '针灸学', '腧穴定位很重要', '2025-12-06 13:45:00');
 INSERT INTO `favorite_questions` VALUES (7, 1, 22, '针灸重点', '足三里穴的定位和主治', '2025-12-07 10:30:00');
 INSERT INTO `favorite_questions` VALUES (8, 10, 25, '诊断学', '脉象辨别', '2025-12-08 15:00:00');
+INSERT INTO `favorite_questions` VALUES (33, 10, 9, '中药学', '', '2025-12-25 05:02:21');
+INSERT INTO `favorite_questions` VALUES (34, 10, 2, '', '', '2025-12-25 05:04:48');
+INSERT INTO `favorite_questions` VALUES (35, 10, 10, '', '', '2025-12-25 05:05:56');
 
 -- ----------------------------
 -- Table structure for operation_log
@@ -196,13 +196,67 @@ CREATE TABLE `operation_log`  (
   INDEX `idx_create_time`(`create_time` ASC) USING BTREE,
   INDEX `idx_operation`(`operation` ASC) USING BTREE,
   INDEX `idx_module`(`module` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '操作日志表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 57 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci COMMENT = '操作日志表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of operation_log
 -- ----------------------------
-INSERT INTO `operation_log` VALUES (1, 10, 'hhh', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 00:28:44');
-INSERT INTO `operation_log` VALUES (2, 14, 'bvbn', 'DELETE', '用户', '删除用户', 14, 'bvbn', '127.0.0.1', 1, '2025-12-25 00:29:32');
+INSERT INTO `operation_log` VALUES (1, 10, 'hhh', 'LOGIN', '用户', '用户登录', 10, 'hhh', '127.0.0.1', 1, '2025-12-25 00:28:44');
+INSERT INTO `operation_log` VALUES (2, 9999, 'admin', 'DELETE', '用户', '删除用户', 14, 'bvbn', '127.0.0.1', 1, '2025-12-25 00:29:32');
+INSERT INTO `operation_log` VALUES (3, 9999, 'admin', 'UPDATE', '考试安排', '更新考试安排', 25, '2025期末考试', '127.0.0.1', 1, '2025-12-25 01:04:31');
+INSERT INTO `operation_log` VALUES (4, 10, 'hhh', 'EXAM', '考试', '完成考试', 43, '2025', '127.0.0.1', 1, '2025-12-25 01:16:21');
+INSERT INTO `operation_log` VALUES (5, 10, 'hhh', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 01:41:29');
+INSERT INTO `operation_log` VALUES (6, 10, 'hhh', 'UPDATE', '用户', '修改用户信息', 10, 'hhh', '127.0.0.1', 1, '2025-12-25 01:41:29');
+INSERT INTO `operation_log` VALUES (7, 10, 'hhh', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 01:41:45');
+INSERT INTO `operation_log` VALUES (8, 9999, 'admin', 'UPDATE', '用户', '重置密码失败', NULL, NULL, '127.0.0.1', 0, '2025-12-25 01:42:12');
+INSERT INTO `operation_log` VALUES (9, 9999, 'admin', 'UPDATE', '用户', '重置密码失败', NULL, NULL, '127.0.0.1', 0, '2025-12-25 01:43:49');
+INSERT INTO `operation_log` VALUES (10, 9999, 'admin', 'UPDATE', '用户', '重置密码失败', NULL, NULL, '127.0.0.1', 0, '2025-12-25 01:45:01');
+INSERT INTO `operation_log` VALUES (11, 10, 'hhh', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 01:45:26');
+INSERT INTO `operation_log` VALUES (12, NULL, 'hhh', 'LOGIN', '用户', '登录失败：用户名或密码错误', NULL, NULL, '127.0.0.1', 0, '2025-12-25 01:45:47');
+INSERT INTO `operation_log` VALUES (13, 10, 'hhh', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 01:55:41');
+INSERT INTO `operation_log` VALUES (14, 9999, 'admin', 'ADD', '试卷', '添加试卷', 33, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:14:23');
+INSERT INTO `operation_log` VALUES (15, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:14:24');
+INSERT INTO `operation_log` VALUES (16, 9999, 'admin', 'ADD', '试卷', '添加试卷', 34, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:15:51');
+INSERT INTO `operation_log` VALUES (17, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:15:51');
+INSERT INTO `operation_log` VALUES (18, 9999, 'admin', 'ADD', '试卷', '添加试卷', 35, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:17:15');
+INSERT INTO `operation_log` VALUES (19, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:17:15');
+INSERT INTO `operation_log` VALUES (20, 9999, 'admin', 'ADD', '试卷', '添加试卷', 36, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:17:41');
+INSERT INTO `operation_log` VALUES (21, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:17:41');
+INSERT INTO `operation_log` VALUES (22, 9999, 'admin', 'ADD', '试卷', '添加试卷', 37, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:19:56');
+INSERT INTO `operation_log` VALUES (23, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:19:57');
+INSERT INTO `operation_log` VALUES (24, 9999, 'admin', 'ADD', '试卷', '添加试卷', 38, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:23:24');
+INSERT INTO `operation_log` VALUES (25, 9999, 'admin', 'DELETE', '试卷', '删除试卷失败，ID: null', NULL, NULL, '127.0.0.1', 0, '2025-12-25 02:23:24');
+INSERT INTO `operation_log` VALUES (26, 9999, 'admin', 'LOGIN', '用户', '用户登录', NULL, NULL, '127.0.0.1', 1, '2025-12-25 02:24:09');
+INSERT INTO `operation_log` VALUES (27, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 33, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:37');
+INSERT INTO `operation_log` VALUES (28, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 34, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:40');
+INSERT INTO `operation_log` VALUES (29, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 35, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:43');
+INSERT INTO `operation_log` VALUES (30, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 36, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:47');
+INSERT INTO `operation_log` VALUES (31, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 37, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:50');
+INSERT INTO `operation_log` VALUES (32, 9999, 'admin', 'DELETE', '试卷', '删除试卷', 38, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:27:55');
+INSERT INTO `operation_log` VALUES (33, 9999, 'admin', 'ADD', '试卷', '添加试卷', 39, '2025模拟卷', '127.0.0.1', 1, '2025-12-25 02:28:13');
+INSERT INTO `operation_log` VALUES (34, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 44, '模拟考试', '127.0.0.1', 1, '2025-12-25 03:05:03');
+INSERT INTO `operation_log` VALUES (35, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 45, '模拟考试', '127.0.0.1', 1, '2025-12-25 03:07:49');
+INSERT INTO `operation_log` VALUES (36, 9999, 'admin', 'ADD', '考试安排', '添加考试安排', 28, '2025练习', '127.0.0.1', 1, '2025-12-25 03:16:08');
+INSERT INTO `operation_log` VALUES (37, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 46, '模拟考试', '127.0.0.1', 1, '2025-12-25 03:17:33');
+INSERT INTO `operation_log` VALUES (38, 10, 'hhh', 'EXAM', '考试', '完成考试', 46, '模拟考试', '127.0.0.1', 1, '2025-12-25 03:17:53');
+INSERT INTO `operation_log` VALUES (39, 9999, 'admin', 'UPDATE', '考试安排', '更新考试安排', 28, '2025练习', '127.0.0.1', 1, '2025-12-25 03:32:10');
+INSERT INTO `operation_log` VALUES (40, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 49, '模拟考试1', '127.0.0.1', 1, '2025-12-25 03:35:30');
+INSERT INTO `operation_log` VALUES (41, 10, 'hhh', 'EXAM', '考试', '完成考试', 49, '模拟考试1', '127.0.0.1', 1, '2025-12-25 03:39:24');
+INSERT INTO `operation_log` VALUES (42, 9999, 'admin', 'ADD', '考试安排', '添加考试安排', 29, 'aaa', '127.0.0.1', 1, '2025-12-25 03:55:58');
+INSERT INTO `operation_log` VALUES (43, 10, 'hhh', 'EXAM', '考试', '完成考试', 51, '2023', '127.0.0.1', 1, '2025-12-25 03:57:08');
+INSERT INTO `operation_log` VALUES (44, 9999, 'admin', 'ADD', '考试安排', '添加考试安排', 30, '2025期末考试', '127.0.0.1', 1, '2025-12-25 04:07:40');
+INSERT INTO `operation_log` VALUES (45, 10, 'hhh', 'EXAM', '考试', '完成考试', 52, '2025', '127.0.0.1', 1, '2025-12-25 04:15:40');
+INSERT INTO `operation_log` VALUES (46, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：lisi', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (47, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：ljw', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (48, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：zy', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (49, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：hf', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (50, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：retet', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (51, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：zhangsan', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (52, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：zhaoliu', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (53, 9999, 'admin', 'UPDATE', '用户', '重置密码失败，用户：wangwu', NULL, NULL, '127.0.0.1', 0, '2025-12-25 04:30:09');
+INSERT INTO `operation_log` VALUES (54, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 53, '模拟考试', '127.0.0.1', 1, '2025-12-25 05:50:55');
+INSERT INTO `operation_log` VALUES (55, 10, 'hhh', 'EXAM', '考试', '完成考试', 53, '模拟考试', '127.0.0.1', 1, '2025-12-25 05:56:25');
+INSERT INTO `operation_log` VALUES (56, 10, 'hhh', 'PRACTICE_EXAM', '模拟考试', '开始模拟考试', 54, '模拟考试', '127.0.0.1', 1, '2025-12-25 06:17:23');
 
 -- ----------------------------
 -- Table structure for paper
@@ -220,7 +274,7 @@ CREATE TABLE `paper`  (
   `creator_id` int NULL DEFAULT NULL,
   `status` int NULL DEFAULT 1 COMMENT '状态 0-禁用 1-启用',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 33 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 46 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of paper
@@ -228,6 +282,9 @@ CREATE TABLE `paper`  (
 INSERT INTO `paper` VALUES (27, '2023', '2023', 2, 120, 100, '2025-12-24 11:25:25', '2025-12-24 15:27:50', 9999, 1);
 INSERT INTO `paper` VALUES (28, '2024', '2024', 2, 120, 100, '2025-12-24 15:27:40', '2025-12-24 15:27:40', 9999, 1);
 INSERT INTO `paper` VALUES (29, '2025', '2025', 2, 120, 100, '2025-12-24 15:39:52', '2025-12-24 15:39:52', 9999, 1);
+INSERT INTO `paper` VALUES (39, '2025模拟卷', '2025模拟卷', 1, 120, 100, '2025-12-25 02:28:13', '2025-12-25 02:28:13', 9999, 1);
+INSERT INTO `paper` VALUES (44, '模拟考试', '模拟考试自动组卷', 1, 60, 100, '2025-12-25 05:50:53', '2025-12-25 05:56:25', 10, 1);
+INSERT INTO `paper` VALUES (45, '模拟考试', '模拟考试自动组卷', 1, 60, 100, '2025-12-25 06:17:22', '2025-12-25 06:17:22', 10, 0);
 
 -- ----------------------------
 -- Table structure for paper_question
@@ -242,7 +299,7 @@ CREATE TABLE `paper_question`  (
   PRIMARY KEY (`id`) USING BTREE,
   INDEX `idx_paper_id`(`paper_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 181 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 218 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of paper_question
@@ -262,6 +319,43 @@ INSERT INTO `paper_question` VALUES (177, 29, 2, 20, 2);
 INSERT INTO `paper_question` VALUES (178, 29, 10, 20, 3);
 INSERT INTO `paper_question` VALUES (179, 29, 11, 20, 4);
 INSERT INTO `paper_question` VALUES (180, 29, 20, 20, 5);
+INSERT INTO `paper_question` VALUES (181, 39, 18, 5, 1);
+INSERT INTO `paper_question` VALUES (182, 39, 9, 5, 2);
+INSERT INTO `paper_question` VALUES (183, 39, 34, 5, 3);
+INSERT INTO `paper_question` VALUES (184, 39, 13, 5, 4);
+INSERT INTO `paper_question` VALUES (185, 39, 49, 5, 5);
+INSERT INTO `paper_question` VALUES (186, 39, 39, 5, 6);
+INSERT INTO `paper_question` VALUES (187, 39, 22, 5, 7);
+INSERT INTO `paper_question` VALUES (188, 39, 47, 5, 8);
+INSERT INTO `paper_question` VALUES (189, 39, 5, 5, 9);
+INSERT INTO `paper_question` VALUES (190, 39, 15, 5, 10);
+INSERT INTO `paper_question` VALUES (191, 39, 25, 5, 11);
+INSERT INTO `paper_question` VALUES (192, 40, 26, 20, 1);
+INSERT INTO `paper_question` VALUES (193, 40, 28, 20, 2);
+INSERT INTO `paper_question` VALUES (194, 40, 43, 20, 3);
+INSERT INTO `paper_question` VALUES (195, 40, 33, 20, 4);
+INSERT INTO `paper_question` VALUES (196, 41, 46, 20, 1);
+INSERT INTO `paper_question` VALUES (197, 41, 16, 20, 2);
+INSERT INTO `paper_question` VALUES (198, 41, 24, 20, 3);
+INSERT INTO `paper_question` VALUES (199, 41, 37, 20, 4);
+INSERT INTO `paper_question` VALUES (200, 42, 12, 20, 1);
+INSERT INTO `paper_question` VALUES (201, 42, 30, 20, 2);
+INSERT INTO `paper_question` VALUES (202, 42, 2, 20, 3);
+INSERT INTO `paper_question` VALUES (203, 42, 42, 20, 4);
+INSERT INTO `paper_question` VALUES (204, 43, 30, 20, 1);
+INSERT INTO `paper_question` VALUES (205, 43, 12, 20, 2);
+INSERT INTO `paper_question` VALUES (206, 43, 23, 20, 3);
+INSERT INTO `paper_question` VALUES (207, 43, 42, 20, 4);
+INSERT INTO `paper_question` VALUES (208, 44, 23, 20, 1);
+INSERT INTO `paper_question` VALUES (209, 44, 26, 20, 2);
+INSERT INTO `paper_question` VALUES (210, 44, 2, 20, 3);
+INSERT INTO `paper_question` VALUES (211, 44, 48, 20, 4);
+INSERT INTO `paper_question` VALUES (212, 44, 1, 20, 5);
+INSERT INTO `paper_question` VALUES (213, 45, 8, 20, 1);
+INSERT INTO `paper_question` VALUES (214, 45, 3, 20, 2);
+INSERT INTO `paper_question` VALUES (215, 45, 6, 20, 3);
+INSERT INTO `paper_question` VALUES (216, 45, 40, 20, 4);
+INSERT INTO `paper_question` VALUES (217, 45, 44, 20, 5);
 
 -- ----------------------------
 -- Table structure for question
@@ -447,12 +541,14 @@ CREATE TABLE `score`  (
   UNIQUE INDEX `uk_user_exam`(`user_id` ASC, `exam_arrangement_id` ASC) USING BTREE,
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_exam_arrangement_id`(`exam_arrangement_id` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 32 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 35 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of score
 -- ----------------------------
 INSERT INTO `score` VALUES (31, 10, 23, 60.00, 1, '2025-12-24 12:47:50', '2025-12-24 12:47:50');
+INSERT INTO `score` VALUES (32, 10, 25, 80.00, 1, '2025-12-25 01:16:21', '2025-12-25 01:16:21');
+INSERT INTO `score` VALUES (34, 10, 30, 60.00, 1, '2025-12-25 04:15:40', '2025-12-25 04:15:40');
 
 -- ----------------------------
 -- Table structure for study_statistics
@@ -501,16 +597,16 @@ CREATE TABLE `user`  (
 -- ----------------------------
 -- Records of user
 -- ----------------------------
-INSERT INTO `user` VALUES (1, 'zhangsan', 'user123', 'zhangsan@example.com', '13800000001', 1, 1, '2025-11-10 21:03:37', '2025-12-22 18:42:33');
-INSERT INTO `user` VALUES (2, 'lisi', 'user123', 'lisi@example.com', '13800000002', 1, 1, '2025-11-10 21:03:37', '2025-12-22 18:42:33');
-INSERT INTO `user` VALUES (3, 'wangwu', 'user123', 'wangwu@example.com', '13800000003', 1, 1, '2025-11-10 21:03:37', '2025-12-22 18:42:33');
-INSERT INTO `user` VALUES (4, 'zhaoliu', '123456', 'zhaoliu@example.com', '13800000004', 1, 1, '2025-11-10 21:03:37', '2025-12-22 18:42:33');
-INSERT INTO `user` VALUES (5, 'retet', 'retgr', 'sad@adaaa', '12541412326', 1, 1, '2025-11-10 21:10:12', '2025-12-22 18:42:33');
-INSERT INTO `user` VALUES (10, 'hhh', '$2a$10$EGqiHjCojIrMG/xFyUfZ5Od9Ju.zr.6a1icwRk5gLFjKI39MiXj4G', 'hh@example.com', '15896365245', 1, 1, '2025-11-10 21:15:03', '2025-12-24 21:48:22');
-INSERT INTO `user` VALUES (12, 'hf', '123456', '123@aa', '12530302020', 1, 1, '2025-11-11 18:50:31', '2025-12-22 18:42:33');
+INSERT INTO `user` VALUES (1, 'zhangsan', '$2a$10$mG5gF5tTRXTxs7O/ppsOF.vHf.QZ3ur4I9RodvftYVtuFtleQ5sU6', 'zhangsan@example.com', '13800000001', 1, 1, '2025-11-10 21:03:37', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (2, 'lisi', '$2a$10$oi8hhH2kAYvYiMImVGGplOYKRFC5XQ5braGi0C5JhrMjaRfNAh0F6', 'lisi@example.com', '13800000002', 1, 1, '2025-11-10 21:03:37', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (3, 'wangwu', '$2a$10$7kaZbq3jHVjiBkp6Anw7M.ZMH5po.YfAQquyf9a97b3aJdSO5hYFy', 'wangwu@example.com', '13800000003', 1, 1, '2025-11-10 21:03:37', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (4, 'zhaoliu', '$2a$10$PUuAsTCinE2bT4ZcRAjXmu6wYIE6x55WG.syowGPC94/9AZJAonLe', 'zhaoliu@example.com', '13800000004', 1, 1, '2025-11-10 21:03:37', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (5, 'retet', '$2a$10$/XDo9pPqHvr1C5WmX9Vue.vptumkjaYHAqeYDLvOntV36uBkoksRS', 'sad@adaaa', '12541412326', 1, 1, '2025-11-10 21:10:12', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (10, 'hhh', '$2a$10$rSQLc2cuskC4dUyTW04moOCKQeTmgx22QQ2SoFpw3JDaw4OTkKhcO', 'hh@example.com', '15896365245', 1, 1, '2025-11-10 21:15:03', '2025-12-25 01:45:01');
+INSERT INTO `user` VALUES (12, 'hf', '$2a$10$DdAwyvikUkEHiZuFZcttC.yqaYjsHjbbBkqTk62xUCwWntlaqhN3W', '123@aa', '12530302020', 1, 1, '2025-11-11 18:50:31', '2025-12-25 04:30:09');
 INSERT INTO `user` VALUES (9999, 'admin', '$2a$10$sAvzx5RJFy7pUq5.lcQcEu6nqJuGnxILU5BNv4UoYPNhps15j5FGa', 'admin@example.com', '13852115200', 0, 1, '2025-11-11 00:06:06', '2025-12-23 22:17:22');
-INSERT INTO `user` VALUES (10003, 'zy', '$2a$10$H45nhZqETOIT305Zz3crpuFVCgI7cQTqH5VQS5ooG1eiDlz0xnUNG', 'zy@example.com', '19312145263', 1, 1, '2025-12-21 21:30:39', '2025-12-23 21:46:55');
-INSERT INTO `user` VALUES (10004, 'ljw', '$2a$10$jqAe8Ol2K1GjqBuEhvPwT.P1TojH76EjlYB8OM1cRnlMMQTf45ROO', 'ljw@example.com', '15232635896', 1, 1, '2025-12-21 21:42:43', '2025-12-23 21:47:09');
+INSERT INTO `user` VALUES (10003, 'zy', '$2a$10$NqbsH59JKSmWHxNmXRQBOe35OW3HL7YRKZxgWYv14m82O8V.NzAlu', 'zy@example.com', '19312145263', 1, 1, '2025-12-21 21:30:39', '2025-12-25 04:30:09');
+INSERT INTO `user` VALUES (10004, 'ljw', '$2a$10$fmpvPaQ.LIMoIv5H8BT2dOTiDXqD3JZg8/Od3MvIukcADxi/7eaam', 'ljw@example.com', '15232635896', 1, 1, '2025-12-21 21:42:43', '2025-12-25 04:30:09');
 INSERT INTO `user` VALUES (10005, 'shmily', '$2a$10$GKtPxWqOKSNieQjrLEyEmeD1EBfKv1GAfus3UZ5QC7DiKNi4eXzEm', 'shmily@gmail.com', '18256582453', 0, 1, '2025-12-24 22:28:14', '2025-12-24 22:42:36');
 INSERT INTO `user` VALUES (10006, 'agoni', '$2a$10$cd2xnmqm9.idT.9RRlPGXuDf6UsZi/dsyqiIwcEOE0JCO14BrEw1y', 'agoni@gg.com', '14252369685', 0, 1, '2025-12-24 22:36:33', '2025-12-24 22:36:33');
 
@@ -533,7 +629,7 @@ CREATE TABLE `user_answer`  (
   INDEX `idx_exam_record_id`(`exam_record_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
   INDEX `idx_is_correct`(`is_correct` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 269 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 293 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user_answer
@@ -543,6 +639,30 @@ INSERT INTO `user_answer` VALUES (265, 42, 5, 'A,B,C,D', NULL, NULL, NULL, NULL,
 INSERT INTO `user_answer` VALUES (266, 42, 20, 'B', NULL, NULL, NULL, NULL, '2025-12-24 12:47:48', '2025-12-24 12:47:48');
 INSERT INTO `user_answer` VALUES (267, 42, 10, 'A', NULL, NULL, NULL, NULL, '2025-12-24 12:47:48', '2025-12-24 12:47:48');
 INSERT INTO `user_answer` VALUES (268, 42, 21, 'A', NULL, NULL, NULL, NULL, '2025-12-24 12:47:48', '2025-12-24 12:47:48');
+INSERT INTO `user_answer` VALUES (269, 43, 11, 'D', NULL, NULL, NULL, NULL, '2025-12-25 01:16:19', '2025-12-25 01:16:19');
+INSERT INTO `user_answer` VALUES (270, 43, 1, 'A', NULL, NULL, NULL, NULL, '2025-12-25 01:16:19', '2025-12-25 01:16:19');
+INSERT INTO `user_answer` VALUES (271, 43, 2, 'C', NULL, NULL, NULL, NULL, '2025-12-25 01:16:19', '2025-12-25 01:16:19');
+INSERT INTO `user_answer` VALUES (272, 43, 20, 'A', NULL, NULL, NULL, NULL, '2025-12-25 01:16:20', '2025-12-25 01:16:20');
+INSERT INTO `user_answer` VALUES (273, 43, 10, 'A', NULL, NULL, NULL, NULL, '2025-12-25 01:16:20', '2025-12-25 01:16:20');
+INSERT INTO `user_answer` VALUES (274, 44, 26, 'A', NULL, NULL, NULL, NULL, '2025-12-25 03:05:34', '2025-12-25 03:06:11');
+INSERT INTO `user_answer` VALUES (275, 46, 12, 'A', NULL, NULL, NULL, NULL, '2025-12-25 03:17:52', '2025-12-25 03:17:52');
+INSERT INTO `user_answer` VALUES (276, 46, 2, 'C', NULL, NULL, NULL, NULL, '2025-12-25 03:17:52', '2025-12-25 03:17:52');
+INSERT INTO `user_answer` VALUES (277, 46, 30, 'B', NULL, NULL, NULL, NULL, '2025-12-25 03:17:52', '2025-12-25 03:17:52');
+INSERT INTO `user_answer` VALUES (278, 46, 42, 'A', NULL, NULL, NULL, NULL, '2025-12-25 03:17:52', '2025-12-25 03:17:52');
+INSERT INTO `user_answer` VALUES (279, 49, 12, 'A', NULL, NULL, NULL, NULL, '2025-12-25 03:39:23', '2025-12-25 03:39:23');
+INSERT INTO `user_answer` VALUES (280, 49, 23, 'B', NULL, NULL, NULL, NULL, '2025-12-25 03:39:23', '2025-12-25 03:39:23');
+INSERT INTO `user_answer` VALUES (281, 49, 30, 'B', NULL, NULL, NULL, NULL, '2025-12-25 03:39:23', '2025-12-25 03:39:23');
+INSERT INTO `user_answer` VALUES (282, 49, 42, 'A', NULL, NULL, NULL, NULL, '2025-12-25 03:39:23', '2025-12-25 03:39:23');
+INSERT INTO `user_answer` VALUES (283, 52, 11, 'C', NULL, NULL, NULL, NULL, '2025-12-25 04:15:22', '2025-12-25 04:15:38');
+INSERT INTO `user_answer` VALUES (284, 52, 1, 'B', NULL, NULL, NULL, NULL, '2025-12-25 04:15:22', '2025-12-25 04:15:38');
+INSERT INTO `user_answer` VALUES (285, 52, 2, 'B', NULL, NULL, NULL, NULL, '2025-12-25 04:15:22', '2025-12-25 04:15:38');
+INSERT INTO `user_answer` VALUES (286, 52, 20, 'A', NULL, NULL, NULL, NULL, '2025-12-25 04:15:23', '2025-12-25 04:15:38');
+INSERT INTO `user_answer` VALUES (287, 52, 10, 'A', NULL, NULL, NULL, NULL, '2025-12-25 04:15:23', '2025-12-25 04:15:39');
+INSERT INTO `user_answer` VALUES (288, 53, 23, 'B', 'B', 1, 0, NULL, '2025-12-25 05:51:27', '2025-12-25 05:56:23');
+INSERT INTO `user_answer` VALUES (289, 53, 2, 'D', 'B', 0, 0, NULL, '2025-12-25 05:51:27', '2025-12-25 05:56:24');
+INSERT INTO `user_answer` VALUES (290, 53, 26, 'A', 'A', 1, 0, NULL, '2025-12-25 05:51:27', '2025-12-25 05:56:24');
+INSERT INTO `user_answer` VALUES (291, 53, 1, 'A', 'A', 1, 0, NULL, '2025-12-25 05:51:57', '2025-12-25 05:56:23');
+INSERT INTO `user_answer` VALUES (292, 53, 48, 'C', 'C', 1, 0, NULL, '2025-12-25 05:51:58', '2025-12-25 05:56:24');
 
 -- ----------------------------
 -- Table structure for user_info
@@ -555,7 +675,7 @@ CREATE TABLE `user_info`  (
   `gender` int NULL DEFAULT 0 COMMENT '性别 0-未知 1-男 2-女',
   `avatar` varchar(200) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 21 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of user_info
@@ -573,6 +693,7 @@ INSERT INTO `user_info` VALUES (17, 10004, 'longjingwei', 1, '362f3ff9-c02b-4cf6
 INSERT INTO `user_info` VALUES (18, 10006, 'agoni', 0, '0c7e4d09-729f-466b-b92c-6f96b5e3f1cd00be283988b9686a4ec359c833d26d9e.jpg');
 INSERT INTO `user_info` VALUES (19, 10005, 'shmily', 0, '0dc8e230-374b-4ec2-beea-47979a59f80d831fe44e77c78e29411ddf4d6a9cf031.jpg');
 INSERT INTO `user_info` VALUES (20, 10005, 'shmily', 1, '0dc8e230-374b-4ec2-beea-47979a59f80d831fe44e77c78e29411ddf4d6a9cf031.jpg');
+INSERT INTO `user_info` VALUES (21, 10, 'hh', 0, 'ea723df7-326b-4f97-b4ee-e2b6ed9dcd55ba7a80e416736ec44185d923224a1171.jpg');
 
 -- ----------------------------
 -- Table structure for wrong_questions
@@ -595,7 +716,7 @@ CREATE TABLE `wrong_questions`  (
   INDEX `idx_user_id`(`user_id` ASC) USING BTREE,
   INDEX `idx_question_id`(`question_id` ASC) USING BTREE,
   INDEX `idx_status`(`status` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 57 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '错题本表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 59 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_unicode_ci COMMENT = '错题本表' ROW_FORMAT = DYNAMIC;
 
 -- ----------------------------
 -- Records of wrong_questions
@@ -612,9 +733,11 @@ INSERT INTO `wrong_questions` VALUES (9, 1, 16, '2025-07-10 14:35:00', '2025-07-
 INSERT INTO `wrong_questions` VALUES (10, 3, 24, '2025-12-10 10:10:00', '2025-12-10 10:10:00', 1, 0, 1, '气的功能需要全面复习', '2025-12-10 10:10:00', '2025-12-10 10:10:00');
 INSERT INTO `wrong_questions` VALUES (51, 10, 10, '2025-12-23 23:27:25', '2025-12-23 23:27:25', 1, 0, 1, '考试中答错，已自动加入错题本', '2025-12-23 23:27:27', '2025-12-23 23:27:27');
 INSERT INTO `wrong_questions` VALUES (52, 10, 15, '2025-12-23 23:27:26', '2025-12-23 23:27:26', 1, 0, 1, '考试中答错，已自动加入错题本', '2025-12-23 23:27:27', '2025-12-23 23:27:27');
-INSERT INTO `wrong_questions` VALUES (53, 10, 1, '2025-12-24 11:28:42', '2025-12-24 11:28:42', 1, 0, 1, '考试中答错，已自动加入错题本', '2025-12-24 11:28:43', '2025-12-24 11:28:43');
+INSERT INTO `wrong_questions` VALUES (53, 10, 1, '2025-12-24 11:28:42', '2025-12-25 05:01:58', 3, 0, 1, '考试中答错，已自动加入错题本', '2025-12-24 11:28:43', '2025-12-25 05:01:58');
 INSERT INTO `wrong_questions` VALUES (54, 10, 5, '2025-12-24 11:28:42', '2025-12-24 11:28:42', 1, 0, 1, '考试中答错，已自动加入错题本', '2025-12-24 11:28:44', '2025-12-24 11:28:44');
 INSERT INTO `wrong_questions` VALUES (55, 10, 20, '2025-12-24 11:30:40', '2025-12-24 12:47:49', 2, 0, 1, '考试中答错，已自动加入错题本', '2025-12-24 11:30:42', '2025-12-24 12:47:49');
 INSERT INTO `wrong_questions` VALUES (56, 10, 21, '2025-12-24 12:47:50', '2025-12-24 20:26:31', 2, 0, 2, '考试中答错，已自动加入错题本', '2025-12-24 12:47:49', '2025-12-24 21:20:57');
+INSERT INTO `wrong_questions` VALUES (57, 10, 2, '2025-12-25 01:16:20', '2025-12-25 05:56:25', 3, 1, 1, '考试中答错，已自动加入错题本', '2025-12-25 01:16:20', '2025-12-25 06:10:41');
+INSERT INTO `wrong_questions` VALUES (58, 10, 11, '2025-12-25 04:15:39', '2025-12-25 04:15:39', 1, 0, 1, '考试中答错，已自动加入错题本', '2025-12-25 04:15:39', '2025-12-25 04:15:39');
 
 SET FOREIGN_KEY_CHECKS = 1;

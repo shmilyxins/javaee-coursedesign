@@ -18,10 +18,12 @@ import AdminPaper from '../components/AdminPaper.vue';
 
 import Login from '../components/Login.vue';
 import UserDashboard from '../components/UserDashboard.vue';
+import UserScore from '../components/UserScore.vue';
 import WrongQuestion from '../components/WrongQuestion.vue';
 import WrongQuestionPractice from '../components/WrongQuestionPractice.vue';
 import FavoriteQuestion from '../components/FavoriteQuestion.vue';
 import PracticeExam from '../components/PracticeExam.vue';
+import ChapterPractice from '../components/ChapterPractice.vue';
 import ExamList from '../components/ExamList.vue';
 import OnlineExam from '../components/OnlineExam.vue';
 import ExamResult from '../components/ExamResult.vue';
@@ -100,6 +102,10 @@ const routes = [{
 				component: UserDashboard
 			},
 			{
+				path: 'userScore',
+				component: UserScore
+			},
+			{
 				path: 'examList',
 				component: ExamList
 			},
@@ -118,6 +124,14 @@ const routes = [{
 			{
 				path: 'practiceExam',
 				component: PracticeExam
+			},
+			{
+				path: 'chapterPractice',
+				component: ChapterPractice
+			},
+			{
+				path: 'practiceExam/:examRecordId',
+				component: OnlineExam
 			},
 			{
 				path: 'exam/:examId',

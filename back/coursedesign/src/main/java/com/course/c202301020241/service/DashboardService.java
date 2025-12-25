@@ -36,4 +36,59 @@ public interface DashboardService {
      * @return 最近操作记录列表
      */
     Map<String, Object> getRecentActivities();
+
+    /**
+     * 获取成绩分布数据
+     * @return 每个考试名称的成绩分布数据
+     */
+    Map<String, Object> getScoreDistribution();
+
+    /**
+     * 获取用户个人统计数据
+     * @param userId 用户ID
+     * @return 包含考试次数、练习次数、错题数量、收藏数量的Map
+     */
+    Map<String, Object> getUserStatistics(Integer userId);
+
+    /**
+     * 获取用户成绩统计（用于成绩统计图）
+     * @param userId 用户ID
+     * @return 包含考试名称、分数、考试类型的Map
+     */
+    Map<String, Object> getUserScoreStatistics(Integer userId);
+
+    /**
+     * 获取用户学习时长统计
+     * @param userId 用户ID
+     * @return 包含每日学习时长的Map
+     */
+    Map<String, Object> getUserStudyTime(Integer userId);
+
+    /**
+     * 获取用户错题统计（按学科）
+     * @param userId 用户ID
+     * @return 包含各学科错题数量的Map
+     */
+    Map<String, Object> getUserWrongQuestions(Integer userId);
+
+    /**
+     * 获取用户最近考试记录
+     * @param userId 用户ID
+     * @return 包含最近考试记录的Map
+     */
+    Map<String, Object> getUserRecentExams(Integer userId);
+
+    /**
+     * 获取用户已做题目的数量统计
+     * @param userId 用户ID
+     * @return 包含已做题目总数等数据的Map
+     */
+    Map<String, Object> getUserQuestionsAnswered(Integer userId);
+
+    /**
+     * 获取用户每日活跃数据（用于热力图）
+     * @param userId 用户ID
+     * @return 包含日期和活跃度数据的Map
+     */
+    Map<String, Object> getUserDailyActivity(Integer userId);
 }

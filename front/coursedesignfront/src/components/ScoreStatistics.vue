@@ -178,8 +178,10 @@
 				score.username = ''
 			}
 
-			// 添加考试名称
-			if (score.examArrangementId && examCache.value.has(score.examArrangementId)) {
+			// 添加考试名称 - 优先使用后端返回的examArrangement数据
+			if (score.examArrangement && score.examArrangement.name) {
+				score.examName = score.examArrangement.name
+			} else if (score.examArrangementId && examCache.value.has(score.examArrangementId)) {
 				const exam = examCache.value.get(score.examArrangementId)
 				score.examName = exam.name || ''
 			} else {

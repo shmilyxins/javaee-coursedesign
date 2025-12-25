@@ -283,7 +283,9 @@ const fetchExamList = () => {
     params: params
   }).then(res => {
     if (res.data.code === 0 && res.data.data) {
-      examList.value = res.data.data.list || []
+      let list = res.data.data.list || []
+      // 应用排序
+      examList.value = sortExamList(list)
       pagination.value.total = res.data.data.total || 0
     } else {
       ElMessage.error('获取考试列表失败: ' + res.data.msg)
@@ -360,7 +362,7 @@ const handleSearch = () => {
         })
       }
 
-      examList.value = filteredList
+      examList.value = sortExamList(filteredList)
       pagination.value.total = filteredList.length
     } else {
       ElMessage.error('搜索考试失败: ' + res.data.msg)
@@ -680,6 +682,64 @@ const formatDateTime = (dateTime) => {
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit'
+  })
+}
+
+// 获取操作类型优先级（用于排序）
+const getOperationPriority = (exam) => {
+  // 检查是否已完成
+  if (isExamCompleted(exam)) {
+    return 1 // 查看详情
+  }
+
+  // 检查当前状态
+  const status = getExamStatusByTime(exam)
+  if (status === 1) {
+    return 0 // 进入考试 - 最高优先级
+  } else if (status === 0) {
+    return 2 // 未开始
+  } else {
+    return 3 // 已结束
+  }
+}
+
+// 获取状态优先级（用于排序）
+const getStatusPriority = (status) => {
+  // 进行中 > 未开始 > 已结束
+  switch (status) {
+    case 1: return 0 // 进行中 - 最高优先级
+    case 0: return 1 // 未开始 - 次优先级
+    case 2: return 2 // 已结束 - 最低优先级
+    default: return 3
+  }
+}
+
+// 考试列表排序函数
+const sortExamList = (list) => {
+  return [...list].sort((a, b) => {
+    // 第一优先级：按考试状态排序
+    const statusA = getExamStatusByTime(a)
+    const statusB = getExamStatusByTime(b)
+    const statusPriorityA = getStatusPriority(statusA)
+    const statusPriorityB = getStatusPriority(statusB)
+
+    if (statusPriorityA !== statusPriorityB) {
+      return statusPriorityA - statusPriorityB
+    }
+
+    // 第二优先级：按操作类型排序
+    const operationPriorityA = getOperationPriority(a)
+    const operationPriorityB = getOperationPriority(b)
+
+    if (operationPriorityA !== operationPriorityB) {
+      return operationPriorityA - operationPriorityB
+    }
+
+    // 第三优先级：按开始时间排序（晚的排前面，降序）
+    const timeA = a.startTime ? new Date(a.startTime).getTime() : 0
+    const timeB = b.startTime ? new Date(b.startTime).getTime() : 0
+
+    return timeB - timeA // 降序，晚的排前面
   })
 }
 </script>

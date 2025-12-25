@@ -90,7 +90,7 @@
     </select>
     
     <select id="findQuestionsBySubject" parameterType="string" resultMap="questionMap">
-        SELECT 
+        SELECT
             q.id,
             q.content,
             q.type,
@@ -110,7 +110,15 @@
             qi.option_e,
             qi.option_f,
             qi.answer AS qi_answer,
-            qi.analysis
+            qi.analysis,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id
         WHERE q.subject LIKE CONCAT('%', #{subject}, '%')
@@ -235,7 +243,15 @@
             qi.option_e,
             qi.option_f,
             qi.answer AS qi_answer,
-            qi.analysis
+            qi.analysis,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
         FROM question q
         LEFT JOIN question_info qi ON q.id = qi.question_id
         <where>
@@ -256,5 +272,44 @@
             </if>
         </where>
         ORDER BY q.create_time DESC
+    </select>
+
+    <!-- 根据学科和题目类型查找题目 -->
+    <select id="findQuestionsBySubjectAndType" resultMap="questionMap">
+        SELECT
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer AS qi_answer,
+            qi.analysis,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.subject LIKE CONCAT('%', #{subject}, '%')
+        AND q.type = #{type}
+        AND q.status = 1
+        ORDER BY RAND()
     </select>
 </mapper>

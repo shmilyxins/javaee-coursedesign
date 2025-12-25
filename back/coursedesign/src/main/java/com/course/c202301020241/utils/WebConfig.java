@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 /**
@@ -55,6 +56,16 @@ public class WebConfig implements WebMvcConfigurer {
                     "/registercommit",
                     "/registeruser",
 
+                    // 用户仪表板相关（通过userId参数访问）
+                    "/dashboard/**",
+
+                    // 用户成绩查询（通过userId参数访问）
+                    "/score/getUserScores",
+                    "/score/getAllScores",
+
+                    // 章节练习题目获取（通过userId参数访问）
+                    "/getQuestionsByCondition",
+
                     // 公开访问接口
                     "/home/**",
                     "/public/**",
@@ -101,5 +112,21 @@ public class WebConfig implements WebMvcConfigurer {
                 .allowCredentials(true)
                 // 预检请求的缓存时间（秒）
                 .maxAge(3600);
+    }
+
+    /**
+     * 配置静态资源映射
+     * 将 /upload/** URL 映射到本地文件系统 d:/upload/ 目录
+     * 用于显示用户上传的头像等文件
+     */
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        // 映头像文件路径
+        registry.addResourceHandler("/upload/**")
+                .addResourceLocations("file:d:/upload/");
+
+        // 可以继续添加其他静态资源映射
+        // registry.addResourceHandler("/images/**")
+        //         .addResourceLocations("file:d:/images/");
     }
 }

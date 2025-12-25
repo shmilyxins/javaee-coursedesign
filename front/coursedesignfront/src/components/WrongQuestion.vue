@@ -163,11 +163,19 @@
           </template>
         </el-table-column>
 
-        <el-table-column label="操作" width="300" align="center" fixed="right">
+        <el-table-column label="操作" width="330" align="center" fixed="right">
           <template #default="scope">
             <div class="action-buttons">
               <el-button size="small" @click="viewQuestionDetail(scope.row)">
-                查看详情
+                详情
+              </el-button>
+              <el-button
+                size="small"
+                :type="scope.row.favorited ? 'warning' : 'default'"
+                :icon="Star"
+                @click="toggleFavorite(scope.row)"
+              >
+                {{ scope.row.favorited ? '已收藏' : '收藏' }}
               </el-button>
               <el-button
                 v-if="scope.row.status === 1"
@@ -316,10 +324,10 @@
           />
           <div class="note-actions">
             <el-button type="primary" @click="saveNote">
-              <i class="el-icon-check"></i> 保存笔记
+              保存笔记
             </el-button>
             <el-button @click="startPracticeWithThisQuestion">
-              <i class="el-icon-edit"></i> 针对性练习
+              针对性练习
             </el-button>
           </div>
         </div>
@@ -327,6 +335,13 @@
 
       <template #footer>
         <el-button @click="questionDialog.visible = false">关闭</el-button>
+        <el-button
+          :type="questionDialog.currentQuestion?.favorited ? 'warning' : 'default'"
+          :icon="Star"
+          @click="toggleFavorite(questionDialog.currentQuestion)"
+        >
+          {{ questionDialog.currentQuestion?.favorited ? '取消收藏' : '收藏题目' }}
+        </el-button>
         <el-button type="primary" @click="startPracticeWithThisQuestion">
           开始练习此题
         </el-button>
@@ -340,6 +355,7 @@ import { ref, onMounted, computed } from 'vue'
 import { useRouter } from 'vue-router'
 import request from '../api/request.js'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import { Star } from '@element-plus/icons-vue'
 
 const router = useRouter()
 
@@ -385,19 +401,21 @@ onMounted(() => {
 })
 
 // 获取错题列表
-const fetchWrongQuestions = () => {
+const fetchWrongQuestions = async () => {
   loading.value = true
   const userId = localStorage.getItem('userId') || 1
 
-  request({
-    method: 'get',
-    url: 'http://127.0.0.1:8080/wrongQuestion/getWrongQuestionsByUserId',
-    params: {
-      userId: userId,
-      pageNum: 1,
-      pageSize: 1000 // 获取所有数据，使用前端分页
-    }
-  }).then(res => {
+  try {
+    const res = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/wrongQuestion/getWrongQuestionsByUserId',
+      params: {
+        userId: userId,
+        pageNum: 1,
+        pageSize: 1000 // 获取所有数据，使用前端分页
+      }
+    })
+
     if (res.data.code === 0 && res.data.data) {
       wrongQuestions.value = res.data.data.list || []
       filteredQuestions.value = [...wrongQuestions.value]
@@ -411,15 +429,98 @@ const fetchWrongQuestions = () => {
         }
       })
       subjects.value = Array.from(subjectSet)
+
+      // 检查每道题的收藏状态
+      await checkFavoriteStatus()
     } else {
       ElMessage.error('获取错题列表失败: ' + res.data.msg)
     }
-  }).catch(err => {
+  } catch (err) {
     console.error('获取错题列表失败:', err)
     ElMessage.error('获取错题列表失败')
-  }).finally(() => {
+  } finally {
     loading.value = false
-  })
+  }
+}
+
+// 检查收藏状态
+const checkFavoriteStatus = async () => {
+  const userId = localStorage.getItem('userId') || 1
+
+  for (const item of wrongQuestions.value) {
+    try {
+      const res = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/checkFavorited',
+        params: {
+          userId: userId,
+          questionId: item.questionId
+        }
+      })
+
+      if (res.data.code === 0 && res.data.data) {
+        item.favorited = res.data.data.favorited || false
+      } else {
+        item.favorited = false
+      }
+    } catch (err) {
+      item.favorited = false
+    }
+  }
+
+  // 同步更新filteredQuestions
+  filteredQuestions.value = [...wrongQuestions.value]
+}
+
+// 切换收藏状态
+const toggleFavorite = async (row) => {
+  const userId = localStorage.getItem('userId') || 1
+
+  if (row.favorited) {
+    // 取消收藏
+    try {
+      const res = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/cancelFavorite',
+        params: {
+          userId: userId,
+          questionId: row.questionId
+        }
+      })
+
+      if (res.data.code === 0) {
+        row.favorited = false
+        ElMessage.success('已取消收藏')
+      } else {
+        ElMessage.error('取消收藏失败: ' + res.data.msg)
+      }
+    } catch (err) {
+      ElMessage.error('取消收藏失败')
+    }
+  } else {
+    // 添加收藏
+    try {
+      const res = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/addFavoriteQuestion',
+        params: {
+          userId: userId,
+          questionId: row.questionId,
+          category: row.question?.subject || '',
+          note: '来自错题本'
+        }
+      })
+
+      if (res.data.code === 0) {
+        row.favorited = true
+        ElMessage.success('收藏成功')
+      } else {
+        ElMessage.error('收藏失败: ' + res.data.msg)
+      }
+    } catch (err) {
+      ElMessage.error('收藏失败')
+    }
+  }
 }
 
 // 获取统计信息
@@ -442,7 +543,7 @@ const fetchStatistics = () => {
 }
 
 // 筛选题目
-const handleFilter = () => {
+const handleFilter = async () => {
   loading.value = true
   const userId = localStorage.getItem('userId') || 1
   let url = 'http://127.0.0.1:8080/wrongQuestion/getWrongQuestionsByUserId'
@@ -458,11 +559,13 @@ const handleFilter = () => {
     params.subject = filterForm.value.subject
   }
 
-  request({
-    method: 'get',
-    url: url,
-    params: params
-  }).then(res => {
+  try {
+    const res = await request({
+      method: 'get',
+      url: url,
+      params: params
+    })
+
     if (res.data.code === 0 && res.data.data) {
       let questions = res.data.data.list || []
 
@@ -477,14 +580,36 @@ const handleFilter = () => {
         return matchSubject && matchDifficulty && matchStatus
       })
 
+      // 检查收藏状态
+      for (const item of filteredQuestions.value) {
+        try {
+          const favRes = await request({
+            method: 'get',
+            url: 'http://127.0.0.1:8080/favoriteQuestion/checkFavorited',
+            params: {
+              userId: userId,
+              questionId: item.questionId
+            }
+          })
+
+          if (favRes.data.code === 0 && favRes.data.data) {
+            item.favorited = favRes.data.data.favorited || false
+          } else {
+            item.favorited = false
+          }
+        } catch (err) {
+          item.favorited = false
+        }
+      }
+
       pagination.value.total = filteredQuestions.value.length
       pagination.value.pageNum = 1
     }
-  }).catch(err => {
+  } catch (err) {
     ElMessage.error('筛选错题失败')
-  }).finally(() => {
+  } finally {
     loading.value = false
-  })
+  }
 }
 
 // 重置筛选
@@ -517,8 +642,28 @@ const handleSelectionChange = (selection) => {
 }
 
 // 查看题目详情
-const viewQuestionDetail = (row) => {
+const viewQuestionDetail = async (row) => {
   questionDialog.value.currentQuestion = row
+
+  // 检查收藏状态
+  const userId = localStorage.getItem('userId') || 1
+  try {
+    const res = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/favoriteQuestion/checkFavorited',
+      params: {
+        userId: userId,
+        questionId: row.questionId
+      }
+    })
+
+    if (res.data.code === 0 && res.data.data) {
+      row.favorited = res.data.data.favorited || false
+    }
+  } catch (err) {
+    row.favorited = false
+  }
+
   questionDialog.value.visible = true
 }
 

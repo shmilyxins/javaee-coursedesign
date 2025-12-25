@@ -4,14 +4,14 @@
       <div class="header-content">
         <h1 class="result-title">考试成绩</h1>
         <div class="exam-basic-info">
-          <h2>{{ resultData.examRecord?.paperName || '考试' }}</h2>
+          <h2>{{ examName }}</h2>
           <p class="exam-time">提交时间：{{ formatDateTime(resultData.examRecord?.endTime) }}</p>
         </div>
       </div>
       <div class="header-actions">
         <el-button @click="goBack" size="large">
           <i class="el-icon-back"></i>
-          返回考试列表
+          返回
         </el-button>
         <el-button type="primary" @click="viewDetailedReport" size="large">
           <i class="el-icon-document"></i>
@@ -140,6 +140,18 @@
               <span class="question-index">题目 {{ question.originalIndex + 1 }}</span>
               <el-tag type="success" size="small">正确</el-tag>
               <span class="question-score">+{{ question.score }}分</span>
+              <el-button
+                @click.stop="toggleFavorite(question.id)"
+                :type="favoriteQuestions[question.id] ? 'warning' : 'info'"
+                size="small"
+                text
+                class="favorite-btn"
+              >
+                <el-icon class="favorite-icon">
+                  <component :is="favoriteQuestions[question.id] ? StarFilled : Star" />
+                </el-icon>
+                {{ favoriteQuestions[question.id] ? '已收藏' : '收藏' }}
+              </el-button>
             </div>
             <div class="question-content">
               <div class="question-text" v-html="question.content"></div>
@@ -168,6 +180,18 @@
               <span class="question-index">题目 {{ question.originalIndex + 1 }}</span>
               <el-tag type="danger" size="small">错误</el-tag>
               <span class="question-score">0分 ({{ question.score }}分)</span>
+              <el-button
+                @click.stop="toggleFavorite(question.id)"
+                :type="favoriteQuestions[question.id] ? 'warning' : 'info'"
+                size="small"
+                text
+                class="favorite-btn"
+              >
+                <el-icon class="favorite-icon">
+                  <component :is="favoriteQuestions[question.id] ? StarFilled : Star" />
+                </el-icon>
+                {{ favoriteQuestions[question.id] ? '已收藏' : '收藏' }}
+              </el-button>
             </div>
             <div class="question-content">
               <div class="question-text" v-html="question.content"></div>
@@ -285,6 +309,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElLoading } from 'element-plus'
+import { StarFilled, Star } from '@element-plus/icons-vue'
 import request from '../api/request.js'
 
 // 路由
@@ -303,6 +328,7 @@ const activeTab = ref('overview')
 const questionDetailVisible = ref(false)
 const currentQuestion = ref(null)
 const currentQuestionIndex = ref(0)
+const favoriteQuestions = ref({}) // Track favorite status for each question: { questionId: boolean }
 
 // 计算属性
 const scorePercentage = computed(() => {
@@ -334,15 +360,35 @@ const accuracyPercentage = computed(() => {
   return Math.round((correctCount.value / total) * 100)
 })
 
+const examName = computed(() => {
+  // 如果有考试安排名称，优先显示考试安排名称
+  if (resultData.value.examArrangement && resultData.value.examArrangement.name) {
+    return resultData.value.examArrangement.name
+  }
+  // 否则显示试卷名称
+  return resultData.value.examRecord?.paperName || '考试'
+})
+
 const examDuration = computed(() => {
+  // 优先使用 timeUsed 字段（后端已计算好的秒数）
+  const timeUsed = resultData.value.examRecord?.timeUsed
+  if (timeUsed !== undefined && timeUsed !== null) {
+    const minutes = Math.floor(timeUsed / 60)
+    const seconds = timeUsed % 60
+    return `${minutes}分${seconds}秒`
+  }
+
+  // 备用方案：从 startTime 和 endTime 计算
   const startTime = resultData.value.examRecord?.startTime
   const endTime = resultData.value.examRecord?.endTime
 
   if (startTime && endTime) {
     const start = new Date(startTime)
     const end = new Date(endTime)
-    const duration = Math.round((end - start) / 1000 / 60) // 分钟
-    return `${Math.floor(duration / 60)}小时${duration % 60}分钟`
+    const duration = Math.round((end - start) / 1000) // 秒
+    const minutes = Math.floor(duration / 60)
+    const seconds = duration % 60
+    return `${minutes}分${seconds}秒`
   }
 
   return '未知'
@@ -398,6 +444,7 @@ const loadExamResult = async () => {
       // 处理数据
       resultData.value = {
         examRecord: data.examRecord,
+        examArrangement: data.examArrangement, // 保存考试安排信息
         totalScore: data.totalScore,
         passStatus: data.passStatus
       }
@@ -406,6 +453,9 @@ const loadExamResult = async () => {
         ...question,
         isCorrect: question.isCorrect
       }))
+
+      // 检查所有题目的收藏状态
+      checkAllFavoriteStatus()
 
     } else {
       ElMessage.error('获取考试结果失败：' + res.data.msg)
@@ -417,6 +467,95 @@ const loadExamResult = async () => {
     console.error('加载考试结果失败:', error)
     ElMessage.error('加载考试结果失败')
     router.push('/user/examList')
+  }
+}
+
+// 检查所有题目的收藏状态
+const checkAllFavoriteStatus = async () => {
+  const userId = localStorage.getItem('userId')
+  if (!userId || questionResults.value.length === 0) return
+
+  try {
+    // 批量检查每个题目的收藏状态
+    const promises = questionResults.value.map(async (question) => {
+      if (!question.id) return
+
+      try {
+        const response = await request({
+          method: 'get',
+          url: 'http://127.0.0.1:8080/favoriteQuestion/checkFavorited',
+          params: {
+            userId: parseInt(userId),
+            questionId: question.id
+          }
+        })
+
+        if (response.data?.code === 0 && response.data?.data) {
+          favoriteQuestions.value[question.id] = response.data.data.favorited || false
+        }
+      } catch (error) {
+        console.error(`检查题目 ${question.id} 收藏状态失败:`, error)
+      }
+    })
+
+    await Promise.all(promises)
+  } catch (error) {
+    console.error('批量检查收藏状态失败:', error)
+  }
+}
+
+// 切换收藏状态
+const toggleFavorite = async (questionId) => {
+  const userId = localStorage.getItem('userId')
+  if (!userId) {
+    ElMessage.error('请先登录')
+    return
+  }
+
+  try {
+    const currentStatus = favoriteQuestions.value[questionId] || false
+
+    if (currentStatus) {
+      // 取消收藏
+      const response = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/cancelFavorite',
+        params: {
+          userId: parseInt(userId),
+          questionId: questionId
+        }
+      })
+
+      if (response.data?.code === 0) {
+        favoriteQuestions.value[questionId] = false
+        ElMessage.success('已取消收藏')
+      } else {
+        ElMessage.error('取消收藏失败: ' + (response.data?.msg || '未知错误'))
+      }
+    } else {
+      // 添加收藏
+      const question = questionResults.value.find(q => q.id === questionId)
+      const response = await request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/favoriteQuestion/addFavoriteQuestion',
+        params: {
+          userId: parseInt(userId),
+          questionId: questionId,
+          category: question?.subject || '',
+          note: ''
+        }
+      })
+
+      if (response.data?.code === 0) {
+        favoriteQuestions.value[questionId] = true
+        ElMessage.success('已添加到收藏')
+      } else {
+        ElMessage.error('添加收藏失败: ' + (response.data?.msg || '未知错误'))
+      }
+    }
+  } catch (error) {
+    console.error('操作收藏失败:', error)
+    ElMessage.error('操作失败，请稍后重试')
   }
 }
 
@@ -497,7 +636,15 @@ const viewDetailedReport = () => {
 }
 
 const goBack = () => {
-  router.push('/user/examList')
+  const examType = resultData.value.examRecord?.examType
+
+  if (examType === 2) {
+    // 模拟考试，返回到模拟练习页面
+    router.push('/user/practiceExam')
+  } else {
+    // 正式考试，返回到考试列表
+    router.push('/user/examList')
+  }
 }
 </script>
 
@@ -775,6 +922,22 @@ const goBack = () => {
 .question-score {
   margin-left: auto;
   font-weight: 600;
+}
+
+.favorite-btn {
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.3s ease;
+}
+
+.favorite-btn:hover {
+  transform: scale(1.05);
+}
+
+.favorite-icon {
+  font-size: 16px;
 }
 
 .question-text {

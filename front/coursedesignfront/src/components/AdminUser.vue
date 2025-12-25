@@ -104,6 +104,9 @@
 					<span class="selected-count">已选择 {{ multipleSelection.length }} 个用户</span>
 				</div>
 				<div class="batch-buttons">
+					<el-button type="warning" @click="batchResetPassword" size="small" class="batch-btn">
+						<el-icon><Lock /></el-icon> 批量重置密码
+					</el-button>
 					<el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
 						<el-icon><Delete /></el-icon> 批量删除
 					</el-button>
@@ -231,6 +234,40 @@
 				</template>
 			</el-dialog>
 
+			<!-- 重置密码对话框 -->
+			<el-dialog
+				v-model="resetPasswordDialogVisible"
+				title="重置密码"
+				width="450px"
+				:destroy-on-close="true"
+			>
+				<el-alert
+					title="重置密码"
+					type="warning"
+					:closable="false"
+					style="margin-bottom: 20px"
+				>
+					<p>确定要重置用户 <strong>{{ resetPasswordForm.username }}</strong> 的密码吗？</p>
+					<p style="margin-top: 8px; font-size: 12px; color: #666;">默认密码格式：用户名+123456</p>
+				</el-alert>
+				<el-form :model="resetPasswordForm" label-width="100px">
+					<el-form-item label="新密码">
+						<el-input
+							v-model="resetPasswordForm.newPassword"
+							placeholder="默认密码为：用户名+123456"
+							show-password
+							maxlength="20"
+						/>
+					</el-form-item>
+				</el-form>
+				<template #footer>
+					<div class="dialog-footer">
+						<el-button @click="resetPasswordDialogVisible = false">取消</el-button>
+						<el-button type="primary" @click="confirmResetPassword">确定重置</el-button>
+					</div>
+				</template>
+			</el-dialog>
+
 			<el-dialog 
 				v-model="dialogVisible" 
 				title="编辑或增加用户" 
@@ -245,8 +282,9 @@
 					<el-form-item label="用户名" :rules="[{ required: true, message: '请输入用户名', trigger: 'blur' }]">
 						<el-input v-model="form.username" />
 					</el-form-item>
-					<el-form-item label="密码" :rules="[{ required: isAdd, message: '请输入密码', trigger: 'blur' }]">
-						<el-input v-model="form.password" type="password" />
+					<el-form-item label="密码" v-if="isAdd">
+						<el-input v-model="generatedPassword" readonly disabled />
+						<div class="password-tip">初始密码自动生成为：用户名+123456</div>
 					</el-form-item>
 					<el-form-item label="邮箱">
 						<el-input v-model="form.email" />
@@ -451,7 +489,7 @@
 					</template>
 				</el-table-column>
 				<!-- 优化后的操作栏 -->
-				<el-table-column label="操作" align="center" width="320" fixed="right">
+				<el-table-column label="操作" align="center" width="420" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
 							<el-button
@@ -467,6 +505,14 @@
 								class="edit-btn"
 							>
 								<el-icon><Edit /></el-icon> 编辑
+							</el-button>
+							<el-button
+								size="small"
+								type="warning"
+								@click="resetPassword(scope.row)"
+								class="reset-btn"
+							>
+								<el-icon><Lock /></el-icon> 重置密码
 							</el-button>
 							<el-button
 								size="small"
@@ -499,7 +545,8 @@
 	import {
 		ref,
 		onMounted,
-		reactive
+		reactive,
+		computed
 	} from 'vue'
 	import request from '../api/request.js'
 	import * as XLSX from 'xlsx'
@@ -520,7 +567,8 @@
 		Download,
 		Upload,
 		ArrowDown,
-		Document
+		Document,
+		Lock
 	} from '@element-plus/icons-vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	
@@ -605,6 +653,14 @@
 	})
 	const isAdd = ref(false)
 
+	// 计算属性：自动生成密码提示
+	const generatedPassword = computed(() => {
+		if (isAdd.value && form.username) {
+			return form.username + '123456'
+		}
+		return ''
+	})
+
 	// 详情弹窗相关
 	const detailDialogVisible = ref(false)
 	const selectedUser = ref(null)
@@ -614,6 +670,14 @@
 	const multipleSelection = ref([])
 	const batchStatusDialogVisible = ref(false)
 	const selectedStatus = ref('启用')
+
+	// 重置密码相关
+	const resetPasswordDialogVisible = ref(false)
+	const resetPasswordForm = reactive({
+		userId: null,
+		username: '',
+		newPassword: '123456'
+	})
 
 	// 导入/导出相关
 	const importDialogVisible = ref(false)
@@ -923,19 +987,15 @@
 			return
 		}
 
-		if (isAdd.value && !form.password) {
-			ElMessage.warning('请输入密码')
-			return
-		}
-
 		if (isAdd.value) {
-			// 新增用户
+			// 新增用户（无需密码验证，后端自动生成）
 			request({
 				method: 'get',
 				url: 'http://127.0.0.1:8080/registerCommit',
 				params: form
 			}).then(res => {
-				ElMessage.success('添加成功')
+				const generatedPwd = res.data.data?.generatedPassword || (form.username + '123456')
+				ElMessage.success(`添加成功，初始密码：${generatedPwd}`)
 				dialogVisible.value = false
 				getData()
 			}).catch(err => {
@@ -1186,6 +1246,80 @@
 			// 用户取消删除
 		})
 	}
+
+	// 重置单个用户密码
+	function resetPassword(user) {
+		resetPasswordForm.userId = user.id
+		resetPasswordForm.username = user.username
+		resetPasswordForm.newPassword = user.username + '123456'
+		resetPasswordDialogVisible.value = true
+	}
+
+	// 确认重置密码
+	function confirmResetPassword() {
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/user/resetPassword',
+			params: {
+				id: resetPasswordForm.userId,
+				newPassword: resetPasswordForm.newPassword
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				ElMessage.success(res.data.msg || '重置密码成功')
+				resetPasswordDialogVisible.value = false
+			} else {
+				ElMessage.error(res.data.msg || '重置密码失败')
+			}
+		}).catch(err => {
+			ElMessage.error('重置密码失败')
+			console.error(err)
+		})
+	}
+
+	// 批量重置密码
+	function batchResetPassword() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择用户')
+			return
+		}
+
+		ElMessageBox.confirm(
+			`确定要将选中的 ${multipleSelection.value.length} 个用户的密码重置为"用户名+123456"格式吗？`,
+			'批量重置密码',
+			{
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				type: 'warning'
+			}
+		).then(() => {
+			// 为每个用户生成不同的密码（用户名+123456）
+			const resetPromises = multipleSelection.value.map(user => {
+				const newPassword = user.username + '123456'
+				return request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/user/resetPassword',
+					params: {
+						id: user.id,
+						newPassword: newPassword
+					}
+				})
+			})
+
+			Promise.all(resetPromises)
+				.then(() => {
+					ElMessage.success(`成功重置 ${multipleSelection.value.length} 个用户的密码为"用户名+123456"格式`)
+					clearSelection()
+					getData()
+				})
+				.catch(err => {
+					ElMessage.error('批量重置密码失败')
+					console.error(err)
+				})
+		}).catch(() => {
+			// 用户取消操作
+		})
+	}
 </script>
 
 <style scoped>
@@ -1275,6 +1409,13 @@
 
 .user-form {
   margin-top: 15px;
+}
+
+.password-tip {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #909399;
+  line-height: 1.5;
 }
 
 .gender-group {

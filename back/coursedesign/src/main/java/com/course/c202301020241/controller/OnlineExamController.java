@@ -361,9 +361,17 @@ public class OnlineExamController {
 
             Map<String, Object> result = new HashMap<>();
             result.put("examRecord", examRecord);
-            // 注意：不再返回paper对象，因为计算逻辑已经改变
+            result.put("paper", paper); // 返回试卷对象，用于显示试卷信息
             result.put("questions", questions);
             result.put("userAnswers", userAnswers);
+
+            // 如果是正式考试（有考试安排），也返回考试安排信息
+            if (examRecord.getExamArrangementId() != null) {
+                ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                if (examArrangement != null) {
+                    result.put("examArrangement", examArrangement);
+                }
+            }
 
             // 计算剩余时间（基于考试安排的结束时间）
             try {
@@ -494,7 +502,13 @@ public class OnlineExamController {
 
                 // 计算并返回考试总时长（从考试开始时间到结束时间）
                 double totalExamDuration = 0;
-                if (examRecord.getExamArrangementId() != null) {
+
+                // 对于模拟考试（examArrangementId为null）或没有考试安排的情况，直接使用考试记录的时长
+                if (examRecord.getTotalTime() != null) {
+                    totalExamDuration = examRecord.getTotalTime();
+                    System.out.println("考试总时长（基于考试记录）: " + totalExamDuration + " 分钟");
+                } else if (examRecord.getExamArrangementId() != null) {
+                    // 正式考试：使用考试安排的开始和结束时间计算
                     ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
                     if (examArrangement != null && examArrangement.getStartTime() != null && examArrangement.getEndTime() != null) {
                         long startMillis = examArrangement.getStartTime().getTime();
@@ -502,12 +516,6 @@ public class OnlineExamController {
                         totalExamDuration = (endMillis - startMillis) / (60 * 1000.0);
                         System.out.println("考试总时长（基于考试安排）: " + totalExamDuration + " 分钟");
                     }
-                }
-
-                // 备用方案：使用考试记录的时长
-                if (totalExamDuration == 0 && examRecord.getTotalTime() != null) {
-                    totalExamDuration = examRecord.getTotalTime();
-                    System.out.println("考试总时长（基于考试记录）: " + totalExamDuration + " 分钟");
                 }
 
                 result.put("totalExamDuration", totalExamDuration);
@@ -629,6 +637,48 @@ public class OnlineExamController {
                 System.out.println("更新已有答案，existingAnswer ID: " + existingAnswer.getId());
                 existingAnswer.setUserAnswer(answer);
                 existingAnswer.setUpdateTime(new Date());
+
+                // 获取题目信息，更新正确答案、题目分值等
+                Question question = questionService.findQuestionById(questionId);
+                if (question != null) {
+                    String correctAnswer = question.getAnswer();
+                    existingAnswer.setCorrectAnswer(correctAnswer);
+                    existingAnswer.setQuestionScore(question.getScore());
+
+                    // 判断答案是否正确
+                    if (answer != null && correctAnswer != null) {
+                        boolean isCorrect = false;
+                        Integer questionType = question.getType();
+
+                        if (questionType != null) {
+                            switch (questionType) {
+                                case 1: // 单选题
+                                case 3: // 判断题
+                                    isCorrect = correctAnswer.trim().equals(answer.trim());
+                                    break;
+                                case 2: // 多选题
+                                    isCorrect = compareMultiChoiceAnswers(correctAnswer, answer);
+                                    break;
+                                default:
+                                    isCorrect = correctAnswer.trim().equals(answer.trim());
+                                    break;
+                            }
+                        }
+
+                        existingAnswer.setIsCorrect(isCorrect ? 1 : 0);
+
+                        // 设置得分
+                        if (isCorrect && question.getScore() != null) {
+                            existingAnswer.setScore(question.getScore());
+                        } else {
+                            existingAnswer.setScore(0);
+                        }
+                    } else {
+                        existingAnswer.setIsCorrect(0);
+                        existingAnswer.setScore(0);
+                    }
+                }
+
                 int updateResult = userAnswerService.updateUserAnswer(existingAnswer);
                 System.out.println("更新结果: " + updateResult);
             } else {
@@ -640,6 +690,48 @@ public class OnlineExamController {
                 userAnswer.setUserAnswer(answer);
                 userAnswer.setCreateTime(new Date());
                 userAnswer.setUpdateTime(new Date());
+
+                // 获取题目信息，设置正确答案、题目分值等
+                Question question = questionService.findQuestionById(questionId);
+                if (question != null) {
+                    String correctAnswer = question.getAnswer();
+                    userAnswer.setCorrectAnswer(correctAnswer);
+                    userAnswer.setQuestionScore(question.getScore());
+
+                    // 判断答案是否正确
+                    if (answer != null && correctAnswer != null) {
+                        boolean isCorrect = false;
+                        Integer questionType = question.getType();
+
+                        if (questionType != null) {
+                            switch (questionType) {
+                                case 1: // 单选题
+                                case 3: // 判断题
+                                    isCorrect = correctAnswer.trim().equals(answer.trim());
+                                    break;
+                                case 2: // 多选题
+                                    isCorrect = compareMultiChoiceAnswers(correctAnswer, answer);
+                                    break;
+                                default:
+                                    isCorrect = correctAnswer.trim().equals(answer.trim());
+                                    break;
+                            }
+                        }
+
+                        userAnswer.setIsCorrect(isCorrect ? 1 : 0);
+
+                        // 设置得分
+                        if (isCorrect && question.getScore() != null) {
+                            userAnswer.setScore(question.getScore());
+                        } else {
+                            userAnswer.setScore(0);
+                        }
+                    } else {
+                        userAnswer.setIsCorrect(0);
+                        userAnswer.setScore(0);
+                    }
+                }
+
                 int addResult = userAnswerService.addUserAnswer(userAnswer);
                 System.out.println("添加结果: " + addResult);
             }
@@ -787,44 +879,78 @@ public class OnlineExamController {
             System.out.println("更新考试记录 - 用时: " + timeUsedSeconds + "秒, 题目数: " + questionCount + ", 正确数: " + correctCount);
             examRecordService.updateExamRecord(examRecord);
 
-            // 保存成绩到 Score 表
-            if (examRecord.getExamArrangementId() != null) {
-                try {
-                    // 检查是否已存在成绩记录
-                    com.course.c202301020241.model.Score existingScore =
-                        scoreService.findScoreByUserIdAndExamArrangementId(userId, examRecord.getExamArrangementId());
+            // 如果是模拟考试（examType == 2），将试卷状态从草稿转为正式
+            if (examRecord.getExamType() != null && examRecord.getExamType() == 2) {
+                Paper paper = paperService.findPaperById(examRecord.getPaperId());
+                if (paper != null && paper.getStatus() != null && paper.getStatus() == 0) {
+                    paper.setStatus(1); // 转为正式状态
+                    paper.setUpdateTime(new Date());
+                    int updateResult = paperService.updatePaper(paper);
+                    if (updateResult > 0) {
+                        System.out.println("模拟考试提交后，试卷状态已从草稿转为正式，试卷ID: " + paper.getId());
+                    }
+                }
+            }
 
-                    if (existingScore == null) {
-                        // 创建新成绩记录
-                        com.course.c202301020241.model.Score score = new com.course.c202301020241.model.Score();
-                        score.setUserId(userId);
-                        score.setExamArrangementId(examRecord.getExamArrangementId());
-                        score.setScore((double) totalScore);
-                        score.setStatus(1); // 已发布
+            // 保存成绩到 Score 表（包括正式考试和模拟考试）
+            try {
+                com.course.c202301020241.model.Score existingScore = null;
 
-                        boolean addResult = scoreService.addScore(score);
-                        if (addResult) {
-                            System.out.println("成绩保存成功 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId() + ", 成绩: " + totalScore);
-                        } else {
-                            System.err.println("成绩保存失败 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId());
-                        }
-                    } else {
-                        // 更新已有成绩记录
-                        existingScore.setScore((double) totalScore);
-                        existingScore.setUpdateTime(new Date());
-
-                        boolean updateResult = scoreService.updateScore(existingScore);
-                        if (updateResult) {
-                            System.out.println("成绩更新成功 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId() + ", 成绩: " + totalScore);
-                        } else {
-                            System.err.println("成绩更新失败 - 用户ID: " + userId + ", 考试安排ID: " + examRecord.getExamArrangementId());
+                // 对于正式考试，根据用户ID和考试安排ID查找已有成绩
+                if (examRecord.getExamArrangementId() != null) {
+                    existingScore = scoreService.findScoreByUserIdAndExamArrangementId(userId, examRecord.getExamArrangementId());
+                } else {
+                    // 对于模拟考试，根据用户ID和创建时间查找最近的成绩记录（避免重复添加）
+                    List<com.course.c202301020241.model.Score> userScores = scoreService.findScoresByUserId(userId);
+                    Date recentThreshold = new Date(System.currentTimeMillis() - 5 * 60 * 1000); // 5分钟内
+                    for (com.course.c202301020241.model.Score s : userScores) {
+                        if (s.getExamArrangementId() == null && s.getCreateTime() != null && s.getCreateTime().after(recentThreshold)) {
+                            existingScore = s;
+                            break;
                         }
                     }
-                } catch (Exception e) {
-                    System.err.println("保存成绩时出错: " + e.getMessage());
-                    e.printStackTrace();
-                    // 不影响考试提交，仅记录错误
                 }
+
+                if (existingScore == null) {
+                    // 创建新成绩记录
+                    com.course.c202301020241.model.Score score = new com.course.c202301020241.model.Score();
+                    score.setUserId(userId);
+                    score.setExamArrangementId(examRecord.getExamArrangementId()); // 模拟考试为null
+                    score.setScore((double) totalScore);
+                    score.setStatus(1); // 已发布
+                    score.setCreateTime(new Date());
+                    score.setUpdateTime(new Date());
+
+                    boolean addResult = scoreService.addScore(score);
+                    if (addResult) {
+                        String examInfo = examRecord.getExamArrangementId() != null ?
+                            "考试安排ID: " + examRecord.getExamArrangementId() : "模拟考试";
+                        System.out.println("成绩保存成功 - 用户ID: " + userId + ", " + examInfo + ", 成绩: " + totalScore);
+                    } else {
+                        String examInfo = examRecord.getExamArrangementId() != null ?
+                            "考试安排ID: " + examRecord.getExamArrangementId() : "模拟考试";
+                        System.err.println("成绩保存失败 - 用户ID: " + userId + ", " + examInfo);
+                    }
+                } else {
+                    // 更新已有成绩记录
+                    existingScore.setScore((double) totalScore);
+                    existingScore.setUpdateTime(new Date());
+
+                    boolean updateResult = scoreService.updateScore(existingScore);
+                    if (updateResult) {
+                        String examInfo = examRecord.getExamArrangementId() != null ?
+                            "考试安排ID: " + examRecord.getExamArrangementId() : "模拟考试";
+                        System.out.println("成绩更新成功 - 用户ID: " + userId + ", " + examInfo + ", 成绩: " + totalScore);
+                    } else {
+                        String examInfo = examRecord.getExamArrangementId() != null ?
+                            "考试安排ID: " + examRecord.getExamArrangementId() : "模拟考试";
+                        System.err.println("成绩更新失败 - 用户ID: " + userId + ", " + examInfo);
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("保存成绩时出错: " + e.getMessage());
+                e.printStackTrace();
+                // 不影响考试提交，仅记录错误
             }
 
             Map<String, Object> result = new HashMap<>();
@@ -1228,10 +1354,41 @@ public class OnlineExamController {
                     // 查找是否已有答案记录
                     UserAnswer existingAnswer = userAnswerService.findUserAnswer(examRecordId, questionId);
 
+                    // 获取题目信息
+                    Question question = questionService.findQuestionById(questionId);
+                    String correctAnswer = question != null ? question.getAnswer() : null;
+                    Integer questionScore = question != null ? question.getScore() : null;
+
                     if (existingAnswer != null) {
                         // 更新已有答案
                         existingAnswer.setUserAnswer(answer);
                         existingAnswer.setUpdateTime(new Date());
+
+                        if (question != null) {
+                            existingAnswer.setCorrectAnswer(correctAnswer);
+                            existingAnswer.setQuestionScore(questionScore);
+
+                            // 判断答案是否正确
+                            boolean isCorrect = false;
+                            if (answer != null && correctAnswer != null && question.getType() != null) {
+                                switch (question.getType()) {
+                                    case 1: // 单选题
+                                    case 3: // 判断题
+                                        isCorrect = correctAnswer.trim().equals(answer.trim());
+                                        break;
+                                    case 2: // 多选题
+                                        isCorrect = compareMultiChoiceAnswers(correctAnswer, answer);
+                                        break;
+                                    default:
+                                        isCorrect = correctAnswer.trim().equals(answer.trim());
+                                        break;
+                                }
+                            }
+
+                            existingAnswer.setIsCorrect(isCorrect ? 1 : 0);
+                            existingAnswer.setScore(isCorrect && questionScore != null ? questionScore : 0);
+                        }
+
                         int updateResult = userAnswerService.updateUserAnswer(existingAnswer);
                         if (updateResult > 0) {
                             updatedCount++;
@@ -1244,6 +1401,32 @@ public class OnlineExamController {
                         userAnswer.setUserAnswer(answer);
                         userAnswer.setCreateTime(new Date());
                         userAnswer.setUpdateTime(new Date());
+
+                        if (question != null) {
+                            userAnswer.setCorrectAnswer(correctAnswer);
+                            userAnswer.setQuestionScore(questionScore);
+
+                            // 判断答案是否正确
+                            boolean isCorrect = false;
+                            if (answer != null && correctAnswer != null && question.getType() != null) {
+                                switch (question.getType()) {
+                                    case 1: // 单选题
+                                    case 3: // 判断题
+                                        isCorrect = correctAnswer.trim().equals(answer.trim());
+                                        break;
+                                    case 2: // 多选题
+                                        isCorrect = compareMultiChoiceAnswers(correctAnswer, answer);
+                                        break;
+                                    default:
+                                        isCorrect = correctAnswer.trim().equals(answer.trim());
+                                        break;
+                                }
+                            }
+
+                            userAnswer.setIsCorrect(isCorrect ? 1 : 0);
+                            userAnswer.setScore(isCorrect && questionScore != null ? questionScore : 0);
+                        }
+
                         int addResult = userAnswerService.addUserAnswer(userAnswer);
                         if (addResult > 0) {
                             savedCount++;
@@ -1373,6 +1556,14 @@ public class OnlineExamController {
             result.put("totalScore", examRecord.getUserScore());
             result.put("passStatus", examRecord.getUserScore() >= examRecord.getTotalScore() * 0.6 ? "通过" : "未通过");
             result.put("questions", questionResults);
+
+            // 如果是正式考试（有考试安排），也返回考试安排信息
+            if (examRecord.getExamArrangementId() != null) {
+                ExamArrangement examArrangement = examArrangementService.findExamArrangementWithPaperById(examRecord.getExamArrangementId());
+                if (examArrangement != null) {
+                    result.put("examArrangement", examArrangement);
+                }
+            }
 
             // 统计信息
             int correctCount = 0;
@@ -1573,6 +1764,247 @@ public class OnlineExamController {
         } catch (Exception e) {
             e.printStackTrace();
             return Result.error("获取考试恢复信息失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 开始模拟考试
+     * 用户从PracticeExam页面配置后直接开始考试，无需考试安排
+     */
+    @RequestMapping("startPracticeExam")
+    public Result startPracticeExam(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
+        try {
+            // 从JWT令牌中获取用户信息
+            String token = extractToken(request);
+            if (token == null || token.isEmpty()) {
+                return Result.error("用户未登录");
+            }
+
+            String validationResult = jwtUtils.validateToken(token);
+            if (validationResult != null) {
+                return Result.error("登录已过期，请重新登录: " + validationResult);
+            }
+
+            String username = jwtUtils.getUsernameFromToken(token);
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 解析请求参数
+            String paperName = (String) requestData.get("paperName");
+            Integer totalTime = (Integer) requestData.get("totalTime");
+            Integer totalScore = (Integer) requestData.get("totalScore");
+            Integer difficulty = (Integer) requestData.get("difficulty");
+            @SuppressWarnings("unchecked")
+            List<String> subjects = (List<String>) requestData.get("subjects");
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> questionsData = (List<Map<String, Object>>) requestData.get("questions");
+
+            // 验证必要参数
+            if (paperName == null || paperName.trim().isEmpty()) {
+                paperName = "模拟考试";
+            }
+            if (totalTime == null || totalTime <= 0) {
+                totalTime = 60; // 默认60分钟
+            }
+            if (totalScore == null || totalScore <= 0) {
+                totalScore = 100; // 默认100分
+            }
+            if (difficulty == null) {
+                difficulty = 2; // 默认中等难度
+            }
+            if (subjects == null || subjects.isEmpty()) {
+                return Result.error("请至少选择一个学科");
+            }
+            if (questionsData == null || questionsData.isEmpty()) {
+                return Result.error("请配置题目类型和数量");
+            }
+
+            System.out.println("=== 开始模拟考试 ===");
+            System.out.println("用户ID: " + userId);
+            System.out.println("试卷名称: " + paperName);
+            System.out.println("考试时长: " + totalTime + " 分钟");
+            System.out.println("考试总分: " + totalScore + " 分");
+            System.out.println("难度: " + difficulty);
+            System.out.println("学科: " + subjects);
+            System.out.println("题型配置: " + questionsData);
+
+            // 1. 创建试卷（草稿状态，只有提交后才转为正式）
+            com.course.c202301020241.model.Paper paper = new com.course.c202301020241.model.Paper();
+            paper.setName(paperName);
+            paper.setDescription("模拟考试自动组卷"); // 模拟考试描述
+            paper.setType(1); // 1-自动组卷
+            paper.setTotalTime(totalTime); // 考试时长
+            paper.setTotalScore(totalScore);
+            paper.setCreatorId(userId);
+            paper.setStatus(0); // 0-草稿状态，中途退出可删除，提交后转为正式
+            paper.setCreateTime(new Date());
+
+            int paperResult = paperService.addPaper(paper);
+            if (paperResult <= 0) {
+                return Result.error("创建试卷失败");
+            }
+
+            Integer paperId = paper.getId();
+            System.out.println("试卷创建成功，ID: " + paperId);
+
+            // 2. 转换题目配置数据
+            List<com.course.c202301020241.model.QuestionConfig> questionConfigs = new ArrayList<>();
+            for (Map<String, Object> data : questionsData) {
+                com.course.c202301020241.model.QuestionConfig config = new com.course.c202301020241.model.QuestionConfig();
+                config.setType((Integer) data.get("type"));
+                config.setCount((Integer) data.get("count"));
+                config.setScore((Integer) data.get("score"));
+                questionConfigs.add(config);
+            }
+
+            // 3. 自动组卷
+            int addedCount = paperService.autoAssembly(paperId, difficulty, subjects, questionConfigs);
+            System.out.println("自动组卷完成，添加题目数: " + addedCount);
+
+            if (addedCount == 0) {
+                return Result.error("自动组卷失败，题库中没有符合条件的题目，请尝试降低难度或减少题目数量");
+            }
+
+            // 4. 创建考试记录（模拟考试类型）
+            ExamRecord examRecord = new ExamRecord();
+            examRecord.setUserId(userId);
+            examRecord.setPaperId(paperId);
+            examRecord.setPaperName(paperName);
+            examRecord.setExamType(2); // 2-模拟考试
+            examRecord.setExamArrangementId(null); // 模拟考试没有考试安排
+            examRecord.setStatus(0); // 进行中
+            examRecord.setStartTime(new Date());
+            examRecord.setTotalTime(totalTime);
+            examRecord.setTotalScore(totalScore);
+
+            int recordResult = examRecordService.addExamRecord(examRecord);
+            if (recordResult <= 0) {
+                return Result.error("创建考试记录失败");
+            }
+
+            Integer examRecordId = examRecord.getId();
+            System.out.println("考试记录创建成功，ID: " + examRecordId);
+
+            // 记录操作日志
+            operationLogService.logSuccess(userId, username, "PRACTICE_EXAM", "模拟考试", "开始模拟考试", examRecordId, paperName);
+
+            // 5. 返回结果
+            Map<String, Object> result = new HashMap<>();
+            result.put("examRecordId", examRecordId);
+            result.put("paperId", paperId);
+            result.put("paperName", paperName);
+            result.put("totalTime", totalTime);
+            result.put("totalScore", totalScore);
+            result.put("addedQuestionCount", addedCount);
+
+            return Result.ok("模拟考试创建成功").put("data", result);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("开始模拟考试失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 删除模拟考试草稿数据（中途退出时调用）
+     * 删除草稿状态的试卷和考试记录
+     */
+    @RequestMapping("deletePracticeExamDraft")
+    public Result deletePracticeExamDraft(@RequestBody Map<String, Object> requestData, HttpServletRequest request) {
+        try {
+            // 从JWT令牌中获取用户信息
+            String token = extractToken(request);
+            if (token == null || token.isEmpty()) {
+                return Result.error("用户未登录");
+            }
+
+            String validationResult = jwtUtils.validateToken(token);
+            if (validationResult != null) {
+                return Result.error("登录已过期，请重新登录: " + validationResult);
+            }
+
+            Integer userId = jwtUtils.getUserIdFromToken(token);
+
+            // 解析参数
+            Integer examRecordId = null;
+            Integer paperId = null;
+
+            if (requestData != null) {
+                Object examRecordIdObj = requestData.get("examRecordId");
+                if (examRecordIdObj instanceof Integer) {
+                    examRecordId = (Integer) examRecordIdObj;
+                } else if (examRecordIdObj instanceof String) {
+                    examRecordId = Integer.parseInt((String) examRecordIdObj);
+                }
+
+                Object paperIdObj = requestData.get("paperId");
+                if (paperIdObj instanceof Integer) {
+                    paperId = (Integer) paperIdObj;
+                } else if (paperIdObj instanceof String) {
+                    paperId = Integer.parseInt((String) paperIdObj);
+                }
+            }
+
+            System.out.println("=== 删除模拟考试草稿 ===");
+            System.out.println("用户ID: " + userId);
+            System.out.println("考试记录ID: " + examRecordId);
+            System.out.println("试卷ID: " + paperId);
+
+            // 1. 删除考试记录
+            if (examRecordId != null) {
+                // 验证考试记录归属
+                ExamRecord examRecord = examRecordService.findExamRecordById(examRecordId);
+                if (examRecord != null) {
+                    if (!userId.equals(examRecord.getUserId())) {
+                        return Result.error("无权删除该考试记录");
+                    }
+
+                    // 只能删除草稿状态（未完成）的模拟考试记录
+                    if (examRecord.getExamType() != null && examRecord.getExamType() == 2) {
+                        if (examRecord.getStatus() == null || examRecord.getStatus() == 0) {
+                            // 删除用户答案
+                            userAnswerService.deleteUserAnswersByExamRecordId(examRecordId);
+
+                            // 删除考试记录
+                            examRecordService.deleteExamRecordById(examRecordId);
+                            System.out.println("已删除草稿考试记录，ID: " + examRecordId);
+                        } else {
+                            System.out.println("考试记录已完成，不删除");
+                        }
+                    }
+                }
+            }
+
+            // 2. 删除草稿状态的试卷
+            if (paperId != null) {
+                Paper paper = paperService.findPaperById(paperId);
+                if (paper != null) {
+                    // 验证试卷归属
+                    if (!userId.equals(paper.getCreatorId())) {
+                        return Result.error("无权删除该试卷");
+                    }
+
+                    // 只能删除草稿状态的试卷
+                    if (paper.getStatus() != null && paper.getStatus() == 0) {
+                        // 删除试卷关联的题目
+                        questionService.deleteQuestionsByPaperId(paperId);
+
+                        // 删除试卷
+                        paperService.deletePaperById(paperId);
+                        System.out.println("已删除草稿试卷，ID: " + paperId);
+                    } else {
+                        System.out.println("试卷状态不是草稿，不删除");
+                    }
+                }
+            }
+
+            // 3. 记录操作日志
+            operationLogService.logSuccess(userId, "", "PRACTICE_EXAM", "模拟考试", "删除草稿", examRecordId, "中途退出");
+
+            return Result.ok("草稿数据已删除");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("删除草稿失败：" + e.getMessage());
         }
     }
 

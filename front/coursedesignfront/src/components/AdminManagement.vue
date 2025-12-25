@@ -46,9 +46,62 @@
 				</div>
 			</div>
 
+			<!-- 批量操作按钮组 -->
+			<div class="batch-operations" v-if="multipleSelection.length > 0">
+				<div class="batch-info">
+					<el-icon><Select /></el-icon>
+					<span class="selected-count">已选择 {{ multipleSelection.length }} 个管理员</span>
+				</div>
+				<div class="batch-buttons">
+					<el-button type="warning" @click="batchResetPassword" size="small" class="batch-btn">
+						<el-icon><Lock /></el-icon> 批量重置密码
+					</el-button>
+					<el-button type="danger" @click="batchDelete" size="small" class="batch-btn">
+						<el-icon><Delete /></el-icon> 批量删除
+					</el-button>
+					<el-button type="warning" @click="batchChangeStatus" size="small" class="batch-btn">
+						<el-icon><Setting /></el-icon> 批量修改状态
+					</el-button>
+					<el-button @click="clearSelection" size="small" class="batch-btn">
+						<el-icon><CloseBold /></el-icon> 清空选择
+					</el-button>
+				</div>
+			</div>
+
+			<!-- 批量状态修改对话框 -->
+			<el-dialog
+				v-model="batchStatusDialogVisible"
+				title="批量修改状态"
+				width="500px"
+			>
+				<div class="batch-status-content">
+					<el-alert
+						:title="`将对 ${multipleSelection.length} 个管理员进行状态修改`"
+						type="warning"
+						:closable="false"
+						style="margin-bottom: 20px"
+					/>
+					<div class="status-selector">
+						<label>选择状态：</label>
+						<el-select v-model="selectedStatus" placeholder="请选择状态" style="width: 200px">
+							<el-option label="启用" value="启用"></el-option>
+							<el-option label="禁用" value="禁用"></el-option>
+						</el-select>
+					</div>
+				</div>
+				<template #footer>
+					<span class="dialog-footer">
+						<el-button @click="batchStatusDialogVisible = false">取消</el-button>
+						<el-button type="primary" @click="confirmBatchChangeStatus">确认修改</el-button>
+					</span>
+				</template>
+			</el-dialog>
+
 			<!-- 管理员列表 -->
 			<el-table :data="adminList" border style="width: 100%" v-loading="loading"
-				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }">
+				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
+				@selection-change="handleSelectionChange">
+				<el-table-column type="selection" width="55" align="center" />
 				<el-table-column prop="id" label="ID" align="center" width="80" />
 				<el-table-column label="头像" align="center" width="80">
 					<template #default="scope">
@@ -92,7 +145,7 @@
 						{{ new Date(scope.row.updateTime).toLocaleString('zh-CN') }}
 					</template>
 				</el-table-column>
-				<el-table-column label="操作" align="center" width="280" fixed="right">
+				<el-table-column label="操作" align="center" width="380" fixed="right">
 					<template #default="scope">
 						<div class="operation-btn-group">
 							<el-button size="small" @click="handleDetail(scope.row)" class="detail-btn">
@@ -101,6 +154,10 @@
 							<el-button size="small" @click="handleEdit(scope.row)" class="edit-btn"
 								:disabled="scope.row.id === currentAdminId">
 								<el-icon><Edit /></el-icon> 编辑
+							</el-button>
+							<el-button size="small" type="warning" @click="resetPassword(scope.row)"
+								:disabled="scope.row.id === currentAdminId" class="reset-btn">
+								<el-icon><Lock /></el-icon> 重置密码
 							</el-button>
 							<el-button type="danger" size="small" @click="deleteAdmin(scope.row.id)"
 								:disabled="scope.row.id === currentAdminId" class="delete-btn">
@@ -127,12 +184,9 @@
 				<el-form-item label="用户名" prop="username">
 					<el-input v-model="form.username" placeholder="请输入用户名" :disabled="!isAdd" />
 				</el-form-item>
-				<el-form-item label="密码" prop="password" v-if="isAdd || !isEdit">
-					<el-input v-model="form.password" type="password" placeholder="请输入密码" show-password />
-					<div class="password-tip" v-if="!isAdd">留空则不修改密码</div>
-				</el-form-item>
-				<el-form-item label="确认密码" prop="confirmPassword" v-if="isAdd">
-					<el-input v-model="form.confirmPassword" type="password" placeholder="请再次输入密码" show-password />
+				<el-form-item label="密码" v-if="isAdd">
+					<el-input v-model="generatedPassword" readonly disabled />
+					<div class="password-tip">初始密码自动生成为：用户名+123456</div>
 				</el-form-item>
 				<el-form-item label="邮箱" prop="email">
 					<el-input v-model="form.email" placeholder="请输入邮箱" />
@@ -170,6 +224,40 @@
 				<div class="dialog-footer">
 					<el-button @click="dialogVisible = false">取消</el-button>
 					<el-button type="primary" @click="submitForm">确定</el-button>
+				</div>
+			</template>
+		</el-dialog>
+
+		<!-- 重置密码对话框 -->
+		<el-dialog
+			v-model="resetPasswordDialogVisible"
+			title="重置密码"
+			width="450px"
+			:destroy-on-close="true"
+		>
+			<el-alert
+				title="重置密码"
+				type="warning"
+				:closable="false"
+				style="margin-bottom: 20px"
+			>
+				<p>确定要重置管理员 <strong>{{ resetPasswordForm.username }}</strong> 的密码吗？</p>
+				<p style="margin-top: 8px; font-size: 12px; color: #666;">默认密码格式：用户名+123456</p>
+			</el-alert>
+			<el-form :model="resetPasswordForm" label-width="100px">
+				<el-form-item label="新密码">
+					<el-input
+						v-model="resetPasswordForm.newPassword"
+						placeholder="默认密码为：用户名+123456"
+						show-password
+						maxlength="20"
+					/>
+				</el-form-item>
+			</el-form>
+			<template #footer>
+				<div class="dialog-footer">
+					<el-button @click="resetPasswordDialogVisible = false">取消</el-button>
+					<el-button type="primary" @click="confirmResetPassword">确定重置</el-button>
 				</div>
 			</template>
 		</el-dialog>
@@ -269,7 +357,9 @@
 <script setup>
 	import { ref, reactive, onMounted, computed } from 'vue'
 	import { ElMessage, ElMessageBox } from 'element-plus'
-	import { Plus, Delete, Search, RefreshLeft, View, Edit, User, Picture, Setting } from '@element-plus/icons-vue'
+	import {
+		Plus, Delete, Search, RefreshLeft, View, Edit, User, Picture, Setting, Lock, Select, CloseBold
+	} from '@element-plus/icons-vue'
 	import request from '../api/request.js'
 
 	// 数据相关
@@ -281,6 +371,11 @@
 
 	// 当前登录的管理员ID
 	const currentAdminId = ref(null)
+
+	// 批量操作相关
+	const multipleSelection = ref([])
+	const batchStatusDialogVisible = ref(false)
+	const selectedStatus = ref('启用')
 
 	// 搜索表单
 	const searchForm = reactive({
@@ -296,6 +391,14 @@
 	const detailDialogVisible = ref(false)
 	const dialogTitle = ref('添加管理员')
 	const isAdd = ref(false)
+
+	// 重置密码相关
+	const resetPasswordDialogVisible = ref(false)
+	const resetPasswordForm = reactive({
+		userId: null,
+		username: '',
+		newPassword: '123456'
+	})
 	const isEdit = ref(false)
 	const formRef = ref(null)
 	const selectedAdmin = ref(null)
@@ -312,6 +415,14 @@
 		gender: 2,
 		status: 1,
 		avatar: ''
+	})
+
+	// 计算属性：自动生成密码提示
+	const generatedPassword = computed(() => {
+		if (isAdd.value && form.username) {
+			return form.username + '123456'
+		}
+		return ''
 	})
 
 	// 表单验证规则
@@ -543,13 +654,12 @@
 		formRef.value.validate((valid) => {
 			if (valid) {
 				if (isAdd.value) {
-					// 添加管理员
+					// 添加管理员（无需密码验证，后端自动生成）
 					request({
 						method: 'post',
 						url: 'http://127.0.0.1:8080/user/addAdmin',
 						data: {
 							username: form.username,
-							password: form.password,
 							email: form.email,
 							phone: form.phone,
 							role: 0,
@@ -559,7 +669,8 @@
 						}
 					}).then(res => {
 						if (res.data.code === 0) {
-							ElMessage.success('添加管理员成功')
+							const generatedPwd = res.data.data?.generatedPassword || (form.username + '123456')
+							ElMessage.success(`添加管理员成功，初始密码：${generatedPwd}`)
 							dialogVisible.value = false
 							getData()
 						} else {
@@ -682,6 +793,196 @@
 			})
 		}).catch(() => {
 			// 用户取消删除
+		})
+	}
+
+	// 重置管理员密码
+	function resetPassword(admin) {
+		resetPasswordForm.userId = admin.id
+		resetPasswordForm.username = admin.username
+		resetPasswordForm.newPassword = admin.username + '123456'
+		resetPasswordDialogVisible.value = true
+	}
+
+	// 确认重置密码
+	function confirmResetPassword() {
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/user/resetPassword',
+			params: {
+				id: resetPasswordForm.userId,
+				newPassword: resetPasswordForm.newPassword
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				ElMessage.success(res.data.msg || '重置密码成功')
+				resetPasswordDialogVisible.value = false
+			} else {
+				ElMessage.error(res.data.msg || '重置密码失败')
+			}
+		}).catch(err => {
+			ElMessage.error('重置密码失败')
+			console.error(err)
+		})
+	}
+
+	// 批量操作相关方法
+	function handleSelectionChange(val) {
+		multipleSelection.value = val
+	}
+
+	function clearSelection() {
+		multipleSelection.value = []
+	}
+
+	function batchChangeStatus() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择管理员')
+			return
+		}
+		batchStatusDialogVisible.value = true
+	}
+
+	function confirmBatchChangeStatus() {
+		if (!selectedStatus.value) {
+			ElMessage.warning('请选择状态')
+			return
+		}
+
+		// 过滤掉当前登录的管理员
+		const selectedAdmins = multipleSelection.value.filter(admin => admin.id !== currentAdminId.value)
+		if (selectedAdmins.length === 0) {
+			ElMessage.warning('不能修改自己的状态')
+			return
+		}
+
+		const userIds = selectedAdmins.map(admin => admin.id).join(',')
+
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/batchUpdateUserStatus',
+			params: {
+				ids: userIds,
+				status: selectedStatus.value
+			}
+		}).then(res => {
+			if (res.data && res.data.code === 0) {
+				ElMessage.success(res.data.msg || '批量修改状态成功')
+				batchStatusDialogVisible.value = false
+				clearSelection()
+				getData()
+			} else {
+				ElMessage.error(res.data?.msg || '批量修改状态失败')
+			}
+		}).catch(err => {
+			ElMessage.error('批量修改状态失败：' + (err.message || '网络错误'))
+			console.error(err)
+		})
+	}
+
+	// 批量删除管理员
+	function batchDelete() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择要删除的管理员')
+			return
+		}
+
+		// 过滤掉当前登录的管理员
+		const selectedAdmins = multipleSelection.value.filter(admin => admin.id !== currentAdminId.value)
+		if (selectedAdmins.length === 0) {
+			ElMessage.warning('不能删除自己')
+			return
+		}
+
+		if (selectedAdmins.length < multipleSelection.value.length) {
+			ElMessage.warning('已自动排除当前登录的管理员')
+		}
+
+		ElMessageBox.confirm(
+			`确定要删除选中的 ${selectedAdmins.length} 个管理员吗？此操作不可恢复！`,
+			'批量删除确认',
+			{
+				confirmButtonText: '确定删除',
+				cancelButtonText: '取消',
+				type: 'warning',
+				dangerouslyUseHTMLString: true
+			}
+		).then(() => {
+			const deletePromises = selectedAdmins.map(admin => {
+				return request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/user/deleteUser',
+					params: { id: admin.id }
+				})
+			})
+
+			Promise.all(deletePromises)
+				.then(() => {
+					ElMessage.success('批量删除成功')
+					clearSelection()
+					getData()
+				})
+				.catch(err => {
+					ElMessage.error('批量删除失败')
+					console.error(err)
+				})
+		}).catch(() => {
+			// 用户取消删除
+		})
+	}
+
+	// 批量重置密码
+	function batchResetPassword() {
+		if (multipleSelection.value.length === 0) {
+			ElMessage.warning('请先选择管理员')
+			return
+		}
+
+		// 过滤掉当前登录的管理员
+		const selectedAdmins = multipleSelection.value.filter(admin => admin.id !== currentAdminId.value)
+		if (selectedAdmins.length === 0) {
+			ElMessage.warning('不能重置自己的密码')
+			return
+		}
+
+		if (selectedAdmins.length < multipleSelection.value.length) {
+			ElMessage.warning('已自动排除当前登录的管理员')
+		}
+
+		ElMessageBox.confirm(
+			`确定要将选中的 ${selectedAdmins.length} 个管理员的密码重置为"用户名+123456"格式吗？`,
+			'批量重置密码',
+			{
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				type: 'warning'
+			}
+		).then(() => {
+			// 为每个管理员生成不同的密码（用户名+123456）
+			const resetPromises = selectedAdmins.map(admin => {
+				const newPassword = admin.username + '123456'
+				return request({
+					method: 'get',
+					url: 'http://127.0.0.1:8080/user/resetPassword',
+					params: {
+						id: admin.id,
+						newPassword: newPassword
+					}
+				})
+			})
+
+			Promise.all(resetPromises)
+				.then(() => {
+					ElMessage.success(`成功重置 ${selectedAdmins.length} 个管理员的密码为"用户名+123456"格式`)
+					clearSelection()
+					getData()
+				})
+				.catch(err => {
+					ElMessage.error('批量重置密码失败')
+					console.error(err)
+				})
+		}).catch(() => {
+			// 用户取消操作
 		})
 	}
 
@@ -1017,6 +1318,132 @@
 			flex-wrap: wrap;
 			gap: 8px;
 			justify-content: center;
+		}
+	}
+
+	/* 批量操作区域样式 */
+	.batch-operations {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 12px 20px;
+		margin: 16px 0;
+		background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+		border: 1px solid #e1e8ff;
+		border-radius: 8px;
+		box-shadow: 0 2px 8px rgba(96, 165, 250, 0.1);
+		animation: slideDown 0.3s ease-out;
+	}
+
+	@keyframes slideDown {
+		from {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	.batch-info {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		color: #409eff;
+		font-weight: 500;
+	}
+
+	.batch-info .el-icon {
+		font-size: 18px;
+	}
+
+	.selected-count {
+		color: #1d4ed8;
+		font-size: 14px;
+		background: rgba(59, 130, 246, 0.1);
+		padding: 4px 12px;
+		border-radius: 16px;
+		border: 1px solid rgba(59, 130, 246, 0.2);
+	}
+
+	.batch-buttons {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.batch-btn {
+		display: flex;
+		align-items: center;
+		gap: 4px;
+		padding: 8px 16px;
+		border-radius: 6px;
+		font-size: 13px;
+		font-weight: 500;
+		transition: all 0.2s ease;
+		box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+	}
+
+	.batch-btn:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+	}
+
+	.batch-btn .el-icon {
+		font-size: 14px;
+	}
+
+	/* 批量状态修改对话框样式 */
+	.batch-status-content {
+		padding: 10px 0;
+	}
+
+	.status-selector {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	.status-selector label {
+		font-weight: 500;
+		color: #606266;
+		white-space: nowrap;
+	}
+
+	/* 响应式设计 */
+	@media (max-width: 768px) {
+		.batch-operations {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 12px;
+			padding: 16px;
+		}
+
+		.batch-info,
+		.batch-buttons {
+			justify-content: center;
+		}
+
+		.batch-buttons {
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		.batch-btn {
+			flex: 1;
+			min-width: 100px;
+			justify-content: center;
+		}
+
+		.status-selector {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 8px;
+		}
+
+		.status-selector .el-select {
+			width: 100% !important;
 		}
 	}
 </style>

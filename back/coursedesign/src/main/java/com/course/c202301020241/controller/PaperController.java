@@ -69,7 +69,7 @@ public class PaperController {
         int result = paperService.addPaper(paper);
         if (result > 0) {
             operationLogService.logSuccess(operatorUserId, operatorUsername, "ADD", "试卷", "添加试卷", paper.getId(), paper.getName());
-            return Result.ok("添加试卷成功");
+            return Result.ok("添加试卷成功").put("paperId", paper.getId());
         } else {
             operationLogService.logFailure(operatorUserId, operatorUsername, "ADD", "试卷", "添加试卷失败");
             return Result.error("添加试卷失败");
@@ -339,28 +339,10 @@ public class PaperController {
     public Result autoAssembly(@RequestBody Map<String, Object> params) {
         Integer paperId = (Integer) params.get("paperId");
         Integer difficulty = (Integer) params.get("difficulty");
-        List<Integer> subjectIds = (List<Integer>) params.get("subjectIds");
+        @SuppressWarnings("unchecked")
+        List<String> subjects = (List<String>) params.get("subjects");
+        @SuppressWarnings("unchecked")
         List<Map<String, Object>> questionsData = (List<Map<String, Object>>) params.get("questions");
-
-        // 转换学科ID到学科名称列表
-        List<String> subjects = new ArrayList<>();
-        if (subjectIds != null && !subjectIds.isEmpty()) {
-            for (Integer subjectId : subjectIds) {
-                if (subjectId != null) {
-                    switch (subjectId) {
-                        case 1:
-                            subjects.add("中药学");
-                            break;
-                        case 2:
-                            subjects.add("方剂学");
-                            break;
-                        case 3:
-                            subjects.add("针灸学");
-                            break;
-                    }
-                }
-            }
-        }
 
         // 转换题目配置数据
         List<QuestionConfig> questionConfigs = new ArrayList<>();

@@ -2,7 +2,10 @@
   <div class="online-exam-container">
     <el-card class="exam-header">
       <div class="exam-info">
-        <h2>{{ examData.examArrangement?.name || '在线考试' }}</h2>
+        <!-- 正式考试：显示考试安排名称；模拟考试：显示用户设置的名称 -->
+        <h2 v-if="examData.examArrangement">{{ examData.examArrangement.name }}</h2>
+        <h2 v-else-if="examData.examRecord && examData.examRecord.paperName">{{ examData.examRecord.paperName }}</h2>
+        <h2 v-else>{{ examData.paper?.name || '在线考试' }}</h2>
         <div class="exam-meta">
           <span class="paper-name">试卷：{{ examData.paper?.name || '未知试卷' }}</span>
           <span class="total-score">总分：{{ examData.paper?.totalScore || 100 }}分</span>
@@ -120,7 +123,7 @@
                 <span class="mark-text">{{ currentQuestion.isMarked ? '取消标记' : '标记此题' }}</span>
               </el-button>
               <el-button
-                :type="isQuestionFavorited(currentQuestion.id) ? 'warning' : 'default'"
+                :type="isQuestionFavorited(currentQuestion.id) ? 'warning' : 'info'"
                 size="small"
                 @click="toggleFavoriteQuestion"
                 class="favorite-button"
@@ -422,7 +425,13 @@ const handleVisibilityChange = () => {
 
 onMounted(() => {
   const examArrangementId = route.params.examId
-  if (examArrangementId) {
+  const practiceExamRecordId = route.params.examRecordId
+
+  if (practiceExamRecordId) {
+    // 模拟考试：直接加载已有考试记录
+    loadPracticeExam(practiceExamRecordId)
+  } else if (examArrangementId) {
+    // 正式考试：通过考试安排开始考试
     startExam(examArrangementId)
   }
 
@@ -567,7 +576,12 @@ const loadExistingExam = async (examRecordId) => {
       return
     }
 
+    // 使用后端返回的数据（已包含 examArrangement）
     examData.value = questionsRes.data.data
+
+    console.log('加载已有考试完成，paper 数据:', examData.value.paper)
+    console.log('加载已有考试完成，试卷名称:', examData.value.paper?.name)
+    console.log('加载已有考试完成，考试安排信息:', examData.value.examArrangement)
 
     // 初始化数据
     await initializeExamData()
@@ -583,13 +597,8 @@ const loadExistingExam = async (examRecordId) => {
 const loadNewExam = async (examRecordId, examArrangement) => {
   try {
     console.log('=== 开始加载新考试 ===')
-    console.log('考试安排信息:', {
-      id: examArrangement.id,
-      name: examArrangement.name,
-      startTime: examArrangement.startTime,
-      endTime: examArrangement.endTime,
-      totalTime: examArrangement.totalTime
-    })
+    console.log('传入的考试安排信息:', examArrangement)
+    console.log('考试安排名称:', examArrangement.name)
 
     examStartTime.value = new Date().getTime()
 
@@ -608,13 +617,20 @@ const loadNewExam = async (examRecordId, examArrangement) => {
       return
     }
 
-    examData.value = questionsRes.data.data
+    console.log('后端返回的完整数据:', questionsRes.data.data)
+    console.log('后端返回的 paper:', questionsRes.data.data.paper)
+    console.log('后端返回的 examArrangement:', questionsRes.data.data.examArrangement)
 
-    // 使用后端返回的准确时间信息
-    if (questionsRes.data.data.remainingTime !== undefined) {
-      remainingTime.value = Math.round(questionsRes.data.data.remainingTime * 60)
-      console.log('✅ 后端返回的剩余时间:', remainingTime.value, '秒')
+    // 先保存考试安排信息，再赋值其他数据
+    examData.value = {
+      ...questionsRes.data.data,
+      examArrangement: examArrangement  // 确保考试安排信息被保存
     }
+
+    console.log('最终 examData.value.paper:', examData.value.paper)
+    console.log('最终试卷名称:', examData.value.paper?.name)
+    console.log('最终 examData.value.examArrangement:', examData.value.examArrangement)
+    console.log('最终考试安排名称:', examData.value.examArrangement?.name)
 
     // 使用后端返回的考试总时长
     if (questionsRes.data.data.totalExamDuration !== undefined) {
@@ -647,6 +663,102 @@ const loadNewExam = async (examRecordId, examArrangement) => {
     console.error('加载新考试失败:', error)
     ElMessage.error('加载考试失败')
     router.push('/user/examList')
+  }
+}
+
+// 加载模拟考试
+const loadPracticeExam = async (examRecordId) => {
+  try {
+    console.log('=== 开始加载模拟考试，记录ID:', examRecordId, '===')
+
+    // 先获取恢复信息以检查考试状态
+    const resumeRes = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/onlineExam/getExamResumeInfo',
+      params: {
+        examRecordId: examRecordId
+      }
+    })
+
+    if (resumeRes.data.code !== 0) {
+      ElMessage.error('获取考试信息失败：' + resumeRes.data.msg)
+      router.push('/user/practiceExam')
+      return
+    }
+
+    const resumeInfo = resumeRes.data.data
+    console.log('考试状态信息:', resumeInfo)
+
+    // 检查考试是否已完成
+    if (resumeInfo.examRecord && resumeInfo.examRecord.status === 1) {
+      ElMessage.info('该考试已完成，正在跳转到结果页...')
+      setTimeout(() => {
+        router.push(`/user/examResult/${examRecordId}`)
+      }, 1000)
+      return
+    }
+
+    // 检查是否可以继续考试
+    if (!resumeInfo.canResume) {
+      ElMessage.warning(resumeInfo.reason || '无法继续考试')
+      router.push('/user/practiceExam')
+      return
+    }
+
+    // 保存当前考试记录ID到 localStorage，用于刷新后恢复
+    localStorage.setItem('currentPracticeExamId', examRecordId)
+    console.log('已保存模拟考试ID到 localStorage:', examRecordId)
+
+    // 设置准确的剩余时间
+    if (resumeInfo.remainingTime !== undefined) {
+      remainingTime.value = Math.round(resumeInfo.remainingTime * 60)
+      console.log('设置剩余时间:', remainingTime.value, '秒')
+    }
+
+    // 获取考试题目和已保存的答案
+    const questionsRes = await request({
+      method: 'get',
+      url: 'http://127.0.0.1:8080/onlineExam/getExamQuestions',
+      params: {
+        examRecordId: examRecordId
+      }
+    })
+
+    if (questionsRes.data.code !== 0) {
+      ElMessage.error('获取考试题目失败：' + questionsRes.data.msg)
+      router.push('/user/practiceExam')
+      return
+    }
+
+    console.log('模拟考试 - 后端返回的数据:', questionsRes.data.data)
+    console.log('模拟考试 - 后端返回的 paper:', questionsRes.data.data.paper)
+
+    examData.value = questionsRes.data.data
+
+    console.log('模拟考试 - 最终试卷数据:', examData.value.paper)
+    console.log('模拟考试 - 最终试卷名称:', examData.value.paper?.name)
+
+    // 使用后端返回的准确时间信息（覆盖之前的设置）
+    if (questionsRes.data.data.remainingTime !== undefined) {
+      remainingTime.value = Math.round(questionsRes.data.data.remainingTime * 60)
+      console.log('✅ 模拟考试剩余时间:', remainingTime.value, '秒')
+    }
+
+    // 设置模拟考试的总时长（从考试记录获取）
+    if (questionsRes.data.data.examRecord && questionsRes.data.data.examRecord.totalTime) {
+      examData.value.totalExamDuration = questionsRes.data.data.examRecord.totalTime
+      console.log('✅ 模拟考试总时长:', examData.value.totalExamDuration, '分钟')
+    }
+
+    // 初始化数据
+    await initializeExamData()
+
+    console.log('模拟考试加载完成')
+
+  } catch (error) {
+    console.error('加载模拟考试失败:', error)
+    ElMessage.error('加载模拟考试失败')
+    router.push('/user/practiceExam')
   }
 }
 
@@ -903,6 +1015,9 @@ const autoSubmitExam = async () => {
 
     // 清除本地存储的标记数据
     clearMarkedQuestions()
+
+    // 清除模拟考试ID（如果是模拟考试）
+    localStorage.removeItem('currentPracticeExamId')
 
     // 清理定时器
     if (timerInterval.value) {
@@ -1307,6 +1422,9 @@ const confirmSubmitExam = async () => {
       // 清除本地存储的标记数据
       clearMarkedQuestions()
 
+      // 清除模拟考试ID（如果是模拟考试）
+      localStorage.removeItem('currentPracticeExamId')
+
       // 清理定时器
       if (timerInterval.value) {
         clearInterval(timerInterval.value)
@@ -1475,8 +1593,15 @@ const saveExamProgress = async () => {
 // 退出考试
 const handleExitExam = async () => {
   try {
+    // 判断是否是模拟考试
+    const isPracticeExam = !!route.params.examRecordId
+
+    const confirmMessage = isPracticeExam
+      ? '确定要退出模拟考试吗？退出后本次考试的所有数据将被删除，不会保存任何记录。'
+      : '确定要退出考试吗？退出后当前的答题进度将被保存，您可以稍后继续考试。'
+
     await ElMessageBox.confirm(
-      '确定要退出考试吗？退出后当前的答题进度将被保存，您可以稍后继续考试。',
+      confirmMessage,
       '退出考试确认',
       {
         confirmButtonText: '确定退出',
@@ -1485,17 +1610,43 @@ const handleExitExam = async () => {
       }
     )
 
-    // 自动保存答题进度
-    await saveExamProgress()
-
     // 清理定时器
     if (timerInterval.value) {
       clearInterval(timerInterval.value)
     }
 
-    // 返回考试列表页面
-    ElMessage.success('考试进度已保存，您可以稍后继续完成')
-    router.push('/user/examList')
+    if (isPracticeExam) {
+      // 模拟考试：删除草稿数据
+      const examRecordId = examData.value.examRecord?.id
+      const paperId = examData.value.paper?.id
+
+      if (examRecordId || paperId) {
+        try {
+          await request({
+            method: 'post',
+            url: 'http://127.0.0.1:8080/onlineExam/deletePracticeExamDraft',
+            data: {
+              examRecordId: examRecordId,
+              paperId: paperId
+            }
+          })
+          console.log('模拟考试草稿数据已删除')
+        } catch (error) {
+          console.error('删除草稿数据失败:', error)
+        }
+      }
+
+      // 清除 localStorage 中的模拟考试ID
+      localStorage.removeItem('currentPracticeExamId')
+
+      ElMessage.success('模拟考试已退出，所有数据已清除')
+      router.push('/user/practiceExam')
+    } else {
+      // 正式考试：保存答题进度
+      await saveExamProgress()
+      ElMessage.success('考试进度已保存，您可以稍后继续完成')
+      router.push('/user/examList')
+    }
 
   } catch (error) {
     // 用户取消退出操作
@@ -1957,6 +2108,13 @@ const handleExitExam = async () => {
 
 .favorite-text {
   font-size: 12px;
+}
+
+/* 按钮容器样式 - 设置按钮间距 */
+.question-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
 }
 
 .question-wrapper {

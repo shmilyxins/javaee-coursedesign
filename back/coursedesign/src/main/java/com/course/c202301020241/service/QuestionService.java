@@ -21,7 +21,11 @@ public interface QuestionService {
     int updateQuestion(Question question);
 
     int deleteQuestionById(Integer id);
+
+    int deleteQuestionsByPaperId(Integer paperId);
+
     public PageInfo<Question> getAllQuestionByPage(int pageNum , int pageSize);
+
     List<Question> findQuestionsByPaperId(Integer paperId);
 
     /**
@@ -34,4 +38,13 @@ public interface QuestionService {
      * @return 符合条件的题目列表
      */
     List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status);
+
+    /**
+     * 根据学科和题目类型随机获取题目
+     * @param subjects 学科列表
+     * @param type 题目类型（1-单选题，2-多选题，3-判断题）
+     * @param count 需要获取的数量
+     * @return 随机获取的题目列表
+     */
+    List<Question> getRandomQuestionsBySubjectsAndType(List<String> subjects, Integer type, Integer count);
 }

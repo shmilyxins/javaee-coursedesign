@@ -11,6 +11,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -230,6 +231,102 @@ public class QuestionController {
             }
         } catch (Exception e) {
             return Result.error("状态修改失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 根据条件随机获取题目（章节练习使用）
+     */
+    @RequestMapping("/getRandomQuestions")
+    public Result getRandomQuestions(@RequestBody java.util.Map<String, Object> params) {
+        try {
+            // 解析参数
+            java.util.List<String> subjects = (java.util.List<String>) params.get("subjects");
+            Integer singleChoiceCount = params.get("singleChoiceCount") != null ?
+                ((Number) params.get("singleChoiceCount")).intValue() : 0;
+            Integer multipleChoiceCount = params.get("multipleChoiceCount") != null ?
+                ((Number) params.get("multipleChoiceCount")).intValue() : 0;
+            Integer judgeCount = params.get("judgeCount") != null ?
+                ((Number) params.get("judgeCount")).intValue() : 0;
+
+            if (subjects == null || subjects.isEmpty()) {
+                return Result.error("请选择学科范围");
+            }
+
+            java.util.List<Question> allQuestions = new java.util.ArrayList<>();
+
+            // 获取单选题
+            if (singleChoiceCount > 0) {
+                java.util.List<Question> singleQuestions = questionService.getRandomQuestionsBySubjectsAndType(
+                    subjects, 1, singleChoiceCount);
+                allQuestions.addAll(singleQuestions);
+            }
+
+            // 获取多选题
+            if (multipleChoiceCount > 0) {
+                java.util.List<Question> multipleQuestions = questionService.getRandomQuestionsBySubjectsAndType(
+                    subjects, 2, multipleChoiceCount);
+                allQuestions.addAll(multipleQuestions);
+            }
+
+            // 获取判断题
+            if (judgeCount > 0) {
+                java.util.List<Question> judgeQuestions = questionService.getRandomQuestionsBySubjectsAndType(
+                    subjects, 3, judgeCount);
+                allQuestions.addAll(judgeQuestions);
+            }
+
+            if (allQuestions.isEmpty()) {
+                return Result.error("没有找到符合条件的题目");
+            }
+
+            return Result.ok("获取题目成功").put("data", allQuestions);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取题目失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 根据条件获取题目（章节练习使用）
+     * 支持学科、题型、数量的随机选取
+     */
+    @RequestMapping("/getQuestionsByCondition")
+    public Result getQuestionsByCondition(String subject, Integer type, Integer count) {
+        try {
+            if (subject == null || subject.trim().isEmpty()) {
+                return Result.error("请选择学科");
+            }
+
+            if (count == null || count <= 0) {
+                count = 10; // 默认10题
+            }
+
+            java.util.List<Question> questions;
+
+            if (type != null && type > 0) {
+                // 按题型获取
+                questions = questionService.getRandomQuestionsBySubjectsAndType(
+                    java.util.Collections.singletonList(subject), type, count);
+            } else {
+                // 获取该学科所有题目
+                questions = questionService.findQuestionsBySubject(subject);
+                // 随机打乱
+                java.util.Collections.shuffle(questions);
+                // 取前count个
+                if (questions.size() > count) {
+                    questions = questions.subList(0, count);
+                }
+            }
+
+            if (questions.isEmpty()) {
+                return Result.error("该条件下没有找到题目");
+            }
+
+            return Result.ok("获取题目成功").put("data", questions);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取题目失败：" + e.getMessage());
         }
     }
 }

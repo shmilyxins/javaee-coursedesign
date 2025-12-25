@@ -62,11 +62,19 @@
 					</el-card>
 				</el-col>
 			</el-row>
-			
+
 			<el-row :gutter="20" style="margin-top: 20px;">
 				<el-col :span="24">
 					<el-card class="chart-card">
 						<div ref="examTrendChart" class="chart-wrapper"></div>
+					</el-card>
+				</el-col>
+			</el-row>
+
+			<el-row :gutter="20" style="margin-top: 20px;">
+				<el-col :span="24">
+					<el-card class="chart-card">
+						<div ref="scoreDistributionChart" class="chart-wrapper"></div>
 					</el-card>
 				</el-col>
 			</el-row>
@@ -82,10 +90,11 @@
 					</template>
 				</el-table-column>
 				<el-table-column prop="user" label="用户" width="100" />
-				<el-table-column prop="action" label="操作" width="100" />
-				<el-table-column prop="target" label="对象" width="200" />
-				<el-table-column prop="description" label="描述" width="200" show-overflow-tooltip />
-				<el-table-column prop="ip" label="IP地址" width="130" />
+				<el-table-column prop="module" label="模块" width="120" />
+				<el-table-column prop="action" label="操作" width="140" />
+				<el-table-column prop="target" label="对象" width="120" />
+				<el-table-column prop="description" label="描述" width="240" show-overflow-tooltip />
+				<el-table-column prop="ip" label="IP地址" width="140" />
 			</el-table>
 		</el-card>
 	</div>
@@ -161,12 +170,14 @@
 	const userGrowthChart = ref(null)
 	const subjectDistributionChart = ref(null)
 	const examTrendChart = ref(null)
-	
+	const scoreDistributionChart = ref(null)
+
 	// 初始化图表
 	function initCharts(data) {
 		initUserGrowthChart(data?.userGrowth)
 		initSubjectDistributionChart(data?.subjectDistribution)
 		initExamTrendChart(data?.examTrend)
+		initScoreDistributionChart(data?.scoreDistribution)
 	}
 
 	// 初始化用户增长图表
@@ -305,6 +316,99 @@
 				data: examCounts,
 				type: 'bar'
 			}]
+		}
+
+		chart.setOption(option)
+	}
+
+	// 初始化成绩分布图表
+	function initScoreDistributionChart(scoreData) {
+		if (!scoreDistributionChart.value) return
+
+		const chart = echarts.init(scoreDistributionChart.value)
+
+		// 使用后端数据或默认数据
+		let examNames = ['期中考试', '期末考试', '模拟测试']
+		let failCount = [2, 3, 1]
+		let passCount = [5, 4, 3]
+		let mediumCount = [8, 6, 5]
+		let goodCount = [4, 5, 4]
+		let excellentCount = [3, 4, 2]
+
+		if (scoreData) {
+			examNames = scoreData.examNames || examNames
+			failCount = scoreData.failCount || failCount
+			passCount = scoreData.passCount || passCount
+			mediumCount = scoreData.mediumCount || mediumCount
+			goodCount = scoreData.goodCount || goodCount
+			excellentCount = scoreData.excellentCount || excellentCount
+		}
+
+		const option = {
+			title: {
+				text: '成绩分布'
+			},
+			tooltip: {
+				trigger: 'axis',
+				axisPointer: {
+					type: 'shadow'
+				}
+			},
+			legend: {
+				data: ['不及格', '及格', '中等', '良好', '优秀'],
+				top: 'bottom'
+			},
+			grid: {
+				left: '3%',
+				right: '4%',
+				bottom: '15%',
+				containLabel: true
+			},
+			xAxis: {
+				type: 'category',
+				data: examNames
+			},
+			yAxis: {
+				type: 'value',
+				name: '人数'
+			},
+			series: [
+				{
+					name: '不及格',
+					type: 'bar',
+					stack: 'total',
+					data: failCount,
+					itemStyle: { color: '#f56c6c' }
+				},
+				{
+					name: '及格',
+					type: 'bar',
+					stack: 'total',
+					data: passCount,
+					itemStyle: { color: '#e6a23c' }
+				},
+				{
+					name: '中等',
+					type: 'bar',
+					stack: 'total',
+					data: mediumCount,
+					itemStyle: { color: '#409eff' }
+				},
+				{
+					name: '良好',
+					type: 'bar',
+					stack: 'total',
+					data: goodCount,
+					itemStyle: { color: '#67c23a' }
+				},
+				{
+					name: '优秀',
+					type: 'bar',
+					stack: 'total',
+					data: excellentCount,
+					itemStyle: { color: '#909399' }
+				}
+			]
 		}
 
 		chart.setOption(option)

@@ -142,11 +142,13 @@
 						<el-radio :label="3">困难</el-radio>
 					</el-radio-group>
 				</el-form-item>
-				<el-form-item label="学科分类">
-					<el-select v-model="autoAssemblyForm.subjectIds" placeholder="请选择学科" multiple clearable collapse-tags style="width: 100%">
-						<el-option label="中药学" :value="1"></el-option>
-						<el-option label="方剂学" :value="2"></el-option>
-						<el-option label="针灸学" :value="3"></el-option>
+				<el-form-item label="学科范围">
+					<el-select v-model="autoAssemblyForm.subjects" placeholder="请选择学科范围" multiple clearable style="width: 100%">
+						<el-option label="中药学" value="中药学"></el-option>
+						<el-option label="方剂学" value="方剂学"></el-option>
+						<el-option label="中医基础理论" value="中医基础理论"></el-option>
+						<el-option label="诊断学" value="诊断学"></el-option>
+						<el-option label="针灸学" value="针灸学"></el-option>
 					</el-select>
 				</el-form-item>
 				<el-divider content-position="left">题目数量设置</el-divider>
@@ -658,7 +660,7 @@
 	// 自动组卷表单
 	const autoAssemblyForm = reactive({
 		difficulty: 2,
-		subjectIds: [],
+		subjects: [],
 		singleChoiceCount: 10,
 		singleChoiceScore: 2,
 		multipleChoiceCount: 5,
@@ -1094,6 +1096,12 @@
 
 		autoAssemblyFormRef.value.validate((valid) => {
 			if (valid) {
+				// 验证学科范围
+				if (!autoAssemblyForm.subjects || autoAssemblyForm.subjects.length === 0) {
+					ElMessage.warning('请选择学科范围')
+					return
+				}
+
 				// 验证题目数量
 				if (totalAutoQuestions.value === 0) {
 					ElMessage.warning('请至少设置一种题型的数量')
@@ -1136,7 +1144,7 @@
 						const assemblyParams = {
 							paperId: paperId,
 							difficulty: autoAssemblyForm.difficulty,
-							subjectIds: autoAssemblyForm.subjectIds,
+							subjects: autoAssemblyForm.subjects,
 							questions: [
 								{
 									type: 1,
@@ -1248,7 +1256,7 @@
 	// 重置自动组卷表单
 	function resetAutoAssemblyForm() {
 		autoAssemblyForm.difficulty = 2
-		autoAssemblyForm.subjectIds = []
+		autoAssemblyForm.subjects = []
 		autoAssemblyForm.singleChoiceCount = 10
 		autoAssemblyForm.singleChoiceScore = 2
 		autoAssemblyForm.multipleChoiceCount = 5

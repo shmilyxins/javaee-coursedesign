@@ -13,5 +13,6 @@ public interface UserAnswerService {
     List<UserAnswer> findUserAnswersByExamRecordId(Integer examRecordId);
     List<UserAnswer> findUserAnswersByQuestionId(Integer questionId);
     List<UserAnswer> findAllUserAnswers();
+    List<UserAnswer> findUserAnswersByUserId(Integer userId);
     UserAnswer findUserAnswer(Integer examRecordId, Integer questionId);
 }

@@ -30,4 +30,12 @@ public interface QuestionMapper {
      * @return 符合条件的题目列表
      */
     List<Question> searchQuestions(String keyword, Integer type, String subject, Integer difficulty, Integer status);
+
+    /**
+     * 根据学科和题目类型查找题目
+     * @param subject 学科
+     * @param type 题目类型（1-单选题，2-多选题，3-判断题）
+     * @return 符合条件的题目列表
+     */
+    List<Question> findQuestionsBySubjectAndType(String subject, Integer type);
 }

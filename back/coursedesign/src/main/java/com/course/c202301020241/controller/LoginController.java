@@ -97,8 +97,10 @@ public class LoginController {
         if (username == null || username.trim().isEmpty()) {
             return Result.error("用户名不能为空");
         }
+
+        // 如果密码为空，自动使用"用户名+123456"作为初始密码
         if (password == null || password.trim().isEmpty()) {
-            return Result.error("密码不能为空");
+            password = username.trim() + "123456";
         }
 
         User user = new User();
@@ -117,7 +119,7 @@ public class LoginController {
         if (result) {
             // 记录注册成功日志
             operationLogService.logSuccess(user.getId(), user.getUsername(), "REGISTER", "用户", "用户注册", null, null);
-            return Result.ok("注册成功");
+            return Result.ok("注册成功").put("generatedPassword", password);
         }
         // 记录注册失败日志
         operationLogService.logFailure(null, username, "REGISTER", "用户", "注册失败：用户名可能已存在");
