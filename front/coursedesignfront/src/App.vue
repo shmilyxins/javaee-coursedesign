@@ -156,21 +156,18 @@ router.afterEach((to, from) => {
 
 /* 顶部导航栏 */
 .top-bar {
-  height: 60px; /* 适度降低高度，更紧凑 */
   width: 100%;
-  background-color: #00aa00; /* 专业蓝色主色调 */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); /* 轻微阴影提升层次 */
   position: sticky;
   top: 0;
-  z-index: 100; /* 确保在内容上方 */
+  z-index: 1000;
+  flex-shrink: 0;
 }
 
 /* 中间内容区 - 填充剩余高度 */
 .main-content {
   display: flex;
-  flex: 1; /* 自适应剩余高度 */
+  min-height: calc(100vh - 60px - 48px); /* 最小高度为视口减去顶部和底部 */
   position: relative;
-  overflow: hidden;
 }
 
 /* 登录页面容器 */
@@ -192,11 +189,28 @@ router.afterEach((to, from) => {
 /* 左侧边栏容器 */
 .left-container {
   width: 220px; /* 固定宽度 */
-  background-color: #00aaff; /* 深色侧边栏，提升对比 */
+  background: transparent; /* 背景由伪元素提供 */
   transition: all 0.3s ease; /* 平滑切换动画 */
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
   z-index: 80;
-  overflow-y: auto; /* 内容过多时可滚动 */
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0; /* 防止被压缩 */
+  position: relative;
+  align-self: stretch; /* 拉伸到父容器高度 */
+}
+
+/* 使用伪元素创建延伸到底部的背景 */
+.left-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, #1a1f35 0%, #2d3748 100%);
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  z-index: -1;
+  min-height: inherit; /* 继承父元素的 min-height */
 }
 
 /* 侧边栏隐藏状态（移动端） */
@@ -206,22 +220,17 @@ router.afterEach((to, from) => {
 
 /* 主内容路由容器 */
 .router-container {
-  flex: 1; /* 自适应剩余宽度 */
+  flex: 1;
+  width: 100%;
   padding: 20px; /* 内部间距，避免内容贴边 */
   background-color: #F8FAFC; /* 浅灰背景，提升内容可读性 */
-  overflow-y: auto; /* 内容超出时内部滚动 */
 }
 
 /* 底部信息栏 */
 .bottom-bar {
-  height: 48px; /* 适度降低高度 */
   width: 100%;
-  background-color: #0F172A; /* 与侧边栏呼应 */
-  color: #94A3B8; /* 浅灰文字，不刺眼 */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
+  z-index: 100;
+  flex-shrink: 0; /* 防止被压缩 */
 }
 
 /* 响应式适配 - 平板及以下设备 */

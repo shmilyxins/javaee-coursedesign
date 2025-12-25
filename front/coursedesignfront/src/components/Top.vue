@@ -1,15 +1,34 @@
 <template>
   <div class="top-container">
+    <!-- 左侧 Logo 和标题 -->
     <div class="logo-section">
-      <h1 class="system-title">中医药知识测试系统</h1>
+      <div class="logo-wrapper">
+        <el-icon class="logo-icon" :size="32"><Briefcase /></el-icon>
+        <div class="title-group">
+          <h1 class="system-title">中医药知识测试系统</h1>
+          <p class="system-subtitle">Traditional Chinese Medicine Knowledge Test</p>
+        </div>
+      </div>
     </div>
 
+    <!-- 右侧功能区 -->
     <div class="right-section" v-if="isLoggedIn">
+      <!-- 搜索框 -->
+      <div class="search-box">
+        <el-input
+          v-model="searchText"
+          placeholder="搜索功能..."
+          :prefix-icon="Search"
+          class="search-input"
+          clearable
+        />
+      </div>
+
       <!-- 通知图标 -->
       <el-dropdown @command="handleNotificationCommand" @visible-change="handleNotificationVisibleChange" trigger="click">
         <div class="notification-icon">
           <el-badge :value="unreadCount" :hidden="unreadCount === 0" :max="99">
-            <el-icon :size="24"><Bell /></el-icon>
+            <el-icon :size="22"><Bell /></el-icon>
           </el-badge>
         </div>
 
@@ -57,7 +76,9 @@
       <!-- 用户信息 -->
       <el-dropdown @command="handleUserCommand">
         <div class="user-dropdown">
-          <el-avatar :size="36" :src="'http://127.0.0.1:8080/' + userAvatar" class="user-avatar" />
+          <el-avatar :size="40" :src="'http://127.0.0.1:8080/' + userAvatar" class="user-avatar">
+            <el-icon><UserFilled /></el-icon>
+          </el-avatar>
           <div class="user-details">
             <div class="username">{{ username }}</div>
             <div class="role-tag" :class="userRoleClass">{{ userRoleText }}</div>
@@ -85,15 +106,15 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ArrowDown, User, SwitchButton, Bell, Document, ChatLineRound, Trophy } from '@element-plus/icons-vue'
+import { ArrowDown, User, UserFilled, SwitchButton, Bell, Document, ChatLineRound, Trophy, Search, Briefcase } from '@element-plus/icons-vue'
 import { ElMessageBox, ElMessage, ElNotification } from 'element-plus'
-import request from '../api/request.js'
 
 const router = useRouter()
 const isLoggedIn = ref(false)
 const username = ref('')
 const userRole = ref('')
 const userAvatar = ref('')
+const searchText = ref('')
 
 // WebSocket 相关
 let websocket = null
@@ -112,7 +133,6 @@ const loadNotifications = () => {
     const storedUnread = localStorage.getItem(UNREAD_COUNT_KEY)
     if (stored) {
       const parsed = JSON.parse(stored)
-      // 将日期字符串转换回 Date 对象
       notifications.value = parsed.map(n => ({
         ...n,
         createTime: new Date(n.createTime)
@@ -138,7 +158,7 @@ const saveNotifications = () => {
 
 // 计算用户角色文本
 const userRoleText = computed(() => {
-  return userRole.value === '0' ? '管理员' : '普通用户'
+  return userRole.value === '0' ? '管理员' : '学员'
 })
 
 // 计算用户角色样式类
@@ -164,7 +184,6 @@ const refreshUserInfo = () => {
 const handleUserCommand = (command) => {
   switch (command) {
     case 'profile':
-      // 跳转到个人资料页面
       if (userRole.value === '0') {
         router.push('/admin/userProfile')
       } else {
@@ -180,7 +199,6 @@ const handleUserCommand = (command) => {
 // 退出登录功能
 const logout = async () => {
   try {
-    // 弹出确认框
     await ElMessageBox.confirm(
       '确定要退出登录吗？',
       '退出确认',
@@ -191,26 +209,20 @@ const logout = async () => {
       }
     )
 
-    // 关闭 WebSocket 连接
     closeWebSocket()
 
-    // 清除本地存储的用户信息和通知
     localStorage.removeItem('username')
     localStorage.removeItem('userRole')
     localStorage.removeItem('userAvatar')
     localStorage.removeItem(NOTIFICATIONS_KEY)
     localStorage.removeItem(UNREAD_COUNT_KEY)
 
-    // 重置用户信息
     isLoggedIn.value = false
     username.value = ''
     userRole.value = ''
     userAvatar.value = ''
 
-    // 跳转到登录页面
     router.push('/login')
-
-    // 给出成功提示
     ElMessage.success('已成功退出登录')
   } catch (error) {
     ElMessage.info('已取消退出登录')
@@ -223,43 +235,30 @@ const connectWebSocket = () => {
   const userRole = localStorage.getItem('userRole')
 
   if (!userId || !userRole) {
-    console.log('WebSocket 连接跳过：缺少 userId 或 userRole')
     return
   }
 
-  // 构建 WebSocket URL - 使用后端服务器地址
-  // 开发环境：连接到 127.0.0.1:8080
-  // 生产环境：使用当前域名
   const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
   const backendHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
     ? '127.0.0.1:8080'
     : window.location.host
   const wsUrl = `${protocol}//${backendHost}/ws/notification?userId=${userId}&role=${userRole}`
 
-  console.log('正在建立 WebSocket 连接:', wsUrl)
-
   try {
     websocket = new WebSocket(wsUrl)
 
-    // 连接成功
     websocket.onopen = () => {
       console.log('WebSocket 连接成功')
     }
 
-    // 接收消息
     websocket.onmessage = (event) => {
       try {
         const data = JSON.parse(event.data)
-        console.log('收到 WebSocket 消息:', data)
-
-        // 处理不同类型的消息
         if (data.type === 'connected') {
           console.log('WebSocket 连接确认:', data.data)
         } else if (data.type === 'pong') {
-          // 心跳响应
           console.log('收到心跳响应')
         } else if (data.type === 'exam' || data.type === 'system') {
-          // 通知消息
           handleNotificationMessage(data)
         }
       } catch (err) {
@@ -267,24 +266,19 @@ const connectWebSocket = () => {
       }
     }
 
-    // 连接关闭
     websocket.onclose = (event) => {
       console.log('WebSocket 连接关闭:', event.code, event.reason)
-      // 3秒后尝试重连
       if (localStorage.getItem('userId')) {
         setTimeout(() => {
-          console.log('尝试重新连接 WebSocket...')
           connectWebSocket()
         }, 3000)
       }
     }
 
-    // 连接错误
     websocket.onerror = (error) => {
       console.error('WebSocket 连接错误:', error)
     }
 
-    // 启动心跳（每30秒发送一次 ping）
     startHeartbeat()
   } catch (error) {
     console.error('创建 WebSocket 失败:', error)
@@ -293,7 +287,6 @@ const connectWebSocket = () => {
 
 // 处理通知消息
 const handleNotificationMessage = (data) => {
-  // 显示通知弹窗
   ElNotification({
     title: data.title,
     message: data.content,
@@ -302,7 +295,6 @@ const handleNotificationMessage = (data) => {
     position: 'top-right'
   })
 
-  // 添加到通知列表（最新的在最前面）
   notifications.value.unshift({
     id: Date.now(),
     title: data.title,
@@ -312,10 +304,7 @@ const handleNotificationMessage = (data) => {
     createTime: new Date(data.timestamp)
   })
 
-  // 更新未读数量
   unreadCount.value++
-
-  // 保存到 localStorage
   saveNotifications()
 }
 
@@ -329,7 +318,7 @@ const startHeartbeat = () => {
     if (websocket && websocket.readyState === WebSocket.OPEN) {
       websocket.send('ping')
     }
-  }, 30000) // 每30秒发送一次心跳
+  }, 30000)
 }
 
 // 关闭 WebSocket 连接
@@ -348,7 +337,6 @@ const closeWebSocket = () => {
 // 通知下拉框显示/隐藏事件
 const handleNotificationVisibleChange = (visible) => {
   if (visible) {
-    // 清空未读数量（因为通知是临时的，点击查看后就视为已读）
     unreadCount.value = 0
     saveNotifications()
   }
@@ -415,96 +403,195 @@ const formatTime = (time) => {
   const now = new Date()
   const diff = now - date
 
-  // 小于1分钟
   if (diff < 60000) {
     return '刚刚'
   }
-  // 小于1小时
   if (diff < 3600000) {
     return Math.floor(diff / 60000) + '分钟前'
   }
-  // 小于1天
   if (diff < 86400000) {
     return Math.floor(diff / 3600000) + '小时前'
   }
-  // 小于7天
   if (diff < 604800000) {
     return Math.floor(diff / 86400000) + '天前'
   }
-  // 其他情况显示日期
   return date.toLocaleDateString('zh-CN')
 }
 
-// 更新 onMounted
 onMounted(() => {
-  // 检查用户是否已登录
   refreshUserInfo()
-
-  // 加载保存的通知
   loadNotifications()
-
-  // 监听头像更新事件
   window.addEventListener('userAvatarUpdated', refreshUserInfo)
 
-  // 如果已登录，建立 WebSocket 连接
   if (localStorage.getItem('userId')) {
     connectWebSocket()
   }
 })
 
-// 更新 onUnmounted
 onUnmounted(() => {
   window.removeEventListener('userAvatarUpdated', refreshUserInfo)
-  // 关闭 WebSocket 连接
   closeWebSocket()
 })
 </script>
 
 <style scoped>
+/* 顶部容器 */
 .top-container {
-  background: linear-gradient(90deg, #2c3e50, #34495e);
-  padding: 0 20px;
-  height: 60px;
+  background: linear-gradient(135deg, #2d5a27 0%, #3d7a37 50%, #4a8f44 100%);
+  padding: 0 24px;
+  height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 20px rgba(45, 90, 39, 0.4);
+  position: relative;
+  z-index: 100;
 }
 
+/* 顶部装饰渐变线 */
+.top-container::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #52c41a 0%, #73d13d 50%, #95de64 100%);
+}
+
+/* Logo 区域 */
 .logo-section {
   display: flex;
   align-items: center;
 }
 
+.logo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-icon {
+  color: #ffffff;
+  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.4));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.title-group {
+  display: flex;
+  flex-direction: column;
+}
+
 .system-title {
   color: white;
   margin: 0;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
   letter-spacing: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-.user-info {
+.system-subtitle {
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* 右侧功能区 */
+.right-section {
   display: flex;
   align-items: center;
-  margin-right: 30px; 
+  gap: 20px;
+  margin-right: 20px;
 }
 
+/* 搜索框 */
+.search-box {
+  margin-right: 8px;
+}
+
+.search-input {
+  width: 200px;
+}
+
+.search-input :deep(.el-input__wrapper) {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  box-shadow: none;
+  transition: all 0.3s;
+}
+
+.search-input :deep(.el-input__wrapper:hover) {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.search-input :deep(.el-input__wrapper.is-focus) {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.search-input :deep(.el-input__inner) {
+  color: white;
+  font-size: 13px;
+}
+
+.search-input :deep(.el-input__inner::placeholder) {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.search-input :deep(.el-input__prefix) {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* 通知图标 */
+.notification-icon {
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  transition: all 0.3s;
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.notification-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+/* 用户下拉框 */
 .user-dropdown {
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding: 5px 10px;
-  border-radius: 20px;
-  transition: background-color 0.3s;
+  padding: 6px 14px 6px 6px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .user-dropdown:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .user-avatar {
-  margin-right: 10px;
+  margin-right: 12px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .user-details {
@@ -515,69 +602,52 @@ onUnmounted(() => {
 
 .username {
   color: white;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   margin-bottom: 2px;
 }
 
 .role-tag {
-  padding: 2px 6px;
+  padding: 2px 8px;
   border-radius: 10px;
   font-size: 10px;
-  font-weight: 500;
+  font-weight: 600;
   align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .admin-role {
-  background-color: #f56c6c;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
   color: white;
 }
 
 .user-role {
-  background-color: #409eff;
+  background: linear-gradient(135deg, #34d399, #10b981);
   color: white;
 }
 
 .arrow-down {
   color: white;
   font-size: 14px;
+  opacity: 0.8;
 }
 
-.logout-btn {
-  height: 36px;
-  padding: 0 15px;
-}
-
-/* 通知相关样式 */
-.right-section {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  margin-right: 30px;
-}
-
-.notification-icon {
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 50%;
-  transition: background-color 0.3s;
-  color: white;
-}
-
-.notification-icon:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
+/* 通知下拉框 */
 .notification-dropdown {
-  width: 380px;
+  width: 400px;
   max-height: 500px;
+  border-radius: 16px;
+  padding: 0;
+  overflow: hidden;
 }
 
 .notification-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #f5f7fa, #e0e7ff);
 }
 
 .notification-title {
@@ -589,59 +659,64 @@ onUnmounted(() => {
 .notification-list {
   max-height: 400px;
   overflow-y: auto;
+  padding: 8px;
 }
 
 .notification-item {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 12px 16px;
+  padding: 14px;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: all 0.3s;
+  border-radius: 12px;
   position: relative;
+  margin-bottom: 4px;
 }
 
 .notification-item:hover {
-  background-color: #f5f7fa;
+  background: #f5f7fa;
+  transform: translateX(4px);
 }
 
 .notification-item.unread {
-  background-color: #ecf5ff;
+  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
 }
 
 .notification-item.unread:hover {
-  background-color: #e1f0ff;
+  background: linear-gradient(135deg, #bfdbfe, #c7d2fe);
 }
 
 .notification-content {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   flex: 1;
 }
 
 .notification-type-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  font-size: 18px;
 }
 
 .notification-exam {
-  background-color: #fef0f0;
-  color: #f56c6c;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #d97706;
 }
 
 .notification-system {
-  background-color: #e1f3f8;
-  color: #409eff;
+  background: linear-gradient(135deg, #bfdbfe, #60a5fa);
+  color: white;
 }
 
 .notification-score {
-  background-color: #f0f9ff;
-  color: #67c23a;
+  background: linear-gradient(135deg, #d1fae5, #34d399);
+  color: white;
 }
 
 .notification-text {
@@ -649,7 +724,7 @@ onUnmounted(() => {
 }
 
 .notification-title-text {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 14px;
   color: #303133;
   margin-bottom: 4px;
@@ -658,8 +733,8 @@ onUnmounted(() => {
 .notification-desc {
   font-size: 13px;
   color: #606266;
-  line-height: 1.4;
-  margin-bottom: 4px;
+  line-height: 1.5;
+  margin-bottom: 6px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -672,21 +747,60 @@ onUnmounted(() => {
 }
 
 .unread-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background-color: #f56c6c;
+  background: linear-gradient(135deg, #f472b6, #ec4899);
   margin-top: 6px;
   flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(244, 114, 182, 0.5);
 }
 
 .notification-empty {
-  padding: 20px;
+  padding: 30px;
   text-align: center;
 }
 
 .notification-footer {
-  padding: 10px 16px;
+  padding: 12px 20px;
   text-align: center;
+  border-top: 1px solid #ebeef5;
+}
+
+/* 滚动条样式 */
+.notification-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.notification-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.notification-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+
+.notification-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .search-box {
+    display: none;
+  }
+
+  .system-title {
+    font-size: 1.1rem;
+  }
+
+  .system-subtitle {
+    display: none;
+  }
+
+  .notification-dropdown {
+    width: 320px;
+  }
 }
 </style>
