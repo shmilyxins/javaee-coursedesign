@@ -44418,3 +44418,35 @@ java.io.EOFException: null
 2025-12-25 12:09:50 [http-nio-8080-exec-8] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
 2025-12-25 12:09:52 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
 2025-12-25 12:10:22 [http-nio-8080-exec-2] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:10:35 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:10:35 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:10:35 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:10:35 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:10:52 [http-nio-8080-exec-9] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:11:22 [http-nio-8080-exec-4] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:11:31 [http-nio-8080-exec-8] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - StandardWebSocketSession[id=1a9d1ec9-8401-9b97-7c86-a6e73501ccc6, uri=ws://127.0.0.1:8080/ws/notification?userId=9999&role=0] closed with CloseStatus[code=1001, reason=null]
+2025-12-25 12:11:31 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection closed: sessionId=1a9d1ec9-8401-9b97-7c86-a6e73501ccc6, status=CloseStatus[code=1001, reason=null]
+2025-12-25 12:11:31 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Admin 9999 WebSocket connection closed
+2025-12-25 12:11:32 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - GET "/25448dd3-9950-4160-815d-6bf304d369eb831fe44e77c78e29411ddf4d6a9cf031.jpg", parameters={}
+2025-12-25 12:11:32 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - GET "/ws/notification?userId=9999&role=0", parameters={masked}
+2025-12-25 12:11:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.s.s.WebSocketHandlerMapping - Mapped to org.springframework.web.socket.server.support.WebSocketHttpRequestHandler@23ad788f
+2025-12-25 12:11:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.s.s.WebSocketHttpRequestHandler - GET /ws/notification
+2025-12-25 12:11:32 [http-nio-8080-exec-7] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手请求: http://127.0.0.1:8080/ws/notification?userId=9999&role=0
+2025-12-25 12:11:32 [http-nio-8080-exec-7] INFO  c.c.c.c.WebSocketHandshakeInterceptor - WebSocket 握手成功: userId=9999, role=0
+2025-12-25 12:11:32 [http-nio-8080-exec-10] DEBUG o.s.w.s.h.SimpleUrlHandlerMapping - Mapped to ResourceHttpRequestHandler [classpath [static/], URL [file:D:/static/], URL [file:D:/upload/], ServletContext [/]]
+2025-12-25 12:11:32 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - GET "/dashboard/getAllData", parameters={}
+2025-12-25 12:11:32 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping - Mapped to com.course.c202301020241.controller.DashboardController#getAllData()
+2025-12-25 12:11:32 [http-nio-8080-exec-7] DEBUG o.s.web.servlet.DispatcherServlet - Completed 101 SWITCHING_PROTOCOLS
+2025-12-25 12:11:32 [http-nio-8080-exec-10] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:11:32 [http-nio-8080-exec-7] DEBUG o.s.w.s.h.LoggingWebSocketHandlerDecorator - New StandardWebSocketSession[id=1ac77867-18f8-30f1-57da-f26a9ac58cf3, uri=ws://127.0.0.1:8080/ws/notification?userId=9999&role=0]
+2025-12-25 12:11:32 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - WebSocket connection established: sessionId=1ac77867-18f8-30f1-57da-f26a9ac58cf3
+2025-12-25 12:11:32 [http-nio-8080-exec-7] INFO  c.c.c.c.NotificationWebSocketHandler - Admin 9999 WebSocket connection established, current admin connections: 1
+2025-12-25 12:11:33 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json]
+2025-12-25 12:11:33 [http-nio-8080-exec-2] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor - Writing [{msg=获取仪表板数据成功, code=0, data={examTrend={dates=[12-19, 12-20, 12-21, 12-22, 12-23, 12-24, 12-25], ex (truncated)...]
+2025-12-25 12:11:33 [http-nio-8080-exec-2] DEBUG o.s.web.servlet.DispatcherServlet - Completed 200 OK
+2025-12-25 12:11:36 [http-nio-8080-exec-3] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:11:36 [http-nio-8080-exec-1] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:11:36 [http-nio-8080-exec-6] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:11:36 [http-nio-8080-exec-5] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:01 [http-nio-8080-exec-8] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping
+2025-12-25 12:12:32 [http-nio-8080-exec-10] INFO  c.c.c.c.NotificationWebSocketHandler - Received message: ping

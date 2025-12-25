@@ -437,13 +437,13 @@ onUnmounted(() => {
 <style scoped>
 /* 顶部容器 */
 .top-container {
-  background: linear-gradient(135deg, #2d5a27 0%, #3d7a37 50%, #4a8f44 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
   padding: 0 24px;
   height: 70px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 4px 20px rgba(45, 90, 39, 0.4);
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
   position: relative;
   z-index: 100;
 }
@@ -456,7 +456,7 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #52c41a 0%, #73d13d 50%, #95de64 100%);
+  background: linear-gradient(90deg, #4ade80 0%, #2dd4bf 50%, #f472b6 100%);
 }
 
 /* Logo 区域 */
