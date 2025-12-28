@@ -1,5 +1,6 @@
 package com.course.c202301020241.controller;
 
+import com.course.c202301020241.mapper.QuestionMapper;
 import com.course.c202301020241.model.Question;
 import com.course.c202301020241.model.QuestionInfo;
 import com.course.c202301020241.service.OperationLogService;
@@ -25,6 +26,9 @@ public class QuestionController {
 
     @Autowired
     private QuestionService questionService;
+
+    @Autowired
+    private QuestionMapper questionMapper;
 
     @Autowired
     private OperationLogService operationLogService;
@@ -305,18 +309,11 @@ public class QuestionController {
             java.util.List<Question> questions;
 
             if (type != null && type > 0) {
-                // 按题型获取
-                questions = questionService.getRandomQuestionsBySubjectsAndType(
-                    java.util.Collections.singletonList(subject), type, count);
+                // 按题型获取指定数量的题目（使用带LIMIT的新方法）
+                questions = questionMapper.findQuestionsBySubjectAndTypeWithLimit(subject, type, count);
             } else {
-                // 获取该学科所有题目
-                questions = questionService.findQuestionsBySubject(subject);
-                // 随机打乱
-                java.util.Collections.shuffle(questions);
-                // 取前count个
-                if (questions.size() > count) {
-                    questions = questions.subList(0, count);
-                }
+                // 获取该学科指定数量的随机题目（使用带LIMIT的新方法）
+                questions = questionMapper.findQuestionsBySubjectWithLimit(subject, count);
             }
 
             if (questions.isEmpty()) {

@@ -2,8 +2,10 @@ package com.course.c202301020241.service.impl;
 
 import com.course.c202301020241.model.ExamRecord;
 import com.course.c202301020241.model.OperationLog;
+import com.course.c202301020241.model.PaperQuestion;
 import com.course.c202301020241.model.Question;
 import com.course.c202301020241.model.User;
+import com.course.c202301020241.model.UserAnswer;
 import com.course.c202301020241.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -45,6 +47,9 @@ public class DashboardServiceImpl implements DashboardService {
     @Autowired
     private com.course.c202301020241.service.UserAnswerService userAnswerService;
 
+    @Autowired
+    private PaperQuestionService paperQuestionService;
+
     /**
      * 获取系统统计数据
      */
@@ -60,9 +65,14 @@ public class DashboardServiceImpl implements DashboardService {
         List<Question> allQuestions = questionService.findAllQuestions();
         int questionCount = allQuestions != null ? allQuestions.size() : 0;
 
-        // 获取所有考试记录（作为考试场次）
+        // 获取所有考试记录，但只统计正式考试（exam_type = 1）的数量
         List<ExamRecord> allExamRecords = examRecordService.findAllExamRecords();
-        int examCount = allExamRecords != null ? allExamRecords.size() : 0;
+        int examCount = 0;
+        if (allExamRecords != null) {
+            examCount = (int) allExamRecords.stream()
+                    .filter(r -> r.getExamType() != null && r.getExamType() == 1)
+                    .count();
+        }
 
         // 从操作日志表获取今日活跃用户数
         int activeUsers = operationLogService.countTodayActiveUsers();
@@ -545,49 +555,99 @@ public class DashboardServiceImpl implements DashboardService {
         List<Integer> masteryLevels = new ArrayList<>();  // 掌握度（0-100）
 
         try {
-            // 获取用户的所有答题记录
-            var userAnswers = userAnswerService.findUserAnswersByUserId(userId);
+            // 获取用户的所有考试记录
+            List<ExamRecord> examRecords = examRecordService.findExamRecordsByUserId(userId);
+            System.out.println("DEBUG getUserWrongQuestions: userId=" + userId + ", examRecords数量=" + (examRecords != null ? examRecords.size() : "null"));
 
-            if (userAnswers != null && !userAnswers.isEmpty()) {
+            if (examRecords != null && !examRecords.isEmpty()) {
                 // 按学科分组，计算掌握度
                 Map<String, SubjectStats> subjectStatsMap = new HashMap<>();
 
-                for (var userAnswer : userAnswers) {
-                    if (userAnswer.getQuestion() == null || userAnswer.getQuestion().getSubject() == null) {
-                        continue;
+                // 遍历每个考试记录，获取答题数据
+                for (ExamRecord examRecord : examRecords) {
+                    if (examRecord.getId() == null) continue;
+
+                    // 获取试卷ID，用于后续从 paper_question 表获取题目分数
+                    Integer paperId = examRecord.getPaperId();
+
+                    // 预先获取该试卷的所有题目分数（提高性能）
+                    Map<Integer, Integer> paperQuestionScores = new HashMap<>();
+                    if (paperId != null) {
+                        List<PaperQuestion> paperQuestions = paperQuestionService.findPaperQuestionsByPaperId(paperId);
+                        if (paperQuestions != null) {
+                            for (PaperQuestion pq : paperQuestions) {
+                                paperQuestionScores.put(pq.getQuestionId(), pq.getScore());
+                            }
+                        }
                     }
 
-                    String subject = userAnswer.getQuestion().getSubject();
+                    var userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecord.getId());
+                    System.out.println("DEBUG: examRecordId=" + examRecord.getId() + ", userAnswers数量=" + (userAnswers != null ? userAnswers.size() : "null"));
 
-                    // 获取题目分数
-                    int questionScore = userAnswer.getQuestionScore() != null ? userAnswer.getQuestionScore() :
-                            (userAnswer.getQuestion().getScore() != null ? userAnswer.getQuestion().getScore() : 10);
+                    if (userAnswers != null && !userAnswers.isEmpty()) {
+                        for (var userAnswer : userAnswers) {
+                            System.out.println("DEBUG: userAnswer id=" + userAnswer.getId() +
+                                ", question=" + (userAnswer.getQuestion() != null ? userAnswer.getQuestion().getId() : "null") +
+                                ", subject=" + (userAnswer.getQuestion() != null && userAnswer.getQuestion().getSubject() != null ? userAnswer.getQuestion().getSubject() : "null") +
+                                ", score=" + userAnswer.getScore() +
+                                ", questionScore=" + userAnswer.getQuestionScore());
 
-                    // 获取用户得分
-                    int userScore = userAnswer.getScore() != null ? userAnswer.getScore() : 0;
+                            if (userAnswer.getQuestion() == null || userAnswer.getQuestion().getSubject() == null) {
+                                continue;
+                            }
 
-                    // 获取题目难度（1-5级），默认为3级（中等）
-                    int difficulty = userAnswer.getQuestion().getDifficulty() != null ?
-                            userAnswer.getQuestion().getDifficulty() : 3;
+                            String subject = userAnswer.getQuestion().getSubject();
 
-                    // 计算难度权重：难度越高，权重越大
-                    // 难度1: 0.5, 难度2: 0.7, 难度3: 1.0, 难度4: 1.3, 难度5: 1.6
-                    double difficultyWeight = getDifficultyWeight(difficulty);
+                            // 获取题目分数：优先从 user_answer.question_score 获取
+                            // 如果为 null，从 paper_question 表获取
+                            int questionScore;
+                            if (userAnswer.getQuestionScore() != null) {
+                                questionScore = userAnswer.getQuestionScore();
+                            } else {
+                                // 从预加载的 Map 中获取题目分数
+                                Integer scoreFromPaper = paperQuestionScores.get(userAnswer.getQuestionId());
+                                questionScore = scoreFromPaper != null ? scoreFromPaper : 10;  // 默认值 10
+                                System.out.println("DEBUG: 从 paper_question 获取分数: questionId=" + userAnswer.getQuestionId() + ", score=" + scoreFromPaper);
+                            }
 
-                    // 初始化学科统计
-                    subjectStatsMap.putIfAbsent(subject, new SubjectStats());
-                    SubjectStats stats = subjectStatsMap.get(subject);
+                            // 获取用户得分：使用 is_correct 字段计算（旧的 score 字段可能不准确）
+                            // 如果答对了(is_correct=1)，得分=题目分数；否则得分=0
+                            int userScore;
+                            Integer isCorrect = userAnswer.getIsCorrect();
+                            // 首先尝试使用 score 字段，但如果 score=0 且 is_correct=1，则重新计算
+                            if (userAnswer.getScore() != null && userAnswer.getScore() > 0) {
+                                userScore = userAnswer.getScore();
+                            } else if (isCorrect != null && isCorrect == 1) {
+                                // 答对了，但 score 字段是 0，使用题目分数
+                                userScore = questionScore;
+                            } else {
+                                userScore = 0;
+                            }
 
-                    // 使用难度加权计算
-                    stats.weightedTotalScore += questionScore * difficultyWeight;
-                    stats.weightedEarnedScore += userScore * difficultyWeight;
-                    stats.totalScore += questionScore;  // 保留原始分值用于其他计算
-                    stats.earnedScore += userScore;
-                    stats.totalCount++;
+                            // 获取题目难度（1-5级），默认为3级（中等）
+                            int difficulty = userAnswer.getQuestion().getDifficulty() != null ?
+                                    userAnswer.getQuestion().getDifficulty() : 3;
 
-                    // 如果答错（得分小于题目分值），计入错题数
-                    if (userScore < questionScore) {
-                        stats.wrongCount++;
+                            // 计算难度权重：难度越高，权重越大
+                            // 难度1: 0.5, 难度2: 0.7, 难度3: 1.0, 难度4: 1.3, 难度5: 1.6
+                            double difficultyWeight = getDifficultyWeight(difficulty);
+
+                            // 初始化学科统计
+                            subjectStatsMap.putIfAbsent(subject, new SubjectStats());
+                            SubjectStats stats = subjectStatsMap.get(subject);
+
+                            // 使用难度加权计算
+                            stats.weightedTotalScore += questionScore * difficultyWeight;
+                            stats.weightedEarnedScore += userScore * difficultyWeight;
+                            stats.totalScore += questionScore;  // 保留原始分值用于其他计算
+                            stats.earnedScore += userScore;
+                            stats.totalCount++;
+
+                            // 如果答错（得分小于题目分值），计入错题数
+                            if (userScore < questionScore) {
+                                stats.wrongCount++;
+                            }
+                        }
                     }
                 }
 
@@ -941,5 +1001,201 @@ public class DashboardServiceImpl implements DashboardService {
         int examCount = 0;      // 当天考试次数
         int questionCount = 0;  // 当天做题数量
         int studyTime = 0;      // 当天学习时长（分钟）
+    }
+
+    /**
+     * 获取用户题型正确率统计
+     * @param userId 用户ID
+     * @return 包含各题型正确率的Map
+     */
+    @Override
+    public Map<String, Object> getUserQuestionTypeAccuracy(Integer userId) {
+        Map<String, Object> result = new HashMap<>();
+
+        List<String> questionTypes = new ArrayList<>();
+        List<Integer> accuracyRates = new ArrayList<>();
+
+        try {
+            // 获取用户的所有考试记录
+            List<ExamRecord> examRecords = examRecordService.findExamRecordsByUserId(userId);
+
+            if (examRecords != null && !examRecords.isEmpty()) {
+                // 按题型分组统计
+                Map<Integer, QuestionTypeStats> typeStatsMap = new HashMap<>();
+
+                // 遍历每个考试记录，获取答题数据
+                for (ExamRecord examRecord : examRecords) {
+                    if (examRecord.getId() == null) continue;
+
+                    var userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecord.getId());
+
+                    if (userAnswers != null && !userAnswers.isEmpty()) {
+                        for (var userAnswer : userAnswers) {
+                            if (userAnswer.getQuestion() == null || userAnswer.getQuestion().getType() == null) {
+                                continue;
+                            }
+
+                            Integer questionType = userAnswer.getQuestion().getType();
+                            // 题型: 1-单选题, 2-多选题, 3-判断题
+
+                            typeStatsMap.putIfAbsent(questionType, new QuestionTypeStats());
+                            QuestionTypeStats stats = typeStatsMap.get(questionType);
+                            stats.totalCount++;
+
+                            // 判断是否答对
+                            Integer isCorrect = userAnswer.getIsCorrect();
+                            if (isCorrect != null && isCorrect == 1) {
+                                stats.correctCount++;
+                            } else if (isCorrect == null) {
+                                // 如果 is_correct 为空，使用 score 判断
+                                int questionScore = userAnswer.getQuestionScore() != null ? userAnswer.getQuestionScore() :
+                                        (userAnswer.getQuestion() != null && userAnswer.getQuestion().getScore() != null ?
+                                                userAnswer.getQuestion().getScore() : 10);
+                                int userScore = userAnswer.getScore() != null ? userAnswer.getScore() : 0;
+                                if (userScore >= questionScore) {
+                                    stats.correctCount++;
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 按题型顺序添加数据（1-单选, 2-多选, 3-判断）
+                String[] typeNames = {"单选题", "多选题", "判断题"};
+                for (int type = 1; type <= 3; type++) {
+                    QuestionTypeStats stats = typeStatsMap.get(type);
+                    if (stats != null && stats.totalCount > 0) {
+                        questionTypes.add(typeNames[type - 1]);
+                        double accuracy = (stats.correctCount * 100.0 / stats.totalCount);
+                        accuracyRates.add((int) Math.round(accuracy));
+                    }
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            // 出错时返回空数据
+        }
+
+        result.put("questionTypes", questionTypes);
+        result.put("accuracyRates", accuracyRates);
+
+        return result;
+    }
+
+    /**
+     * 题型统计数据内部类
+     */
+    private static class QuestionTypeStats {
+        int totalCount = 0;    // 该题型总题数
+        int correctCount = 0;  // 该题型答对题数
+    }
+
+    /**
+     * 修复用户答题数据（临时接口，用于修复旧数据）
+     * 为没有 is_correct、score 等字段的答题记录重新计算并填充
+     */
+    @Override
+    public int fixUserAnswerData(Integer userId) {
+        int fixedCount = 0;
+
+        try {
+            // 先获取用户的所有考试记录ID
+            List<ExamRecord> examRecords = examRecordService.findExamRecordsByUserId(userId);
+
+            if (examRecords == null || examRecords.isEmpty()) {
+                System.out.println("用户 " + userId + " 没有考试记录");
+                return 0;
+            }
+
+            System.out.println("用户 " + userId + " 有 " + examRecords.size() + " 条考试记录");
+
+            // 遍历每个考试记录，获取答题数据
+            for (ExamRecord examRecord : examRecords) {
+                Integer examRecordId = examRecord.getId();
+
+                // 获取该考试记录的所有答题记录
+                List<UserAnswer> userAnswers = userAnswerService.findUserAnswersByExamRecordId(examRecordId);
+
+                if (userAnswers == null || userAnswers.isEmpty()) {
+                    continue;
+                }
+
+                System.out.println("考试记录 " + examRecordId + " 有 " + userAnswers.size() + " 条答题记录");
+
+                // 修复每条答题记录
+                for (var userAnswer : userAnswers) {
+                    // 检查是否需要修复（is_correct 或 score 为 null）
+                    if (userAnswer.getIsCorrect() == null || userAnswer.getScore() == null) {
+                        // 获取题目信息
+                        Integer questionId = userAnswer.getQuestionId();
+                        Question question = questionService.findQuestionById(questionId);
+
+                        if (question != null) {
+                            String correctAnswer = question.getAnswer();
+                            String userAnswerStr = userAnswer.getUserAnswer();
+                            Integer questionScore = question.getScore() != null ? question.getScore() : 10;
+
+                            // 判断答案是否正确
+                            boolean isCorrect = false;
+                            if (userAnswerStr != null && correctAnswer != null && question.getType() != null) {
+                                switch (question.getType()) {
+                                    case 1: // 单选题
+                                    case 3: // 判断题
+                                        isCorrect = correctAnswer.trim().equals(userAnswerStr.trim());
+                                        break;
+                                    case 2: // 多选题
+                                        isCorrect = compareMultiChoiceAnswers(correctAnswer, userAnswerStr);
+                                        break;
+                                    default:
+                                        isCorrect = correctAnswer.trim().equals(userAnswerStr.trim());
+                                        break;
+                                }
+                            }
+
+                            // 更新答题记录
+                            userAnswer.setIsCorrect(isCorrect ? 1 : 0);
+                            userAnswer.setScore(isCorrect ? questionScore : 0);
+                            userAnswer.setQuestionScore(questionScore);
+                            userAnswer.setCorrectAnswer(correctAnswer);
+
+                            userAnswerService.updateUserAnswer(userAnswer);
+                            fixedCount++;
+
+                            System.out.println("修复答题记录 ID=" + userAnswer.getId() +
+                                             ", 题目ID=" + questionId +
+                                             ", 正确=" + isCorrect);
+                        }
+                    }
+                }
+            }
+
+            System.out.println("共修复 " + fixedCount + " 条答题记录");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return fixedCount;
+    }
+
+    /**
+     * 比较多选题答案
+     */
+    private boolean compareMultiChoiceAnswers(String correctAnswer, String userAnswer) {
+        if (correctAnswer == null || userAnswer == null) {
+            return false;
+        }
+
+        // 将答案按字符排序后比较
+        String sortedCorrect = correctAnswer.chars()
+                .sorted()
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+                .toString();
+        String sortedUser = userAnswer.chars()
+                .sorted()
+                .collect(StringBuilder::new, StringBuilder::appendCodePoint, StringBuilder::append)
+                .toString();
+
+        return sortedCorrect.equals(sortedUser);
     }
 }

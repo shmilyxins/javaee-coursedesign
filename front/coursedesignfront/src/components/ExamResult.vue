@@ -571,7 +571,7 @@ const getQuestionTypeText = (type) => {
 const parseOptions = (optionsStr) => {
   if (!optionsStr) return []
 
-  return optionsStr.split(',').map((option, index) => {
+  const options = optionsStr.split(',').map((option, index) => {
     const parts = option.trim().split('.')
     if (parts.length >= 2) {
       return {
@@ -584,6 +584,9 @@ const parseOptions = (optionsStr) => {
       value: option.trim()
     }
   })
+
+  // 过滤掉值为空的选项
+  return options.filter(option => option.value && option.value !== '')
 }
 
 const formatAnswer = (answer, question) => {

@@ -55,9 +55,11 @@
     </select>
 
     <select id="countTodayActiveUsers" resultType="int">
-        SELECT COUNT(DISTINCT user_id)
-        FROM operation_log
-        WHERE DATE(create_time) = CURDATE()
+        SELECT COUNT(DISTINCT ol.user_id)
+        FROM operation_log ol
+        INNER JOIN `user` u ON ol.user_id = u.id
+        WHERE DATE(ol.create_time) = CURDATE()
+        AND u.role = 1
     </select>
 
     <select id="findLogsByPage" resultMap="OperationLogResultMap">

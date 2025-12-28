@@ -440,6 +440,7 @@
 			</el-dialog>
 
 			<el-table
+				ref="userTable"
 				:data="userInfoList"
 				border
 				:cell-style="{ padding: '12px' }"
@@ -667,6 +668,7 @@
 	const detailLoading = ref(false)
 
 	// 批量操作相关
+	const userTable = ref(null)
 	const multipleSelection = ref([])
 	const batchStatusDialogVisible = ref(false)
 	const selectedStatus = ref('启用')
@@ -1163,6 +1165,9 @@
 	}
 
 	function clearSelection() {
+		if (userTable.value) {
+			userTable.value.clearSelection()
+		}
 		multipleSelection.value = []
 	}
 

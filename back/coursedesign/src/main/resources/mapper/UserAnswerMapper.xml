@@ -57,7 +57,7 @@
         WHERE ua.id = #{id}
     </select>
 
-    <select id="findUserAnswersByExamRecordId" parameterType="integer" resultMap="userAnswerMap">
+    <select id="findUserAnswersByExamRecordId" parameterType="integer" resultMap="userAnswerWithDetailsMap">
         SELECT
             ua.id,
             ua.exam_record_id,
@@ -72,6 +72,8 @@
             q.id AS q_id,
             q.content AS q_content,
             q.type AS q_type,
+            q.subject AS q_subject,
+            q.difficulty AS q_difficulty,
             er.id AS er_id,
             er.user_id AS er_user_id,
             er.paper_id AS er_paper_id
@@ -150,7 +152,6 @@
             q.type AS q_type,
             q.subject AS q_subject,
             q.difficulty AS q_difficulty,
-            q.score AS q_score,
             er.id AS er_id,
             er.user_id AS er_user_id,
             er.paper_id AS er_paper_id
@@ -177,7 +178,6 @@
             q.type AS q_type,
             q.subject AS q_subject,
             q.difficulty AS q_difficulty,
-            q.score AS q_score,
             er.id AS er_id,
             er.user_id AS er_user_id,
             er.paper_id AS er_paper_id
@@ -218,7 +218,6 @@
             <result property="type" column="q_type"/>
             <result property="subject" column="q_subject"/>
             <result property="difficulty" column="q_difficulty"/>
-            <result property="score" column="q_score"/>
         </association>
     </resultMap>
 </mapper>

@@ -1675,8 +1675,8 @@
 						ElMessage.error(`${failCount} 道题目移除失败`)
 					}
 
-					// 刷新题目列表
-					getPaperQuestions()
+					// 移除完成后自动重新排序题目
+					autoReorderQuestions()
 				}
 			}).catch(err => {
 				failCount++
@@ -1689,10 +1689,68 @@
 					}
 					ElMessage.error(`${failCount} 道题目移除失败`)
 
-					// 刷新题目列表
-					getPaperQuestions()
+					// 移除完成后自动重新排序题目
+					autoReorderQuestions()
 				}
 			})
+		})
+	}
+
+	// 自动重新排序试卷题目（移除题目后调用）
+	function autoReorderQuestions() {
+		// 先刷新题目列表获取最新的题目
+		request({
+			method: 'get',
+			url: 'http://127.0.0.1:8080/paper/getPaperWithQuestionsById',
+			params: {
+				id: currentPaperId.value
+			}
+		}).then(res => {
+			if (res.data.code === 0) {
+				const questionList = res.data.paperWithQuestions.questionList || []
+
+				// 按原sort值排序后重新分配序号
+				const sortedQuestions = questionList.sort((a, b) => (a.sort || 0) - (b.sort || 0))
+
+				// 批量更新排序
+				let updateCount = 0
+				let updateSuccess = 0
+
+				sortedQuestions.forEach((question, index) => {
+					const newSort = index + 1
+
+					// 只有当序号发生变化时才更新
+					if (question.sort !== newSort) {
+						updateCount++
+
+						request({
+							method: 'get',
+							url: 'http://127.0.0.1:8080/paper/updateQuestionSortInPaper',
+							params: {
+								paperId: currentPaperId.value,
+								questionId: question.id,
+								sort: newSort
+							}
+						}).then(sortRes => {
+							if (sortRes.data.code === 0) {
+								updateSuccess++
+							}
+
+							// 检查是否所有更新都完成
+							// 注意：这里简化处理，不管成功失败都刷新列表
+						}).catch(err => {
+							console.error("更新题目排序失败:", err)
+						})
+					}
+				})
+
+				// 刷新题目列表
+				getPaperQuestions()
+			}
+		}).catch(err => {
+			console.error("获取试卷题目失败:", err)
+			// 即使失败也刷新列表
+			getPaperQuestions()
 		})
 	}
 

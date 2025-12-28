@@ -98,7 +98,7 @@
 			</el-dialog>
 
 			<!-- 管理员列表 -->
-			<el-table :data="adminList" border style="width: 100%" v-loading="loading"
+			<el-table ref="adminTable" :data="adminList" border style="width: 100%" v-loading="loading"
 				:header-cell-style="{ backgroundColor: '#f5f7fa', fontWeight: 'bold' }"
 				@selection-change="handleSelectionChange">
 				<el-table-column type="selection" width="55" align="center" />
@@ -373,6 +373,7 @@
 	const currentAdminId = ref(null)
 
 	// 批量操作相关
+	const adminTable = ref(null)
 	const multipleSelection = ref([])
 	const batchStatusDialogVisible = ref(false)
 	const selectedStatus = ref('启用')
@@ -832,6 +833,9 @@
 	}
 
 	function clearSelection() {
+		if (adminTable.value) {
+			adminTable.value.clearSelection()
+		}
 		multipleSelection.value = []
 	}
 

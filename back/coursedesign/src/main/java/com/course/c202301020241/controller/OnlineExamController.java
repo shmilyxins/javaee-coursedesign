@@ -3,6 +3,7 @@ package com.course.c202301020241.controller;
 import com.course.c202301020241.model.ExamArrangement;
 import com.course.c202301020241.model.ExamRecord;
 import com.course.c202301020241.model.Paper;
+import com.course.c202301020241.model.PaperQuestion;
 import com.course.c202301020241.model.Question;
 import com.course.c202301020241.model.UserAnswer;
 import com.course.c202301020241.model.WrongQuestion;
@@ -37,6 +38,9 @@ public class OnlineExamController {
 
     @Autowired
     private PaperService paperService;
+
+    @Autowired
+    private PaperQuestionService paperQuestionService;
 
     @Autowired
     private QuestionService questionService;
@@ -632,6 +636,27 @@ public class OnlineExamController {
             // 查找是否已有答案记录
             UserAnswer existingAnswer = userAnswerService.findUserAnswer(examRecordId, questionId);
 
+            // 获取试卷中的题目分数（从 paper_question 表）
+            Integer paperId = examRecord.getPaperId();
+            Integer questionScoreFromPaper = null;
+            if (paperId != null) {
+                List<PaperQuestion> paperQuestions = paperQuestionService.findPaperQuestionsByPaperId(paperId);
+                if (paperQuestions != null) {
+                    for (PaperQuestion pq : paperQuestions) {
+                        if (questionId.equals(pq.getQuestionId())) {
+                            questionScoreFromPaper = pq.getScore();
+                            break;
+                        }
+                    }
+                }
+                System.out.println("从 paper_question 获取题目分数: paperId=" + paperId + ", questionId=" + questionId + ", score=" + questionScoreFromPaper);
+            }
+            // 如果找不到，使用默认值 10
+            if (questionScoreFromPaper == null) {
+                questionScoreFromPaper = 10;
+                System.out.println("使用默认题目分数: " + questionScoreFromPaper);
+            }
+
             if (existingAnswer != null) {
                 // 更新已有答案
                 System.out.println("更新已有答案，existingAnswer ID: " + existingAnswer.getId());
@@ -643,7 +668,8 @@ public class OnlineExamController {
                 if (question != null) {
                     String correctAnswer = question.getAnswer();
                     existingAnswer.setCorrectAnswer(correctAnswer);
-                    existingAnswer.setQuestionScore(question.getScore());
+                    // 使用从 paper_question 获取的分数
+                    existingAnswer.setQuestionScore(questionScoreFromPaper);
 
                     // 判断答案是否正确
                     if (answer != null && correctAnswer != null) {
@@ -667,9 +693,9 @@ public class OnlineExamController {
 
                         existingAnswer.setIsCorrect(isCorrect ? 1 : 0);
 
-                        // 设置得分
-                        if (isCorrect && question.getScore() != null) {
-                            existingAnswer.setScore(question.getScore());
+                        // 设置得分：使用从 paper_question 获取的分数
+                        if (isCorrect) {
+                            existingAnswer.setScore(questionScoreFromPaper);
                         } else {
                             existingAnswer.setScore(0);
                         }
@@ -696,7 +722,8 @@ public class OnlineExamController {
                 if (question != null) {
                     String correctAnswer = question.getAnswer();
                     userAnswer.setCorrectAnswer(correctAnswer);
-                    userAnswer.setQuestionScore(question.getScore());
+                    // 使用从 paper_question 获取的分数
+                    userAnswer.setQuestionScore(questionScoreFromPaper);
 
                     // 判断答案是否正确
                     if (answer != null && correctAnswer != null) {
@@ -720,9 +747,9 @@ public class OnlineExamController {
 
                         userAnswer.setIsCorrect(isCorrect ? 1 : 0);
 
-                        // 设置得分
-                        if (isCorrect && question.getScore() != null) {
-                            userAnswer.setScore(question.getScore());
+                        // 设置得分：使用从 paper_question 获取的分数
+                        if (isCorrect) {
+                            userAnswer.setScore(questionScoreFromPaper);
                         } else {
                             userAnswer.setScore(0);
                         }
@@ -1342,6 +1369,20 @@ public class OnlineExamController {
             int savedCount = 0;
             int updatedCount = 0;
 
+            // 获取试卷ID，用于从 paper_question 表获取题目分数
+            Integer paperId = examRecord.getPaperId();
+
+            // 预先获取试卷的所有题目分数（提高性能）
+            Map<Integer, Integer> paperQuestionScores = new HashMap<>();
+            if (paperId != null) {
+                List<PaperQuestion> paperQuestions = paperQuestionService.findPaperQuestionsByPaperId(paperId);
+                if (paperQuestions != null) {
+                    for (PaperQuestion pq : paperQuestions) {
+                        paperQuestionScores.put(pq.getQuestionId(), pq.getScore());
+                    }
+                }
+            }
+
             for (Map.Entry<String, String> entry : answers.entrySet()) {
                 try {
                     Integer questionId = Integer.parseInt(entry.getKey());
@@ -1354,10 +1395,15 @@ public class OnlineExamController {
                     // 查找是否已有答案记录
                     UserAnswer existingAnswer = userAnswerService.findUserAnswer(examRecordId, questionId);
 
+                    // 获取试卷中的题目分数（从预加载的 Map 中获取）
+                    Integer questionScoreFromPaper = paperQuestionScores.get(questionId);
+                    if (questionScoreFromPaper == null) {
+                        questionScoreFromPaper = 10;  // 默认值
+                    }
+
                     // 获取题目信息
                     Question question = questionService.findQuestionById(questionId);
                     String correctAnswer = question != null ? question.getAnswer() : null;
-                    Integer questionScore = question != null ? question.getScore() : null;
 
                     if (existingAnswer != null) {
                         // 更新已有答案
@@ -1366,7 +1412,8 @@ public class OnlineExamController {
 
                         if (question != null) {
                             existingAnswer.setCorrectAnswer(correctAnswer);
-                            existingAnswer.setQuestionScore(questionScore);
+                            // 使用从 paper_question 获取的分数
+                            existingAnswer.setQuestionScore(questionScoreFromPaper);
 
                             // 判断答案是否正确
                             boolean isCorrect = false;
@@ -1386,7 +1433,8 @@ public class OnlineExamController {
                             }
 
                             existingAnswer.setIsCorrect(isCorrect ? 1 : 0);
-                            existingAnswer.setScore(isCorrect && questionScore != null ? questionScore : 0);
+                            // 使用从 paper_question 获取的分数
+                            existingAnswer.setScore(isCorrect ? questionScoreFromPaper : 0);
                         }
 
                         int updateResult = userAnswerService.updateUserAnswer(existingAnswer);
@@ -1404,7 +1452,8 @@ public class OnlineExamController {
 
                         if (question != null) {
                             userAnswer.setCorrectAnswer(correctAnswer);
-                            userAnswer.setQuestionScore(questionScore);
+                            // 使用从 paper_question 获取的分数
+                            userAnswer.setQuestionScore(questionScoreFromPaper);
 
                             // 判断答案是否正确
                             boolean isCorrect = false;
@@ -1424,7 +1473,8 @@ public class OnlineExamController {
                             }
 
                             userAnswer.setIsCorrect(isCorrect ? 1 : 0);
-                            userAnswer.setScore(isCorrect && questionScore != null ? questionScore : 0);
+                            // 使用从 paper_question 获取的分数
+                            userAnswer.setScore(isCorrect ? questionScoreFromPaper : 0);
                         }
 
                         int addResult = userAnswerService.addUserAnswer(userAnswer);

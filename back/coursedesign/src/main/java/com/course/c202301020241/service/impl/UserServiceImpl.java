@@ -197,6 +197,19 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public int updateUserInfo(UserInfo userInfo) {
-        return userMapper.updateUserInfo(userInfo);
+        // 先检查该用户的 user_info 记录是否已存在
+        User user = userMapper.findUserWithCompleteInfo(userInfo.getUserId());
+        if (user != null && user.getUserInfo() != null && user.getUserInfo().getId() != null) {
+            // 记录已存在，执行 UPDATE
+            return userMapper.updateUserInfo(userInfo);
+        } else {
+            // 记录不存在，执行 INSERT
+            return userMapper.insertUserInfo(userInfo);
+        }
+    }
+
+    @Override
+    public int insertUserInfo(UserInfo userInfo) {
+        return userMapper.insertUserInfo(userInfo);
     }
 }

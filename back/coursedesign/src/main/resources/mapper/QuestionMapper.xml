@@ -312,4 +312,83 @@
         AND q.status = 1
         ORDER BY RAND()
     </select>
+
+    <!-- 根据学科查找指定数量的随机题目 -->
+    <select id="findQuestionsBySubjectWithLimit" resultMap="questionMap">
+        SELECT
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer AS qi_answer,
+            qi.analysis,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.subject LIKE CONCAT('%', #{subject}, '%')
+        AND q.status = 1
+        ORDER BY RAND()
+        LIMIT #{count}
+    </select>
+
+    <!-- 根据学科和题目类型查找指定数量的随机题目 -->
+    <select id="findQuestionsBySubjectAndTypeWithLimit" resultMap="questionMap">
+        SELECT
+            q.id,
+            q.content,
+            q.type,
+            q.subject,
+            q.difficulty,
+            q.description,
+            q.create_time,
+            q.update_time,
+            q.creator_id,
+            q.status,
+            qi.id AS qi_id,
+            qi.question_id,
+            qi.option_a,
+            qi.option_b,
+            qi.option_c,
+            qi.option_d,
+            qi.option_e,
+            qi.option_f,
+            qi.answer AS qi_answer,
+            qi.analysis,
+            CONCAT(
+                IFNULL(qi.option_a, ''), ',',
+                IFNULL(qi.option_b, ''), ',',
+                IFNULL(qi.option_c, ''), ',',
+                IFNULL(qi.option_d, ''), ',',
+                IFNULL(qi.option_e, ''), ',',
+                IFNULL(qi.option_f, '')
+            ) AS options
+        FROM question q
+        LEFT JOIN question_info qi ON q.id = qi.question_id
+        WHERE q.subject LIKE CONCAT('%', #{subject}, '%')
+        AND q.type = #{type}
+        AND q.status = 1
+        ORDER BY RAND()
+        LIMIT #{count}
+    </select>
 </mapper>

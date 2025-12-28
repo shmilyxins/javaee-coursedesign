@@ -267,4 +267,38 @@ public class DashboardController {
             return Result.error("获取仪表板数据失败：" + e.getMessage());
         }
     }
+
+    /**
+     * 获取用户题型正确率统计
+     */
+    @RequestMapping("/getUserQuestionTypeAccuracy")
+    public Result getUserQuestionTypeAccuracy(Integer userId) {
+        try {
+            if (userId == null) {
+                return Result.error("用户ID不能为空");
+            }
+            Map<String, Object> accuracy = dashboardService.getUserQuestionTypeAccuracy(userId);
+            return Result.ok("获取题型正确率成功").put("data", accuracy);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("获取题型正确率失败：" + e.getMessage());
+        }
+    }
+
+    /**
+     * 修复用户答题数据（临时接口，用于修复旧数据）
+     */
+    @RequestMapping("/fixUserAnswers")
+    public Result fixUserAnswers(Integer userId) {
+        try {
+            if (userId == null) {
+                return Result.error("用户ID不能为空");
+            }
+            int fixedCount = dashboardService.fixUserAnswerData(userId);
+            return Result.ok("修复成功，共修复" + fixedCount + "条记录").put("fixedCount", fixedCount);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Result.error("修复失败：" + e.getMessage());
+        }
+    }
 }

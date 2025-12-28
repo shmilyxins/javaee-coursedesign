@@ -38,4 +38,21 @@ public interface QuestionMapper {
      * @return 符合条件的题目列表
      */
     List<Question> findQuestionsBySubjectAndType(String subject, Integer type);
+
+    /**
+     * 根据学科查找指定数量的随机题目
+     * @param subject 学科
+     * @param count 题目数量
+     * @return 符合条件的题目列表
+     */
+    List<Question> findQuestionsBySubjectWithLimit(String subject, int count);
+
+    /**
+     * 根据学科和题目类型查找指定数量的随机题目
+     * @param subject 学科
+     * @param type 题目类型（1-单选题，2-多选题，3-判断题）
+     * @param count 题目数量
+     * @return 符合条件的题目列表
+     */
+    List<Question> findQuestionsBySubjectAndTypeWithLimit(String subject, Integer type, int count);
 }

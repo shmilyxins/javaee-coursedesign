@@ -937,9 +937,14 @@ const parseOptions = (optionsStr) => {
 
         // 验证key是否为有效的大写字母
         if (/^[A-F]$/.test(key)) {
-          return {
-            key: key,
-            value: value
+          // 过滤掉值为空的选项
+          if (value && value !== '') {
+            return {
+              key: key,
+              value: value
+            }
+          } else {
+            return null
           }
         }
       }

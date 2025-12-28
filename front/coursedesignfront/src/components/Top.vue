@@ -66,8 +66,15 @@
               <el-empty description="暂无通知" :image-size="60" />
             </div>
             <el-divider />
-            <div class="notification-footer" v-if="notifications.length > 0">
-              <el-link type="danger" @click="clearAllNotifications">清除全部</el-link>
+            <div class="notification-footer">
+              <el-button
+                type="danger"
+                size="small"
+                @click="clearAllNotifications"
+                :disabled="notifications.length === 0"
+              >
+                清除全部
+              </el-button>
             </div>
           </el-dropdown-menu>
         </template>
@@ -635,56 +642,59 @@ onUnmounted(() => {
 
 /* 通知下拉框 */
 .notification-dropdown {
-  width: 400px;
+  width: 380px;
   max-height: 500px;
-  border-radius: 16px;
+  border-radius: 8px;
   padding: 0;
-  overflow: hidden;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
 }
 
 .notification-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 20px;
-  background: linear-gradient(135deg, #f5f7fa, #e0e7ff);
+  padding: 12px 16px;
+  border-bottom: 1px solid #ebeef5;
+  flex-shrink: 0;
 }
 
 .notification-title {
-  font-weight: 600;
-  font-size: 16px;
+  font-weight: 500;
+  font-size: 14px;
   color: #303133;
 }
 
 .notification-list {
-  max-height: 400px;
+  max-height: 350px;
   overflow-y: auto;
-  padding: 8px;
+  padding: 8px 12px;
+  flex-shrink: 0;
 }
 
 .notification-item {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  padding: 14px;
+  padding: 12px;
   cursor: pointer;
-  transition: all 0.3s;
-  border-radius: 12px;
+  transition: background-color 0.2s;
+  border-radius: 4px;
   position: relative;
   margin-bottom: 4px;
 }
 
 .notification-item:hover {
   background: #f5f7fa;
-  transform: translateX(4px);
 }
 
 .notification-item.unread {
-  background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  background: #ecf5ff;
 }
 
 .notification-item.unread:hover {
-  background: linear-gradient(135deg, #bfdbfe, #c7d2fe);
+  background: #d9ecff;
 }
 
 .notification-content {
@@ -694,29 +704,29 @@ onUnmounted(() => {
 }
 
 .notification-type-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 18px;
+  font-size: 16px;
 }
 
 .notification-exam {
-  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  background: #fef0c7;
   color: #d97706;
 }
 
 .notification-system {
-  background: linear-gradient(135deg, #bfdbfe, #60a5fa);
-  color: white;
+  background: #c6e2ff;
+  color: #409eff;
 }
 
 .notification-score {
-  background: linear-gradient(135deg, #d1fae5, #34d399);
-  color: white;
+  background: #c6f6d5;
+  color: #67c23a;
 }
 
 .notification-text {
@@ -724,17 +734,17 @@ onUnmounted(() => {
 }
 
 .notification-title-text {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 14px;
   color: #303133;
   margin-bottom: 4px;
 }
 
 .notification-desc {
-  font-size: 13px;
+  font-size: 12px;
   color: #606266;
   line-height: 1.5;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -747,24 +757,53 @@ onUnmounted(() => {
 }
 
 .unread-dot {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f472b6, #ec4899);
+  background: #f56c6c;
   margin-top: 6px;
   flex-shrink: 0;
-  box-shadow: 0 2px 6px rgba(244, 114, 182, 0.5);
 }
 
 .notification-empty {
-  padding: 30px;
+  padding: 20px;
   text-align: center;
 }
 
 .notification-footer {
-  padding: 12px 20px;
+  padding: 8px 16px;
   text-align: center;
   border-top: 1px solid #ebeef5;
+  flex-shrink: 0;
+}
+
+.notification-dropdown :deep(.el-divider) {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.notification-footer :deep(.el-button--danger) {
+  border: none;
+  background: transparent;
+  color: #909399;
+  font-weight: normal;
+  font-size: 13px;
+  padding: 8px 12px;
+}
+
+.notification-footer :deep(.el-button--danger:hover:not(:disabled)) {
+  color: #f56c6c;
+  background: #fef0f0;
+}
+
+.notification-footer :deep(.el-button.is-disabled) {
+  color: #c0c4cc;
+  cursor: not-allowed;
+}
+
+.notification-footer :deep(.el-button.is-disabled:hover) {
+  color: #c0c4cc;
+  background: transparent;
 }
 
 /* 滚动条样式 */

@@ -91,4 +91,18 @@ public interface DashboardService {
      * @return 包含日期和活跃度数据的Map
      */
     Map<String, Object> getUserDailyActivity(Integer userId);
+
+    /**
+     * 获取用户题型正确率统计
+     * @param userId 用户ID
+     * @return 包含各题型正确率的Map
+     */
+    Map<String, Object> getUserQuestionTypeAccuracy(Integer userId);
+
+    /**
+     * 修复用户答题数据（临时接口，用于修复旧数据）
+     * @param userId 用户ID
+     * @return 修复的记录数
+     */
+    int fixUserAnswerData(Integer userId);
 }

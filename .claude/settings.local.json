@@ -35,7 +35,15 @@
       "Bash(py:*)",
       "Bash(pip install:*)",
       "Bash(pip3 install:*)",
-      "Bash(iconv:*)"
+      "Bash(iconv:*)",
+      "Bash(pip3 show:*)",
+      "Bash(python3:*)",
+      "WebSearch",
+      "Bash(\"D:\\DBS\\mysql-8.0.33-winx64\\bin\\mysql.exe\":*)",
+      "Bash(./mvnw:*)",
+      "Bash(net start:*)",
+      "Bash(sc:*)",
+      "Bash(wmic:*)"
     ]
   }
 }

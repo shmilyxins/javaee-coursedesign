@@ -656,6 +656,31 @@ const loadNewExam = async (examRecordId, examArrangement) => {
       }
     }
 
+    // 设置剩余时间：从当前时间到考试结束时间
+    if (examArrangement.endTime) {
+      const endTime = new Date(examArrangement.endTime).getTime()
+      const now = new Date().getTime()
+      const remainingSeconds = Math.round((endTime - now) / 1000)
+
+      if (remainingSeconds > 0) {
+        remainingTime.value = remainingSeconds
+        console.log('✅ 设置剩余时间（当前时间到结束时间）:', remainingTime.value, '秒 (' + Math.round(remainingSeconds / 60) + ' 分钟)')
+        console.log('  当前时间:', new Date(now).toLocaleString())
+        console.log('  结束时间:', new Date(endTime).toLocaleString())
+      } else {
+        // 考试已结束
+        remainingTime.value = 0
+        console.warn('⚠️ 考试已结束')
+        ElMessage.error('考试已结束')
+        router.push('/user/examList')
+        return
+      }
+    } else if (examData.value.totalExamDuration) {
+      // 备用方案：使用考试总时长
+      remainingTime.value = examData.value.totalExamDuration * 60
+      console.log('✅ 设置剩余时间（使用总时长）:', remainingTime.value, '秒 (' + examData.value.totalExamDuration + ' 分钟)')
+    }
+
     // 初始化数据
     await initializeExamData()
 

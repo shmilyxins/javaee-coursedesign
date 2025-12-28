@@ -198,11 +198,8 @@
           </div>
 
           <div class="completion-actions">
-            <el-button type="primary" @click="restartPractice">
-              再次练习
-            </el-button>
-            <el-button @click="backToSettings">
-              返回设置
+            <el-button type="primary" @click="backToList">
+              返回
             </el-button>
           </div>
         </div>
@@ -210,7 +207,7 @@
 
       <!-- 空状态 -->
       <el-empty v-if="!currentQuestion && !practiceComplete" description="没有找到题目">
-        <el-button type="primary" @click="backToSettings">返回设置</el-button>
+        <el-button type="primary" @click="backToList">返回</el-button>
       </el-empty>
     </template>
   </div>
@@ -519,10 +516,6 @@ function backToSettings() {
   wrongCount.value = 0
   answeredQuestions.value = 0
   resetQuestion()
-}
-
-function restartPractice() {
-  startPractice()
 }
 
 function backToList() {

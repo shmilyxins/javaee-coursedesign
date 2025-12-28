@@ -255,14 +255,20 @@
         </set>
         where id=#{id}
     </update>
+    <!-- 更新用户信息，只更新不插入 -->
     <update id="updateUserInfo" parameterType="com.course.c202301020241.model.UserInfo">
+        UPDATE user_info
+        SET real_name = #{realName},
+            gender = #{gender},
+            avatar = #{avatar}
+        WHERE user_id = #{userId}
+    </update>
+
+    <!-- 插入用户信息，只插入不更新 -->
+    <insert id="insertUserInfo" parameterType="com.course.c202301020241.model.UserInfo">
         INSERT INTO user_info (user_id, real_name, gender, avatar)
         VALUES (#{userId}, #{realName}, #{gender}, #{avatar})
-        ON DUPLICATE KEY UPDATE
-            real_name = VALUES(real_name),
-            gender = VALUES(gender),
-            avatar = VALUES(avatar)
-    </update>
+    </insert>
     <select id="findUserById" parameterType="integer" resultType="com.course.c202301020241.model.User">
         select * from user where id=#{id}
     </select>

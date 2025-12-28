@@ -214,7 +214,7 @@ const loading = ref(false)
 // 用户信息
 const username = ref(localStorage.getItem('username') || '用户')
 const userAvatar = ref('https://picsum.photos/200')
-const registeredDays = ref(30)
+const registeredDays = ref(0)
 
 // 统计数据
 const examCount = ref(0)
@@ -247,6 +247,7 @@ const scoreStatisticsData = ref(null)
 const studyTimeData = ref(null)
 const wrongQuestionData = ref(null)
 const dailyActivityData = ref(null)     // 每日活跃数据
+const questionTypeAccuracyData = ref(null)  // 题型正确率数据
 
 onMounted(() => {
   loadDashboardData()
@@ -268,7 +269,7 @@ async function loadDashboardData() {
     // 并行请求所有数据
     console.log('发送API请求...')
 
-    const [statisticsRes, scoreRes, studyTimeRes, wrongRes, recentRes, userDetailRes, questionsAnsweredRes, dailyActivityRes] = await Promise.all([
+    const [statisticsRes, scoreRes, studyTimeRes, wrongRes, recentRes, userDetailRes, questionsAnsweredRes, dailyActivityRes, questionTypeAccuracyRes] = await Promise.all([
       request({
         method: 'get',
         url: 'http://127.0.0.1:8080/dashboard/getUserStatistics',
@@ -308,6 +309,11 @@ async function loadDashboardData() {
         method: 'get',
         url: 'http://127.0.0.1:8080/dashboard/getUserDailyActivity',
         params: { userId }
+      }),
+      request({
+        method: 'get',
+        url: 'http://127.0.0.1:8080/dashboard/getUserQuestionTypeAccuracy',
+        params: { userId }
       })
     ])
 
@@ -319,6 +325,7 @@ async function loadDashboardData() {
     console.log('用户详情API响应:', userDetailRes.data)
     console.log('做题统计API响应:', questionsAnsweredRes.data)
     console.log('每日活跃API响应:', dailyActivityRes.data)
+    console.log('题型正确率API响应:', questionTypeAccuracyRes.data)
 
     // 更新统计数据
     if (statisticsRes.data?.code === 0) {
@@ -408,6 +415,14 @@ async function loadDashboardData() {
       console.error('每日活跃API返回错误:', dailyActivityRes.data?.msg)
     }
 
+    // 处理题型正确率数据
+    if (questionTypeAccuracyRes.data?.code === 0) {
+      questionTypeAccuracyData.value = questionTypeAccuracyRes.data.data || {}
+      console.log('题型正确率数据:', questionTypeAccuracyData.value)
+    } else {
+      console.error('题型正确率API返回错误:', questionTypeAccuracyRes.data?.msg)
+    }
+
     console.log('=== 数据加载完成 ===')
     console.log('最终统计:', {
       examCount: examCount.value,
@@ -449,14 +464,13 @@ function initFormalExamChart() {
 
   const chart = echarts.init(formalExamChart.value)
 
-  // 默认数据
-  let examNames = ['中药学测试', '方剂学考试', '诊断学测验', '针灸学考试']
-  let scores = [75, 82, 78, 88]
-
   // 检查后端数据是否存在且非空
   const hasValidScoreData = scoreStatisticsData.value &&
                             scoreStatisticsData.value.examNames &&
                             scoreStatisticsData.value.examNames.length > 0
+
+  let examNames = []
+  let scores = []
 
   if (hasValidScoreData) {
     // 筛选正式考试（examType === 1）的数据
@@ -464,17 +478,36 @@ function initFormalExamChart() {
     const allScores = scoreStatisticsData.value.scores || []
     const allExamTypes = scoreStatisticsData.value.examTypes || []
 
-    examNames = []
-    scores = []
-
     for (let i = 0; i < allExamNames.length; i++) {
       if (allExamTypes[i] === 1) {
         examNames.push(allExamNames[i])
         scores.push(allScores[i] || 0)
       }
     }
-  } else {
-    console.log('使用默认正式考试成绩数据')
+  }
+
+  // 如果没有数据，显示空状态
+  if (examNames.length === 0) {
+    chart.setOption({
+      title: {
+        text: '正式考试成绩',
+        left: 'center'
+      },
+      xAxis: { type: 'category', data: [] },
+      yAxis: { type: 'value' },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
   }
 
   const option = {
@@ -536,14 +569,13 @@ function initPracticeExamChart() {
 
   const chart = echarts.init(practiceExamChart.value)
 
-  // 默认数据
-  let examNames = ['模拟考试一', '模拟考试二', '模拟考试三', '模拟考试四']
-  let scores = [85, 92, 78, 88]
-
   // 检查后端数据是否存在且非空
   const hasValidScoreData = scoreStatisticsData.value &&
                             scoreStatisticsData.value.examNames &&
                             scoreStatisticsData.value.examNames.length > 0
+
+  let examNames = []
+  let scores = []
 
   if (hasValidScoreData) {
     // 筛选模拟考试（examType === 2）的数据
@@ -551,17 +583,36 @@ function initPracticeExamChart() {
     const allScores = scoreStatisticsData.value.scores || []
     const allExamTypes = scoreStatisticsData.value.examTypes || []
 
-    examNames = []
-    scores = []
-
     for (let i = 0; i < allExamNames.length; i++) {
       if (allExamTypes[i] === 2) {
         examNames.push(allExamNames[i])
         scores.push(allScores[i] || 0)
       }
     }
-  } else {
-    console.log('使用默认模拟考试成绩数据')
+  }
+
+  // 如果没有数据，显示空状态
+  if (examNames.length === 0) {
+    chart.setOption({
+      title: {
+        text: '模拟考试成绩',
+        left: 'center'
+      },
+      xAxis: { type: 'category', data: [] },
+      yAxis: { type: 'value' },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
   }
 
   const option = {
@@ -623,14 +674,13 @@ function initSubjectMasteryChart() {
 
   const chart = echarts.init(subjectMasteryChart.value)
 
-  // 使用后端数据或默认数据
-  let subjects = ['方剂学', '中药学', '诊断学', '针灸学', '中医基础']
-  let masteryLevels = [95, 92, 88, 75, 70]  // 基于难度权重的掌握度
-
   // 检查后端数据是否存在且非空
   const hasValidData = wrongQuestionData.value &&
                        wrongQuestionData.value.subjects &&
                        wrongQuestionData.value.subjects.length > 0
+
+  let subjects = []
+  let masteryLevels = []
 
   if (hasValidData) {
     subjects = wrongQuestionData.value.subjects
@@ -645,9 +695,30 @@ function initSubjectMasteryChart() {
         return Math.max(0, Math.min(100, 100 - wrongCount))
       })
     }
-  } else {
-    // 没有数据时使用默认数据
-    console.log('使用默认学科掌握度数据')
+  }
+
+  // 如果没有数据，显示空状态
+  if (subjects.length === 0) {
+    chart.setOption({
+      title: {
+        text: '学科掌握度',
+        left: 'center'
+      },
+      xAxis: { type: 'value' },
+      yAxis: { type: 'category', data: [] },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
   }
 
   // 根据掌握度设置颜色
@@ -722,9 +793,9 @@ function initStudyTimeChart() {
 
   const chart = echarts.init(studyTimeChart.value)
 
-  // 使用后端数据或默认数据
-  let dates = ['周一', '周二', '周三', '周四', '周五', '周六', '周日']
-  let studyHours = [1.5, 2, 1.8, 2.5, 2, 3, 2.2]
+  // 使用后端数据
+  let dates = []
+  let studyHours = []
 
   // 检查后端数据是否存在且非空
   const hasValidDates = studyTimeData.value &&
@@ -734,18 +805,33 @@ function initStudyTimeChart() {
                         studyTimeData.value.studyHours &&
                         studyTimeData.value.studyHours.length > 0
 
-  console.log('学习时长数据检查:', {
-    studyTimeData: studyTimeData.value,
-    hasValidDates,
-    hasValidHours
-  })
-
   if (hasValidDates && hasValidHours) {
     dates = studyTimeData.value.dates
     studyHours = studyTimeData.value.studyHours
-    console.log('使用后端学习时长数据:', { dates, studyHours })
-  } else {
-    console.log('使用默认学习时长数据')
+  }
+
+  // 如果没有数据，显示空状态
+  if (dates.length === 0) {
+    chart.setOption({
+      title: {
+        text: '本周学习时长',
+        left: 'center'
+      },
+      xAxis: { type: 'category', data: [] },
+      yAxis: { type: 'value' },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
   }
 
   // 计算Y轴最大值
@@ -877,48 +963,100 @@ function initStudyTimeChart() {
   chart.setOption(option)
 }
 
-// 题型正确率（使用默认数据）
+// 题型正确率
 function initQuestionTypeChart() {
   if (!questionTypeChart.value) return
 
   const chart = echarts.init(questionTypeChart.value)
 
-  const option = {
+  // 检查后端数据是否存在且非空
+  const hasValidData = questionTypeAccuracyData.value &&
+                       questionTypeAccuracyData.value.questionTypes &&
+                       questionTypeAccuracyData.value.questionTypes.length > 0
+
+  let questionTypes = []
+  let accuracyRates = []
+
+  if (hasValidData) {
+    questionTypes = questionTypeAccuracyData.value.questionTypes
+    accuracyRates = questionTypeAccuracyData.value.accuracyRates
+  }
+
+  // 如果没有数据，显示空状态
+  if (!hasValidData || questionTypes.length === 0) {
+    chart.setOption({
+      title: {
+        text: '题型正确率',
+        left: 'center'
+      },
+      xAxis: { type: 'category', data: [] },
+      yAxis: { type: 'value' },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
+  }
+
+  chart.setOption({
     title: {
-      text: '题型正确率'
+      text: '题型正确率',
+      left: 'center'
     },
     tooltip: {
-      trigger: 'item'
+      trigger: 'axis',
+      axisPointer: {
+        type: 'shadow'
+      },
+      formatter: '{b}: {c}%'
     },
-    legend: {
-      top: 'bottom'
+    xAxis: {
+      type: 'category',
+      data: questionTypes,
+      axisLabel: {
+        interval: 0,
+        rotate: 0,
+        fontSize: 12
+      }
+    },
+    yAxis: {
+      type: 'value',
+      max: 100,
+      axisLabel: {
+        formatter: '{value}%'
+      }
     },
     series: [
       {
-        type: 'pie',
-        radius: ['35%', '60%'],
-        center: ['50%', '45%'],
-        data: [
-          { value: 75, name: '单选题', itemStyle: { color: '#5470c6' } },
-          { value: 60, name: '多选题', itemStyle: { color: '#91cc75' } },
-          { value: 85, name: '判断题', itemStyle: { color: '#fac858' } }
-        ],
+        name: '正确率',
+        type: 'bar',
+        data: accuracyRates,
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: '#83bff6' },
+            { offset: 0.5, color: '#188df0' },
+            { offset: 1, color: '#188df0' }
+          ]),
+          borderRadius: [4, 4, 0, 0]
+        },
+        barWidth: '40%',
         label: {
           show: true,
-          formatter: '{b}: {c}%'
-        },
-        emphasis: {
-          itemStyle: {
-            shadowBlur: 10,
-            shadowOffsetX: 0,
-            shadowColor: 'rgba(0, 0, 0, 0.5)'
-          }
+          position: 'top',
+          formatter: '{c}%',
+          fontSize: 12
         }
       }
     ]
-  }
-
-  chart.setOption(option)
+  })
 }
 
 // 每日活跃度柱状图（用长度体现活跃度）
@@ -927,20 +1065,10 @@ function initDailyActivityChart() {
 
   const chart = echarts.init(dailyActivityChart.value)
 
-  // 默认数据：生成最近30天的模拟数据
+  // 检查后端数据
   let dates = []
   let questionCounts = []
-  const endDate = new Date()
 
-  for (let i = 29; i >= 0; i--) {
-    const date = new Date(endDate)
-    date.setDate(date.getDate() - i)
-    const dateStr = `${date.getMonth() + 1}/${date.getDate()}` // MM/DD 格式
-    dates.push(dateStr)
-    questionCounts.push(Math.floor(Math.random() * 50)) // 随机做题数
-  }
-
-  // 检查后端数据
   const hasValidData = dailyActivityData.value &&
                        dailyActivityData.value.dates &&
                        dailyActivityData.value.dates.length > 0 &&
@@ -962,6 +1090,30 @@ function initDailyActivityChart() {
       dates.push(dateStr)
       questionCounts.push(allCounts[i] || 0)
     }
+  }
+
+  // 如果没有数据，显示空状态
+  if (dates.length === 0) {
+    chart.setOption({
+      title: {
+        text: '每日学习活跃度',
+        left: 'center'
+      },
+      xAxis: { type: 'category', data: [] },
+      yAxis: { type: 'value' },
+      series: [],
+      graphic: {
+        type: 'text',
+        left: 'center',
+        top: 'middle',
+        style: {
+          text: '暂无数据',
+          fontSize: 16,
+          fill: '#999'
+        }
+      }
+    })
+    return
   }
 
   // 计算Y轴最大值

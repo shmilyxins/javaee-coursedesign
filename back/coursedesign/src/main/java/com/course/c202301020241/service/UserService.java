@@ -27,4 +27,5 @@ public interface UserService {
     public Map<String, Object> getAdminsByPage(int pageNum, int pageSize);
     public int addAdmin(User user);
     public int updateUserInfo(UserInfo userInfo);
+    public int insertUserInfo(UserInfo userInfo);
 }
