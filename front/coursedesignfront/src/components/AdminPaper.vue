@@ -1712,18 +1712,15 @@
 				// 按原sort值排序后重新分配序号
 				const sortedQuestions = questionList.sort((a, b) => (a.sort || 0) - (b.sort || 0))
 
-				// 批量更新排序
-				let updateCount = 0
-				let updateSuccess = 0
+				// 收集所有需要更新的请求
+				const updatePromises = []
 
 				sortedQuestions.forEach((question, index) => {
 					const newSort = index + 1
 
 					// 只有当序号发生变化时才更新
 					if (question.sort !== newSort) {
-						updateCount++
-
-						request({
+						const promise = request({
 							method: 'get',
 							url: 'http://127.0.0.1:8080/paper/updateQuestionSortInPaper',
 							params: {
@@ -1731,20 +1728,24 @@
 								questionId: question.id,
 								sort: newSort
 							}
-						}).then(sortRes => {
-							if (sortRes.data.code === 0) {
-								updateSuccess++
-							}
-
-							// 检查是否所有更新都完成
-							// 注意：这里简化处理，不管成功失败都刷新列表
 						}).catch(err => {
 							console.error("更新题目排序失败:", err)
+							// 即使失败也继续，不影响其他题目的更新
 						})
+						updatePromises.push(promise)
 					}
 				})
 
-				// 刷新题目列表
+				// 等待所有更新请求完成后再刷新列表
+				Promise.all(updatePromises).then(() => {
+					// 刷新题目列表
+					getPaperQuestions()
+				}).catch(() => {
+					// 即使有失败也刷新列表
+					getPaperQuestions()
+				})
+			} else {
+				// 获取题目失败，也刷新列表
 				getPaperQuestions()
 			}
 		}).catch(err => {

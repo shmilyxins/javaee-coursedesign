@@ -114,8 +114,15 @@ public class UserServiceImpl implements UserService {
             user.setPassword(null);
         }
         int result = userMapper.updateUser(user);
-        if (result > 0 && user.getUserInfo() != null && userMapper.updateUserInfo(user.getUserInfo()) > 0)
+        // 更新用户基本信息成功后，再尝试更新userInfo
+        if (result > 0) {
+            // 如果userInfo不为空，尝试更新userInfo
+            if (user.getUserInfo() != null) {
+                // userInfo更新失败不影响主操作的结果
+                userMapper.updateUserInfo(user.getUserInfo());
+            }
             return result;
+        }
         return 0;
     }
 
