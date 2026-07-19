@@ -43,7 +43,8 @@
       "Bash(./mvnw:*)",
       "Bash(net start:*)",
       "Bash(sc:*)",
-      "Bash(wmic:*)"
+      "Bash(wmic:*)",
+      "Bash(xargs wc:*)"
     ]
   }
 }
